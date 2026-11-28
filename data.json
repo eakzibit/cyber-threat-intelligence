@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-28T15:36:46.710Z",
+  "as_of": "2026-11-28T18:23:39.230Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1467,6 +1467,41 @@
           "summary": "Vendor merged TokenGuard non-string credential rejection into unsupported 9.x branch."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-138028",
+      "vendor": "Extelligence-ai",
+      "technology": "Bagel (bagel-mcp)",
+      "asset": "Application",
+      "date": "2026-11-27",
+      "event": "CVE publication for documented rsync command-injection path",
+      "evidence": "Vendor-documented practical exploitation chain",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Prompt-injected content can steer an LLM into invoking a vulnerable rsync pipeline task, enabling commands as the Bagel server process.",
+      "impact": "Server compromise and potential access to connected systems or device-control integrations, subject to privileges.",
+      "action": "Upgrade bagel-mcp to 2.5.5 or later; disable vulnerable rsync tasks pending upgrade; restrict MCP permissions and network access.",
+      "hunt": "Review pipeline configurations, rsync child processes, unexpected shell execution and ROS/MQTT activity.",
+      "affected": "Before 2.5.5",
+      "fixed": "2.5.5",
+      "patch": "Available",
+      "kev": "No",
+      "published": "2026-11-27",
+      "epss": null,
+      "notes": "Vendor advisory published November 15; CVE published November 27. No confirmed malicious exploitation. Local working PoC explicitly verified for separate DuckDB finding, not this rsync CVE.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+        },
+        {
+          "label": "CVE advisory",
+          "url": "https://github.com/advisories/GHSA-7xxf-5gcm-m2mv"
+        }
+      ],
+      "owner": "AI Platform / AppSec / SOC",
+      "sla": "Assess within 24 hours; remediate within 48 hours"
     }
   ]
 }
