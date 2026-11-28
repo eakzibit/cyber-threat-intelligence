@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-28T12:17:12.180Z",
+  "as_of": "2026-11-28T15:36:46.710Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1421,6 +1421,52 @@
       ],
       "owner": "Endpoint Deployment / Identity / SOC",
       "sla": "Assess within 24 hours; remediate within 48 hours"
+    },
+    {
+      "cve": "CVE-2026-114509",
+      "vendor": "Laravel",
+      "technology": "Laravel Framework TokenGuard",
+      "asset": "Application",
+      "date": "2026-11-27",
+      "event": "Researcher publishes demonstrated authentication bypass; Laravel 9.x backport merged November 24",
+      "evidence": "Researcher demonstration",
+      "priority": "P2",
+      "score": 9.2,
+      "cvss_version": "4.0",
+      "summary": "Researcher demonstrated unauthenticated impersonation through non-string API credentials on vulnerable TokenGuard configurations using MySQL/MariaDB.",
+      "impact": "Account takeover and unauthorized API access with matched user's privileges.",
+      "action": "Upgrade to a supported patched Laravel release; restrict or disable vulnerable token-guard routes and assess token exposure.",
+      "hunt": "Review unusual successful API authentication, non-string credential telemetry where safely available, account activity and token disclosure; ordinary access logs may lack request bodies.",
+      "affected": "13.x before 13.27.0; 12.x before 12.68.0; 11.x before 11.56.1; versions below 10.50.4 per advisory, with a separate 9.x backport.",
+      "fixed": "13.27.0 (researcher recommends 13.29.0), 12.68.0, 11.56.1, 10.50.4; 9.x fix merged Nov 24, branch unsupported.",
+      "patch": "Available",
+      "kev": "No",
+      "published": "2026-10-21",
+      "epss": "1.731% (GitHub advisory; observation date unavailable)",
+      "notes": "Vendor advisory Oct 19; researcher demonstration Nov 27; 9.x backport Nov 24. No confirmed malicious exploitation. Legacy token guard, unhashed tokens, MySQL/MariaDB and reachable protected route are prerequisites for demonstrated path.",
+      "sources": [
+        {
+          "label": "Researcher demonstration",
+          "url": "https://www.hristijan.dev/posts/laravel-tokenguard-mysql-auth-bypass"
+        },
+        {
+          "label": "GitHub advisory",
+          "url": "https://github.com/advisories/GHSA-f9x3-7vq9-cph6"
+        },
+        {
+          "label": "Vendor 9.x backport",
+          "url": "https://github.com/laravel/framework/pull/62621"
+        }
+      ],
+      "owner": "Application Engineering / AppSec / SOC",
+      "sla": "Assess within 24h; remediate within 48h",
+      "history": [
+        {
+          "date": "2026-11-24",
+          "event": "Laravel 9.x backport merged",
+          "summary": "Vendor merged TokenGuard non-string credential rejection into unsupported 9.x branch."
+        }
+      ]
     }
   ]
 }
