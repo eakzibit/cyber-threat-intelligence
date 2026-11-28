@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-28T18:23:39.230Z",
+  "as_of": "2026-11-28T19:31:57.702Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1502,6 +1502,58 @@
       ],
       "owner": "AI Platform / AppSec / SOC",
       "sla": "Assess within 24 hours; remediate within 48 hours"
+    },
+    {
+      "cve": "CVE-2026-125812",
+      "vendor": "WP Media",
+      "technology": "WP Rocket",
+      "asset": "Application",
+      "date": "2026-11-27",
+      "event": "Patchstack reports automated exploitation campaigns",
+      "evidence": "Confirmed active exploitation attempts observed by Patchstack",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Unauthenticated remote PHP execution; automated attacks observed from November 25.",
+      "impact": "WordPress server compromise, data theft and persistence",
+      "action": "Upgrade to 3.24.2 or later immediately; disable both affected features pending patch; assess compromise.",
+      "hunt": "Review rocket_beacon AJAX requests, unusual outbound fetches and unexpected PHP files in wp-content, uploads and wp-rocket-config.",
+      "affected": "Before 3.24.2 with CSS background LazyLoad or Host Fonts Locally enabled",
+      "fixed": "3.24.2",
+      "patch": "Available",
+      "kev": "No",
+      "published": "2026-11-25",
+      "epss": null,
+      "notes": "Public disclosure November 23; patch November 19; first observed attempt November 25 15:27:11 UTC; automated campaigns November 26. Blocked attempts do not establish successful compromise.",
+      "sources": [
+        {
+          "label": "Patchstack primary telemetry",
+          "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
+        },
+        {
+          "label": "CVE record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125812"
+        }
+      ],
+      "owner": "Web Platform / SOC / Incident Response",
+      "sla": "Immediate triage; patch within 24 hours",
+      "history": [
+        {
+          "date": "2026-11-23",
+          "event": "Public disclosure",
+          "summary": "Vulnerability publicly disclosed."
+        },
+        {
+          "date": "2026-11-25",
+          "event": "First observed exploitation attempt",
+          "summary": "Patchstack telemetry recorded an attempt at 15:27:11 UTC."
+        },
+        {
+          "date": "2026-11-26",
+          "event": "Automated exploitation",
+          "summary": "Tens of thousands of blocked attempts reported."
+        }
+      ]
     }
   ]
 }
