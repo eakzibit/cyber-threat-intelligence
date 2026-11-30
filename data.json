@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-30T09:14:28.456Z",
+  "as_of": "2026-11-30T16:23:44.397Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1585,6 +1585,37 @@
       ],
       "owner": "Database Platform / Endpoint Engineering / SOC",
       "sla": "Assess within 24 hours; remediate within 7 days, accelerate if logs exposed"
+    },
+    {
+      "cve": "CVE-2026-124286",
+      "vendor": "Erlang",
+      "technology": "Erlang/OTP ssl",
+      "asset": "Application",
+      "date": "2026-11-24",
+      "event": "CNA disclosure with demonstrated TLS server impersonation",
+      "evidence": "CNA-documented proof of concept",
+      "priority": "P2",
+      "score": 9.1,
+      "cvss_version": "4.0",
+      "summary": "An on-path attacker can impersonate a TLS 1.2 or DTLS server to an Erlang/OTP client despite peer verification.",
+      "impact": "Interception or modification of application traffic and credentials.",
+      "action": "Upgrade OTP or restrict clients to TLS 1.3; assess exposed secrets.",
+      "hunt": "Review network-path anomalies, DNS and routing changes, outbound TLS telemetry and downstream credential use.",
+      "affected": "OTP from 17.0 on vulnerable branches; ssl from 5.3.4",
+      "fixed": "OTP 27.3.4.14, 28.5.0.9, 29.0.3; ssl 11.2.12.10, 11.6.0.8, 11.7.3",
+      "patch": "Available",
+      "kev": "Unknown",
+      "published": "2026-11-24",
+      "epss": null,
+      "notes": "Requires on-path attacker. TLS 1.3 and server role unaffected. No confirmed active exploitation established.",
+      "sources": [
+        {
+          "label": "EEF CNA",
+          "url": "https://cna.erlef.org/cves/CVE-2026-124286.html"
+        }
+      ],
+      "owner": "Application Platform / SOC",
+      "sla": "Assess within 24 hours; patch within 72 hours"
     }
   ]
 }
