@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-28T19:31:57.702Z",
+  "as_of": "2026-11-30T09:14:28.456Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1554,6 +1554,37 @@
           "summary": "Tens of thousands of blocked attempts reported."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-138405",
+      "vendor": "PostgreSQL",
+      "technology": "psqlODBC",
+      "asset": "Database",
+      "date": "2026-11-29",
+      "event": "Vendor disclosure and fixed-version advisory",
+      "evidence": "Vendor-documented reproducible credential disclosure path",
+      "priority": "P3",
+      "score": 5,
+      "cvss_version": "3.1",
+      "summary": "Debug logging can expose database passwords under alternate connection keyword spellings; version 18.00.0007 remains affected.",
+      "impact": "Database credential disclosure to readers of debug logs or shared support bundles.",
+      "action": "Upgrade to 18.00.0008; disable unnecessary debug logging, restrict logs and rotate exposed credentials.",
+      "hunt": "Review debug configuration, log access and support attachments; investigate unusual database authentication.",
+      "affected": "<=18.00.0007",
+      "fixed": "18.00.0008",
+      "patch": "Vendor identifies 18.00.0008 as patched",
+      "kev": "Unknown",
+      "published": "2026-11-29",
+      "epss": null,
+      "notes": "Debug logging is disabled by default and requires administrator enablement. No observed exploitation established. Related CVE-2026-136504 was fixed in 18.00.0007.",
+      "sources": [
+        {
+          "label": "PostgreSQL vendor advisory",
+          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-vj88-7qrf-48fg"
+        }
+      ],
+      "owner": "Database Platform / Endpoint Engineering / SOC",
+      "sla": "Assess within 24 hours; remediate within 7 days, accelerate if logs exposed"
     }
   ]
 }
