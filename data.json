@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-11-30T16:23:44.397Z",
+  "as_of": "2026-11-30T17:53:25.562Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1616,6 +1616,37 @@
       ],
       "owner": "Application Platform / SOC",
       "sla": "Assess within 24 hours; patch within 72 hours"
+    },
+    {
+      "cve": "CVE-2026-125958",
+      "vendor": "N-able",
+      "technology": "N-central",
+      "asset": "Infrastructure",
+      "date": "2026-11-30",
+      "event": "Researcher disclosure and public PoC for root RCE chain",
+      "evidence": "Researcher-demonstrated practical chain; public PoC",
+      "priority": "P2",
+      "score": 7.5,
+      "cvss_version": "4.0",
+      "summary": "Rapid7 demonstrated administrator-to-root execution through unsigned upgrade packages and an unauthenticated chain with CVE-2026-86206 and CVE-2026-86207.",
+      "impact": "Root compromise of an RMM appliance, with potential downstream managed-system impact.",
+      "action": "Apply current vendor updates, verify 2026.3 HF3 or later protection for the prerequisite flaws, restrict management access and seek vendor confirmation of the standalone fix.",
+      "hunt": "Review administrator creation, upgrade jobs, package activity, root processes and downstream remote actions.",
+      "affected": "Demonstrated against 2026.3.1.10; complete range unconfirmed",
+      "fixed": "Standalone fix unconfirmed",
+      "patch": "Prerequisite flaws fixed in 2026.3 HF3; standalone remediation unconfirmed",
+      "kev": "Unknown",
+      "published": "2026-11-30",
+      "epss": null,
+      "notes": "Urgent escalation for demonstrated unauthenticated root compromise on chain-vulnerable appliances. No confirmed in-the-wild exploitation established.",
+      "sources": [
+        {
+          "label": "Rapid7 original research",
+          "url": "https://www.rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages/"
+        }
+      ],
+      "owner": "RMM Platform / SOC",
+      "sla": "Immediate containment; assess within 24 hours"
     }
   ]
 }
