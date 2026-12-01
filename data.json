@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-01T08:06:35Z",
+  "as_of": "2026-12-01T11:44:26Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1717,6 +1717,41 @@
       ],
       "owner": "Application Security / Web Platform",
       "sla": "24h assessment; 72h remediation target"
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "technology": "Movable Type CMS",
+      "asset": "Application",
+      "date": "2026-12-01",
+      "event": "JPCERT/CC confirms vendor-reported exploitation and emergency updates",
+      "evidence": "Confirmed active exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote unauthenticated OS command injection in Movable Type; JPCERT/CC confirms vendor reports of attacks.",
+      "impact": "Potential server compromise and data exposure.",
+      "action": "Apply vendor updates immediately; if delayed, remove mt-wizard.cgi per JPCERT/CC guidance. Assess compromise.",
+      "hunt": "Review web logs, unexpected child processes, file changes and outbound connections; preserve evidence.",
+      "affected": "Unpatched versions from 3.3 onward; 9.3.1, 9.0.11, 8.8.7 and Premium 2.19 or earlier in respective branches.",
+      "fixed": "9.3.2, 9.0.12, 8.8.8; Cloud updated December 1. Verify Premium release with vendor.",
+      "patch": "Available",
+      "kev": "No",
+      "published": "2026-12-01",
+      "epss": null,
+      "notes": "Vendor advisory inaccessible directly; national CERT confirms vendor-reported exploitation. CVSS and EPSS unverified.",
+      "sources": [
+        {
+          "label": "JPCERT/CC alert",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html"
+        },
+        {
+          "label": "Vendor release referenced by JPCERT/CC",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+        }
+      ],
+      "owner": "Application Security / Web Platform / SOC",
+      "sla": "Immediate containment; 24 hours remediation"
     }
   ]
 }
