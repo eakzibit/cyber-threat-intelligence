@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-02T01:17:47Z",
+  "as_of": "2026-12-02T18:46:32Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1783,6 +1783,49 @@
       ],
       "owner": "Infrastructure / firmware engineering / SOC",
       "sla": "Assess within 24h; mitigate within 48h"
+    },
+    {
+      "cve": "CVE-2025-55182",
+      "vendor": "Meta / React",
+      "technology": "React Server Components / Next.js",
+      "asset": "Application",
+      "date": "2026-11-30",
+      "event": "CloudSEK reports React2Keys credential theft campaign",
+      "evidence": "Observed exploitation reported by primary threat researcher",
+      "priority": "P1",
+      "score": 10,
+      "cvss_version": "3.1 (v3 reported by NHS)",
+      "summary": "CloudSEK reports recovering attacker-side evidence of automated credential harvesting via React2Shell; reported scale exceeds 50,000 credentials and 19,000 victims, not independently audited.",
+      "impact": "Server compromise, cloud and CI/CD credential theft, downstream account abuse.",
+      "action": "Upgrade to current supported patched releases; isolate suspected compromised workloads, revoke and rotate exposed secrets, review cloud and CI/CD access.",
+      "hunt": "Review anomalous application requests, unexpected Node.js child processes, secret access, outbound transfers and subsequent credential use.",
+      "affected": "React server DOM packages 19.0, 19.1.0, 19.1.1, 19.2.0 and dependent frameworks.",
+      "fixed": "Original RCE fixes 19.0.1, 19.1.2, 19.2.1; use latest supported releases for subsequent fixes.",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2025-12-03",
+      "epss": null,
+      "notes": "Campaign report dated 2026-11-30; no specific sector targeting established. CVE-2025-66478 is a rejected duplicate. Unsafe decoding of untrusted server-function requests permits unauthenticated execution on affected servers.",
+      "sources": [
+        {
+          "label": "CloudSEK primary campaign research",
+          "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft"
+        },
+        {
+          "label": "React advisory",
+          "url": "https://uk.react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "NHS cyber alert",
+          "url": "https://digital.nhs.uk/cyber-alerts/2025/cc-4723"
+        }
+      ],
+      "owner": "Application Security / Cloud Security / SOC",
+      "sla": "Immediate triage; contain within 4 hours, patch within 24 hours"
     }
   ]
 }
