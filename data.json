@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-02T18:46:32Z",
+  "as_of": "2026-12-04T06:14:46Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1826,6 +1826,45 @@
       ],
       "owner": "Application Security / Cloud Security / SOC",
       "sla": "Immediate triage; contain within 4 hours, patch within 24 hours"
+    },
+    {
+      "cve": "CVE-2026-87887",
+      "vendor": "Acronis",
+      "technology": "Acronis Backup for cPanel & WHM / Plesk (Linux)",
+      "asset": "Infrastructure",
+      "date": "2026-12-03",
+      "event": "CISA KEV addition and active exploitation confirmation",
+      "evidence": "CISA KEV and CISA ADP SSVC active exploitation; Acronis CNA record",
+      "priority": "P1",
+      "score": 7.5,
+      "cvss_version": "3.0",
+      "summary": "Incorrect authorization permits sensitive information disclosure; official KEV catalogue 2026.12.03 confirms exploitation.",
+      "impact": "Potential exposure of sensitive backup-related information; exact data and campaign scope unverified.",
+      "action": "Inventory affected plugins, restrict untrusted access, apply fixed builds or vendor-directed downgrade, assess compromise.",
+      "hunt": "Review unusual backup access, protection plan changes, unfamiliar pre/post backup commands and abnormal outbound transfers; behavioural checks, not confirmed IOCs.",
+      "affected": "cPanel & WHM Linux plugin before 1.9.3.1031; 1.9.4 through 1.9.4.1022; Plesk Linux extension before 1.8.12.659.",
+      "fixed": "cPanel & WHM 1.9.3.1031; affected 1.9.4 users downgrade to remediated 1.9.3; Plesk 1.8.12.659.",
+      "patch": "Fixed builds available; downgrade guidance for affected 1.9.4.",
+      "kev": "Yes",
+      "published": "2026-12-03",
+      "epss": null,
+      "notes": "CWE-863; CVSS network accessible, no privileges or user interaction. CISA due 2026-12-17; ransomware use unknown. Vendor advisory direct content not independently retrieved; CNA record verifies versions and score. Earlier provisional alert resolved by authoritative KEV.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Acronis CNA / CISA ADP CVE record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/87xxx/CVE-2026-87887.json"
+        },
+        {
+          "label": "Vendor SEC-12645",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+        }
+      ],
+      "owner": "Hosting Infrastructure / Backup Operations / SOC",
+      "sla": "Exposure assessment 4 hours; remediation 24 hours (proposed)"
     }
   ]
 }
