@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-04T06:14:46Z",
+  "as_of": "2026-12-04T09:15:44Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1119,7 +1119,7 @@
       "summary": "CISA confirmed known exploitation and added this vulnerability to KEV on 27 November. Unauthenticated site takeover remains possible in unusual or incomplete installation states, including production sites, despite earlier installer fixes.",
       "impact": "Site takeover, data compromise and malicious content or persistence.",
       "action": "Upgrade to 10.6.23, 11.3.23 or 11.4.14; run update.php to execute the required update hook; secure the installer and investigate compromise.",
-      "hunt": "Review installer access and site logs, unexpected user 1 changes or activity; verify user 1 email and consider password reset. A currently safe state does not rule out past compromise.",
+      "hunt": "Review installer access and site logs, unexpected user 1 changes or activity; verify user 1 email and consider password reset. A currently safe state does not rule out past compromise. Review all sites exposed since November 18, administrator sessions, installation timestamp/state and pre-November 18 backups; investigate persistence even after updating.",
       "affected": "<10.6.23; >=11.0.0 <11.3.23; >=11.4.0 <11.4.14; unsupported branches require migration.",
       "fixed": "10.6.23, 11.3.23, 11.4.14 plus required update hook",
       "patch": "Available",
@@ -1133,6 +1133,10 @@
         {
           "label": "CISA official KEV catalogue",
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Drupal compromise assessment guide",
+          "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer"
         }
       ],
       "history": [
@@ -1143,6 +1147,19 @@
           "evidence": "Confirmed active exploitation",
           "priority": "P1",
           "kev": "Not listed in 2026-11-25 catalogue"
+        },
+        {
+          "date": "2026-12-01",
+          "event": "Vendor publishes expanded compromise assessment guidance",
+          "summary": "Assess every site whose installer was internet reachable since November 18; check administrator accounts, sessions, installation timestamp/state and compare pre-November 18 backups. Updating does not remove existing compromise.",
+          "evidence": "Vendor defensive guidance for confirmed exploited vulnerability",
+          "priority": "P1",
+          "sources": [
+            {
+              "label": "Drupal compromise assessment guide",
+              "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer"
+            }
+          ]
         }
       ]
     },
@@ -1865,6 +1882,45 @@
       ],
       "owner": "Hosting Infrastructure / Backup Operations / SOC",
       "sla": "Exposure assessment 4 hours; remediation 24 hours (proposed)"
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "technology": "Azure API Management Classic",
+      "asset": "Cloud",
+      "date": "2026-12-03",
+      "event": "CVE disclosure linked to previously observed APIM attacks",
+      "evidence": "Norwegian NSM confirms attacks on APIM; Microsoft CNA confirms CVE; MSRC reproductions report exploitation detected; CISA ADP assessment conflicts (none).",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Incorrect authorization in APIM permits network privilege escalation. Norwegian NSM confirms attacks targeting secrets and tokens; December CVE disclosure and reproduced MSRC guidance link the issue to the earlier incident.",
+      "impact": "Exposure of credentials and downstream services.",
+      "action": "Review Azure Service Health MZK9-GH0; confirm platform remediation, rotate exposed credentials at issuer and investigate downstream access.",
+      "hunt": "Review Entra service principal sign-ins, Key Vault audits and downstream authentication; absence of Azure Activity Log events is not proof of safety.",
+      "affected": "Classic Developer, Basic, Standard, Premium per reproduced MSRC guidance; exact exposure criteria in Service Health.",
+      "fixed": "NSM runtime thresholds 0.52.x >=31936; 0.53.x >=31938; v2 and Consumption unaffected per NSM.",
+      "patch": "Platform fix reported deployed November 19; customer credential rotation remains necessary.",
+      "kev": "No",
+      "published": "2026-12-03",
+      "epss": "Not verified",
+      "notes": "Direct MSRC page inaccessible. NSM advisory originally November 20, updated November 23; CVE CNA record updated December 4. CISA ADP says exploitation none; NSM confirms observed APIM attacks, and reproduced MSRC guidance links CVE to same incident. Campaign extent unknown.",
+      "sources": [
+        {
+          "label": "Norwegian NSM primary incident advisory",
+          "url": "https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management"
+        },
+        {
+          "label": "Microsoft CNA CVE record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/139xxx/CVE-2026-139934.json"
+        },
+        {
+          "label": "MSRC reproduction",
+          "url": "https://www.openadvisories.org/advisory/MSRC-CVE-2026-139934"
+        }
+      ],
+      "owner": "Cloud Platform / IAM / SOC",
+      "sla": "Assess within 4 hours; rotate affected credentials within 24 hours"
     }
   ]
 }
