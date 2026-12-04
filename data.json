@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-04T09:15:44Z",
+  "as_of": "2026-12-04T16:37:46Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1921,6 +1921,41 @@
       ],
       "owner": "Cloud Platform / IAM / SOC",
       "sla": "Assess within 4 hours; rotate affected credentials within 24 hours"
+    },
+    {
+      "cve": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "technology": "TeamCity On-Premises",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "Researcher reports active exploitation",
+      "evidence": "Indexed original watchTowr advisory explicitly marks exploitation in the wild; direct page retrieval unavailable.",
+      "priority": "P1",
+      "score": 9.1,
+      "cvss_version": "3.1",
+      "summary": "Authentication bypass affecting TeamCity build-agent trust.",
+      "impact": "Potential CI/CD credential exposure and build integrity compromise.",
+      "action": "Verify vendor updates, restrict exposure and investigate agent activity.",
+      "hunt": "Review unexpected agent connections, build changes and credential use.",
+      "affected": "Affected on-premises releases; exact ranges not reverified",
+      "fixed": "2026.1.7; 2026.2.3; 2026.3 (previous government advisory verification)",
+      "patch": "Available per prior government advisory",
+      "kev": "Unverified",
+      "published": "2026-12-02",
+      "epss": null,
+      "notes": "Original researcher advisory indexed on 4 December; full page inaccessible. Production compromise not established.",
+      "sources": [
+        {
+          "label": "watchTowr advisory",
+          "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"
+        },
+        {
+          "label": "Canadian Centre for Cyber Security",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224"
+        }
+      ],
+      "owner": "DevSecOps; SOC",
+      "sla": "4h assessment; 24h remediation"
     }
   ]
 }
