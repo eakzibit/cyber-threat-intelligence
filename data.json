@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-04T16:37:46Z",
+  "as_of": "2026-12-04T19:42:13Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1955,6 +1955,286 @@
         }
       ],
       "owner": "DevSecOps; SOC",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-124469",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authenticated fee sheet SQL injection",
+      "impact": "Database data and credential exposure",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review unusual database queries and default account use",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-124450",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Arbitrary file read/write",
+      "impact": "Configuration exposure and file tampering",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review configuration access and file integrity",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-124490",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Arbitrary file read/write",
+      "impact": "File disclosure and modification",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review application file changes",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-124446",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Arbitrary file read/write",
+      "impact": "Credential exposure and persistence risk",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review upload directories and configuration changes",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-24849",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Arbitrary file read",
+      "impact": "Sensitive configuration disclosure",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review file access and rotate exposed secrets",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-126443",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Patient Finder authentication bypass",
+      "impact": "Unauthorized protected functionality access",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review anomalous patient search activity",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-32238",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "OS command injection",
+      "impact": "Host compromise and persistence",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review web server child processes and persistence",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
+      "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-124488",
+      "vendor": "OpenEMR",
+      "technology": "OpenEMR electronic health records",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck publishes observed exploitation",
+      "evidence": "Observed exploitation in researcher canary network",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Encounter form bypass",
+      "impact": "Unauthorized clinical functionality access",
+      "action": "Restrict external access; verify and deploy fixed release; assess historical compromise.",
+      "hunt": "Review encounter access logs",
+      "affected": "Exact range unverified",
+      "fixed": "8.5.0 reported to address all eight",
+      "patch": "Available per secondary reporting; individual vendor verification pending",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Campaign observed November 9–27; production victim compromise not established. Indexed original researcher report retrieved; direct page access failed. Researcher reports absent from CISA KEV as of November 30.",
+      "sources": [
+        {
+          "label": "VulnCheck original research",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "label": "Corroborating reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+        }
+      ],
+      "owner": "Healthcare Application Operations; SOC; IAM",
       "sla": "4h assessment; 24h remediation"
     }
   ]
