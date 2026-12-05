@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-04T19:42:13Z",
+  "as_of": "2026-12-05T00:22:28.633Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1901,10 +1901,10 @@
       "affected": "Classic Developer, Basic, Standard, Premium per reproduced MSRC guidance; exact exposure criteria in Service Health.",
       "fixed": "NSM runtime thresholds 0.52.x >=31936; 0.53.x >=31938; v2 and Consumption unaffected per NSM.",
       "patch": "Platform fix reported deployed November 19; customer credential rotation remains necessary.",
-      "kev": "No",
+      "kev": "Yes",
       "published": "2026-12-03",
       "epss": "Not verified",
-      "notes": "Direct MSRC page inaccessible. NSM advisory originally November 20, updated November 23; CVE CNA record updated December 4. CISA ADP says exploitation none; NSM confirms observed APIM attacks, and reproduced MSRC guidance links CVE to same incident. Campaign extent unknown.",
+      "notes": "Direct MSRC page inaccessible. NSM advisory originally November 20, updated November 23; CVE CNA record updated December 4. CISA ADP says exploitation none; NSM confirms observed APIM attacks, and reproduced MSRC guidance links CVE to same incident. Campaign extent unknown. CISA deadline 2026-12-07; forensic triage required.",
       "sources": [
         {
           "label": "Norwegian NSM primary incident advisory",
@@ -1917,10 +1917,27 @@
         {
           "label": "MSRC reproduction",
           "url": "https://www.openadvisories.org/advisory/MSRC-CVE-2026-139934"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Cloud Platform / IAM / SOC",
-      "sla": "Assess within 4 hours; rotate affected credentials within 24 hours"
+      "sla": "Assess within 4 hours; rotate affected credentials within 24 hours",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "event": "CISA KEV addition",
+          "summary": "CISA confirms exploitation of APIM Classic authorization weakness; administrative and secrets operations at risk.",
+          "sources": [
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ]
+        }
+      ]
     },
     {
       "cve": "CVE-2026-136858",
@@ -2236,6 +2253,76 @@
       ],
       "owner": "Healthcare Application Operations; SOC; IAM",
       "sla": "4h assessment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "vendor": "Ping Identity",
+      "technology": "PingIDM",
+      "asset": "Identity",
+      "date": "2026-12-04",
+      "event": "CISA KEV addition",
+      "evidence": "Official CISA KEV inclusion",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authenticated script execution through policy validation may compromise PingIDM.",
+      "impact": "Identity management compromise",
+      "action": "Apply vendor mitigations and perform forensic triage.",
+      "hunt": "Review unexpected privileged operations and identity changes.",
+      "affected": null,
+      "fixed": null,
+      "patch": "Vendor guidance referenced by CISA; exact versions unverified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-07; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        }
+      ],
+      "owner": "IAM and SOC",
+      "sla": "4h assessment; 24h containment"
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "vendor": "Ping Identity",
+      "technology": "PingIDM",
+      "asset": "Identity",
+      "date": "2026-12-04",
+      "event": "CISA KEV addition",
+      "evidence": "Official CISA KEV inclusion",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Lower-privileged users may bypass field-level permissions and gain elevated authority.",
+      "impact": "Identity management compromise",
+      "action": "Apply vendor mitigations and perform forensic triage.",
+      "hunt": "Review unexpected privileged operations and identity changes.",
+      "affected": null,
+      "fixed": null,
+      "patch": "Vendor guidance referenced by CISA; exact versions unverified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-07; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        }
+      ],
+      "owner": "IAM and SOC",
+      "sla": "4h assessment; 24h containment"
     }
   ]
 }
