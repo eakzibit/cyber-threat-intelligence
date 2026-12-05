@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-05T06:28:46.499Z",
+  "as_of": "2026-12-05T16:27:26.237Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2703,6 +2703,254 @@
       "cve": "CVE-2026-58072",
       "score": 9,
       "summary": "Arbitrary file write with potential remote execution in demonstrated chain."
+    },
+    {
+      "cve": "CVE-2026-79850",
+      "vendor": "HPE",
+      "technology": "ArubaOS",
+      "asset": "Network",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": 10,
+      "cvss_version": null,
+      "summary": "Root access demonstrated on Aruba 7220; patch validated",
+      "impact": "Root access demonstrated on Aruba 7220; patch validated",
+      "action": "Restrict management access and apply HPE fix",
+      "hunt": "Review privileged logins and configuration changes",
+      "affected": "AOS-8 Mobility Controllers",
+      "fixed": "Unverified",
+      "patch": "Available; exact build unverified",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Network Engineering",
+      "sla": "4h assessment; 24h containment or remediation"
+    },
+    {
+      "cve": "CVE-2024-38077",
+      "vendor": "Microsoft",
+      "technology": "Remote Desktop Licensing",
+      "asset": "Infrastructure",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote execution demonstrated using a multi-flaw chain",
+      "impact": "Remote execution demonstrated using a multi-flaw chain",
+      "action": "Apply Microsoft security updates; restrict licensing service access",
+      "hunt": "Review service crashes and unexpected processes",
+      "affected": "Remote Desktop Licensing Server",
+      "fixed": "Unverified",
+      "patch": "Available; KB mapping unverified",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Windows Server Engineering",
+      "sla": "24h assessment; 72h remediation"
+    },
+    {
+      "cve": "CVE-2026-40369",
+      "vendor": "Microsoft",
+      "technology": "Windows kernel",
+      "asset": "Endpoint",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Local SYSTEM escalation demonstrated on Windows 11 24H2",
+      "impact": "Local SYSTEM escalation demonstrated on Windows 11 24H2",
+      "action": "Apply May 2026 or superseding security updates",
+      "hunt": "Review unexpected privileged processes",
+      "affected": "Windows 11 24H2 demonstrated",
+      "fixed": "Unverified",
+      "patch": "Available; exact builds unverified",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Endpoint Engineering",
+      "sla": "24h assessment; 72h remediation"
+    },
+    {
+      "cve": "CVE-2026-137330",
+      "vendor": "vBulletin",
+      "technology": "vBulletin",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated remote execution reproduced on 6.1.1",
+      "impact": "Unauthenticated remote execution reproduced on 6.1.1",
+      "action": "Upgrade to supported fixed release; restrict exposure",
+      "hunt": "Review web server child processes and unexpected files",
+      "affected": "6.1.1 demonstrated",
+      "fixed": "Unverified",
+      "patch": "Available; vendor version mapping unverified",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Web Platform Engineering",
+      "sla": "4h assessment; 24h containment or remediation"
+    },
+    {
+      "cve": "CVE-2026-0300",
+      "vendor": "Palo Alto Networks",
+      "technology": "PAN-OS",
+      "asset": "Network",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "New researcher demonstration; historical exploitation reported",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "New demonstration of unauthenticated portal memory disclosure; prior exploitation and ransomware use reported",
+      "impact": "New demonstration of unauthenticated portal memory disclosure; prior exploitation and ransomware use reported",
+      "action": "Apply vendor fixes; assess credential and certificate exposure",
+      "hunt": "Review portal access and unexpected credential use",
+      "affected": "User-ID Authentication Portal; VM-Series tested",
+      "fixed": "Unverified",
+      "patch": "Available; exact builds unverified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Network Security",
+      "sla": "4h assessment; 24h containment or remediation"
+    },
+    {
+      "cve": "CVE-2026-76519",
+      "vendor": "Cisco",
+      "technology": "Secure Email Gateway",
+      "asset": "Network",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "New researcher demonstration; historical exploitation reported",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Independent root execution reproduced on virtual appliance; prior zero-day exploitation reported",
+      "impact": "Independent root execution reproduced on virtual appliance; prior zero-day exploitation reported",
+      "action": "Apply vendor fixes and investigate historical compromise",
+      "hunt": "Review unexpected file changes and privileged processes",
+      "affected": "AsyncOS virtual appliance demonstrated",
+      "fixed": "Unverified",
+      "patch": "Exact fixed versions unverified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Messaging Security",
+      "sla": "4h assessment; 24h containment or remediation"
+    },
+    {
+      "cve": "CVE-2026-110264",
+      "vendor": "GitLab",
+      "technology": "GitLab",
+      "asset": "Application",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Research upgraded prior denial-of-service assessment to remote execution",
+      "impact": "Research upgraded prior denial-of-service assessment to remote execution",
+      "action": "Apply vendor security updates and restrict untrusted project creation",
+      "hunt": "Review unusual repository changes and server processes",
+      "affected": "Server-side org-mode rendering",
+      "fixed": "Unverified",
+      "patch": "Exact fixed versions unverified",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "DevSecOps",
+      "sla": "4h assessment; 24h containment or remediation"
+    },
+    {
+      "cve": "CVE-2026-99999",
+      "vendor": "Linux",
+      "technology": "Linux kernel / Firecracker",
+      "asset": "Cloud",
+      "date": "2026-12-04",
+      "event": "VulnCheck independent research publication",
+      "evidence": "Researcher-validated exploitation; no new malicious compromise established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Guest-to-host root execution independently demonstrated with specific network prerequisites",
+      "impact": "Guest-to-host root execution independently demonstrated with specific network prerequisites",
+      "action": "Apply kernel fixes; review guest isolation and inline IPS architecture",
+      "hunt": "Review host anomalies and unexpected privileged processes",
+      "affected": "Guest root and host inline IPS required in demonstrated scenario",
+      "fixed": "Unverified",
+      "patch": "Exact fixed versions unverified",
+      "kev": "No",
+      "published": null,
+      "epss": null,
+      "notes": "Development date is research publication date; exact test date unverified. Vendor remediation mapping incomplete.",
+      "sources": [
+        {
+          "label": "VulnCheck research",
+          "url": "https://docs.vulncheck.com/initial-access/2026-12-04"
+        }
+      ],
+      "owner": "Cloud Platform Engineering",
+      "sla": "24h assessment; 72h remediation"
     }
   ]
 }
