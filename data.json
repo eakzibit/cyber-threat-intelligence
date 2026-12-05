@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-05T00:22:28.633Z",
+  "as_of": "2026-12-05T03:06:53Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2322,6 +2322,316 @@
         }
       ],
       "owner": "IAM and SOC",
+      "sla": "4h assessment; 24h containment"
+    },
+    {
+      "cve": "CVE-2026-93627",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P3",
+      "score": 5.3,
+      "cvss_version": null,
+      "summary": "Meeting cancellation or alteration",
+      "impact": "Calendar integrity risk",
+      "action": "Restrict affected functionality where feasible and monitor vendor fixes",
+      "hunt": "Review unexpected calendar changes and sender authenticity",
+      "affected": "Demonstrated on 10.1.16; full range unverified",
+      "fixed": null,
+      "patch": "No public fix listed in December 2 research",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "24h assessment; 7d mitigation"
+    },
+    {
+      "cve": "CVE-2026-93628",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P3",
+      "score": 5.3,
+      "cvss_version": null,
+      "summary": "Forged attendee response",
+      "impact": "Calendar integrity risk",
+      "action": "Restrict affected functionality where feasible and monitor vendor fixes",
+      "hunt": "Review unexpected calendar changes and sender authenticity",
+      "affected": "Demonstrated on 10.1.16; full range unverified",
+      "fixed": null,
+      "patch": "No public fix listed in December 2 research",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "24h assessment; 7d mitigation"
+    },
+    {
+      "cve": "CVE-2026-93629",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P3",
+      "score": 5.3,
+      "cvss_version": null,
+      "summary": "Forged calendar event",
+      "impact": "Calendar integrity risk",
+      "action": "Restrict affected functionality where feasible and monitor vendor fixes",
+      "hunt": "Review unexpected calendar changes and sender authenticity",
+      "affected": "Demonstrated on 10.1.16; full range unverified",
+      "fixed": null,
+      "patch": "No public fix listed in December 2 research",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "24h assessment; 7d mitigation"
+    },
+    {
+      "cve": "CVE-2026-93647",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 9.3,
+      "cvss_version": null,
+      "summary": "Calendar stored XSS",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Apply latest supported release and audit mailbox activity",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.20; full range unverified",
+      "fixed": "10.1.21",
+      "patch": "Fixed release reported by researcher",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-93648",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 9.3,
+      "cvss_version": null,
+      "summary": "Scheduler stored XSS",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Restrict affected functionality where feasible and monitor vendor fixes",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.21; full range unverified",
+      "fixed": null,
+      "patch": "No public fix listed in December 2 research",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-93641",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 9.3,
+      "cvss_version": null,
+      "summary": "Classic sharing stored XSS",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Apply latest supported release and audit mailbox activity",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.20; full range unverified",
+      "fixed": "10.1.21",
+      "patch": "Fixed release reported by researcher",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-93642",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 9.3,
+      "cvss_version": null,
+      "summary": "Modern sharing stored XSS",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Apply latest supported release and audit mailbox activity",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.20; full range unverified",
+      "fixed": "10.1.21",
+      "patch": "Fixed release reported by researcher",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-50054",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 8.1,
+      "cvss_version": null,
+      "summary": "Persistent mailbox delegation",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Apply latest supported release and audit mailbox activity",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.16; full range unverified",
+      "fixed": "10.1.20",
+      "patch": "Fixed release reported by researcher",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-137843",
+      "vendor": "Zimbra",
+      "technology": "Zimbra Collaboration Suite",
+      "asset": "Application",
+      "date": "2026-12-02",
+      "event": "Rapid7 technical research publication",
+      "evidence": "Researcher demonstration; malicious exploitation not established",
+      "priority": "P2",
+      "score": 8.1,
+      "cvss_version": null,
+      "summary": "Legacy delegation bypass",
+      "impact": "Mailbox confidentiality and account integrity risk",
+      "action": "Restrict affected functionality where feasible and monitor vendor fixes",
+      "hunt": "Audit mailbox delegation, forwarding and unusual session activity",
+      "affected": "Demonstrated on 10.1.20; full range unverified",
+      "fixed": null,
+      "patch": "No public fix listed in December 2 research",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Research publication within baseline; earlier demonstrations may predate baseline. CVSS version unverified.",
+      "sources": [
+        {
+          "label": "Rapid7 primary research",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+        }
+      ],
+      "owner": "Messaging Engineering; SOC",
+      "sla": "4h assessment; 24h mitigation"
+    },
+    {
+      "cve": "CVE-2026-90436",
+      "vendor": "Apache / N-able",
+      "technology": "Apache Axis / N-central",
+      "asset": "Infrastructure",
+      "date": "2026-12-04",
+      "event": "Huntback follow-up campaign research",
+      "evidence": "Previously observed production exploitation; subsequent malicious attempts captured by non-executing decoys",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Continued attacks against N-central through December 2",
+      "impact": "Management server compromise and downstream device risk",
+      "action": "Upgrade to supported fixed release; assess historical compromise",
+      "hunt": "Review unexpected services, credential access and outbound connections",
+      "affected": "Legacy API enabled; exact version range unverified",
+      "fixed": "N-central 2026.4 HF3 blocks legacy APIs",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "KEV added November 18 per researcher. Later decoy attempts do not establish successful production compromise.",
+      "sources": [
+        {
+          "label": "Huntback primary research",
+          "url": "https://huntback.io/blog/ncentral-4everable2shell-three-weeks-on"
+        }
+      ],
+      "owner": "RMM Operations; SOC; Incident Response",
       "sla": "4h assessment; 24h containment"
     }
   ]
