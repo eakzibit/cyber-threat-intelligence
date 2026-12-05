@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-05T03:06:53Z",
+  "as_of": "2026-12-05T06:28:46.499Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2633,6 +2633,76 @@
       ],
       "owner": "RMM Operations; SOC; Incident Response",
       "sla": "4h assessment; 24h containment"
+    },
+    {
+      "vendor": "Veeam",
+      "technology": "Veeam Service Provider Console",
+      "asset": "Infrastructure",
+      "date": "2026-12-02",
+      "event": "Canadian Cyber Centre exploitation warning",
+      "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
+      "priority": "P2",
+      "cvss_version": "4.0",
+      "impact": "Potential compromise of backup management and managed tenants.",
+      "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
+      "hunt": "Review unexpected agent registrations, certificate use, file changes and abnormal processes.",
+      "affected": "Version 9 through 9.2.1.33875",
+      "fixed": "9.3.0.35057",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-08-04",
+      "epss": null,
+      "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
+      "sources": [
+        {
+          "label": "Bishop Fox original research",
+          "url": "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console"
+        },
+        {
+          "label": "Canadian Cyber Centre",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        }
+      ],
+      "owner": "Backup Engineering; Infrastructure Security; SOC",
+      "sla": "4h assessment; 24h remediation or containment",
+      "cve": "CVE-2026-58073",
+      "score": 9.5,
+      "summary": "Agent impersonation and credential exposure."
+    },
+    {
+      "vendor": "Veeam",
+      "technology": "Veeam Service Provider Console",
+      "asset": "Infrastructure",
+      "date": "2026-12-02",
+      "event": "Canadian Cyber Centre exploitation warning",
+      "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
+      "priority": "P2",
+      "cvss_version": "4.0",
+      "impact": "Potential compromise of backup management and managed tenants.",
+      "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
+      "hunt": "Review unexpected agent registrations, certificate use, file changes and abnormal processes.",
+      "affected": "Version 9 through 9.2.1.33875",
+      "fixed": "9.3.0.35057",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-08-04",
+      "epss": null,
+      "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
+      "sources": [
+        {
+          "label": "Bishop Fox original research",
+          "url": "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console"
+        },
+        {
+          "label": "Canadian Cyber Centre",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        }
+      ],
+      "owner": "Backup Engineering; Infrastructure Security; SOC",
+      "sla": "4h assessment; 24h remediation or containment",
+      "cve": "CVE-2026-58072",
+      "score": 9,
+      "summary": "Arbitrary file write with potential remote execution in demonstrated chain."
     }
   ]
 }
