@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-05T16:27:26.237Z",
+  "as_of": "2026-12-06T09:14:44Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2951,6 +2951,37 @@
       ],
       "owner": "Cloud Platform Engineering",
       "sla": "24h assessment; 72h remediation"
+    },
+    {
+      "cve": "CVE-2026-127148",
+      "vendor": "CODESYS",
+      "technology": "CODESYS Control Runtime (PLC2Shell)",
+      "asset": "OT / ICS",
+      "date": "2026-12-02",
+      "event": "Researcher-demonstrated unauthenticated remote code execution",
+      "evidence": "Private researcher demonstration",
+      "priority": "P2",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Limes Security demonstrated remote code execution on Windows, Linux and VxWorks runtimes and a Modicon M241 controller.",
+      "impact": "Potential controller compromise, production disruption and safety implications.",
+      "action": "Inventory embedded runtimes, restrict access and apply OEM-approved updates through safe maintenance procedures.",
+      "hunt": "Review unexpected engineering connections, logic changes, runtime faults and integrity deviations; proposed leads, not validated indicators.",
+      "affected": "Control RTE (SL) 3.0.0.0 to before 3.5.22.50; other variants require OEM mapping.",
+      "fixed": "Windows 3.5.22.50; Linux update planned for December, availability unverified.",
+      "patch": "Partially available",
+      "kev": "Unknown",
+      "published": "2026-11-30",
+      "epss": null,
+      "notes": "Urgent escalation; no confirmed malicious exploitation in cited research. Exploit details withheld.",
+      "sources": [
+        {
+          "label": "Limes Security primary research",
+          "url": "https://limessecurity.com/de/plc2shell-vulnerability/"
+        }
+      ],
+      "owner": "OT Security / Industrial Engineering / SOC",
+      "sla": "4h assessment; 24h containment; 72h remediation planning"
     }
   ]
 }
