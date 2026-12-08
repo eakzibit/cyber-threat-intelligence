@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-07T05:31:11Z",
+  "as_of": "2026-12-08T04:26:49.169Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2988,31 +2988,46 @@
       "vendor": "Microsoft",
       "technology": "Exchange Server OWA",
       "asset": "Application",
-      "date": "2026-12-06",
-      "event": "Vendor confirms exploitation and publishes mitigation",
+      "date": "2026-12-07",
+      "event": "CISA KEV addition and forensic triage requirement",
       "evidence": "Confirmed active exploitation",
       "priority": "P1",
-      "score": null,
+      "score": 9.3,
       "cvss_version": null,
-      "summary": "Microsoft confirms exploitation of an OWA browser-context JavaScript execution vulnerability triggered by malicious email and user interaction.",
+      "summary": "CISA added the previously confirmed exploited Exchange OWA vulnerability to KEV on December 7, with a December 10 deadline and forensic triage required.",
       "impact": "Potential compromise of mailbox session and data accessible to the affected user.",
       "action": "Verify Exchange Emergency Mitigation is applied; use vendor EOMT guidance if automatic mitigation unavailable; restrict OWA access where necessary.",
       "hunt": "Review suspicious email, OWA access, mailbox audit events, unexpected inbox rules and session activity.",
       "affected": "Exchange Server SE all update levels; unsupported 2016/2019 considered vulnerable; Exchange Online unaffected.",
       "fixed": "No permanent fix announced in December 6 vendor post.",
       "patch": "Mitigation available; permanent update pending.",
-      "kev": "Unknown",
+      "kev": "Yes",
       "published": "2026-12-06",
       "epss": null,
-      "notes": "Automatic mitigation requires June 2026 or newer server build; legacy IE modes not protected. Vendor post contains an inconsistent CVE reference in verification paragraph; confirm mitigation via Health Checker and vendor guidance.",
+      "notes": "Automatic mitigation requires June 2026 or newer server build; legacy IE modes not protected. Vendor post contains an inconsistent CVE reference in verification paragraph; confirm mitigation via Health Checker and vendor guidance. CISA KEV added 2026-12-07; due 2026-12-10; forensic triage Yes; ransomware use unknown.",
       "sources": [
         {
           "label": "Microsoft Exchange Team, December 6",
           "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "label": "CISA KEV official mirror",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "CERT-EU advisory December 7",
+          "url": "https://cert.europa.eu/publications/security-advisories/2026-023/pdf"
         }
       ],
       "owner": "Messaging Operations / SOC",
-      "sla": "Mitigate within 4 hours; investigate immediately."
+      "sla": "Mitigate within 4 hours; investigate immediately.",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "event": "Vendor confirms exploitation and publishes mitigation",
+          "summary": "Microsoft confirms exploitation of an OWA browser-context JavaScript execution vulnerability triggered by malicious email and user interaction."
+        }
+      ]
     }
   ]
 }
