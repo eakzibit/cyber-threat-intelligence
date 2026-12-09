@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-09T00:40:24Z",
+  "as_of": "2026-12-09T11:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3034,15 +3034,15 @@
       "vendor": "Microsoft",
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
-      "date": "2026-12-08",
-      "event": "Researcher demonstration and patch release",
-      "evidence": "Researcher demonstrated; corroborated by Akamai; active exploitation not verified",
+      "date": "2026-12-09",
+      "event": "Discovering researcher reports GreyNoise-observed exploitation",
+      "evidence": "Researcher demonstration; in-the-wild exploitation reported by discoverer citing GreyNoise; direct telemetry not retrieved",
       "priority": "P2",
-      "score": null,
-      "cvss_version": null,
-      "summary": "NemesIIS permits unauthenticated remote code execution on IIS with classic ASP.NET, demonstrated on a default installation.",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Searchlight Cyber reports GreyNoise observed exploitation; CERT-EU corroborates the report. Successful malicious compromise not independently established.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
-      "action": "Prioritise internet-facing IIS; apply applicable December 8 .NET Framework security updates; use WAF protection pending patching.",
+      "action": "Emergency patch or contain internet-facing IIS; apply applicable .NET Framework and Windows updates; investigate compromise and rotate exposed secrets after containment.",
       "hunt": "Review IIS and WAF logs, unexpected worker child processes, file changes and outbound connections.",
       "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
       "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
@@ -3050,7 +3050,7 @@
       "kev": "Not verified",
       "published": "2026-12-08",
       "epss": null,
-      "notes": "Urgent escalation for demonstrated unauthenticated remote compromise. Searchlight Cyber research reproduced by a news mirror; direct MSRC and researcher pages inaccessible. No active exploitation verified.",
+      "notes": "Urgent escalation for demonstrated remote compromise and credible reported exploitation; direct telemetry unavailable, P1 confirmation pending.",
       "sources": [
         {
           "label": "Akamai security research",
@@ -3063,10 +3063,66 @@
         {
           "label": "MSRC advisory (direct access unavailable)",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        },
+        {
+          "label": "Searchlight Cyber researcher update",
+          "url": "https://www.slcyber.io/research/nemesiis-writeup"
+        },
+        {
+          "label": "CERT-EU advisory 2026-024",
+          "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
         }
       ],
       "owner": "Windows Infrastructure / Application Security",
-      "sla": "Exposure assessment 4 hours; expedited patching 24 hours where applicable"
+      "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "event": "Researcher demonstration and patch release",
+          "summary": "NemesIIS permits unauthenticated remote code execution on IIS with classic ASP.NET, demonstrated on a default installation.",
+          "evidence": "Researcher demonstrated; corroborated by Akamai; active exploitation not verified",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "technology": "Windows HTTP.sys / IIS",
+      "asset": "Infrastructure",
+      "date": "2026-12-08",
+      "event": "Researcher laboratory demonstration of remote code execution chain and patch release",
+      "evidence": "Researcher demonstrated practical chain; no observed malicious exploitation verified",
+      "priority": "P2",
+      "score": 7.5,
+      "cvss_version": "3.1",
+      "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key.",
+      "impact": "Secret disclosure, application compromise and possible system crash.",
+      "action": "Apply December 8 Windows updates; assess compromise and rotate exposed application secrets. If patch delayed, evaluate disabling HTTP/2 and HTTP/3 with service impact and reboot planning.",
+      "hunt": "Correlate unusual partial-content responses and short-name requests with unexpected IIS worker child processes and HTTP.sys crashes; not definitive indicators.",
+      "affected": "Windows HTTP.sys on affected Windows 10/11 and Server 2019/2022/2025; code execution chain requires susceptible IIS ASP.NET configuration and explicit machine key.",
+      "fixed": "December 8 Windows updates; researcher cites KB5134635 for Server 2025 and KB5133464 for Server 2022; verify applicability.",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-08",
+      "epss": null,
+      "notes": "Urgent P2 for demonstrated remote compromise; researcher chain rating 9.8 CVSS 3.1 differs from vendor flaw rating 7.5. No organisation-specific exposure established.",
+      "sources": [
+        {
+          "label": "Equixly primary research",
+          "url": "https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/"
+        },
+        {
+          "label": "CERT-EU advisory 2026-024",
+          "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+        },
+        {
+          "label": "MSRC advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+        }
+      ],
+      "owner": "Windows Infrastructure / Application Security / SOC",
+      "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
     }
   ]
 }
