@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-08T00:26:25Z",
+  "as_of": "2026-12-09T00:40:24Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -155,6 +155,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; public page https://offensive.agency/ data through 2026-12-07, active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
       "coverage": "Canonical register and official KEV mirror checked; targeted public searches only. Full 72-hour and baseline reconciliation, NVD/CVE.org, NCSC, MSRC, vendor PSIRTs, GHSA, EPSS and campaign primary-source coverage incomplete."
+    },
+    {
+      "date": "2026-12-09",
+      "checked_at": "2026-12-09T00:40:24Z",
+      "register_as_of": "2026-12-09T00:40:24Z",
+      "total": 81,
+      "p1": 47,
+      "kev": 32,
+      "ai": {
+        "active_ips": 6037,
+        "new_ips": 2173,
+        "agent_types": 37,
+        "c2_ips": 31,
+        "multi_agent_ips": 575,
+        "domains": 696
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-08; active and first-seen IPs seven-day window ending that date; other counts as displayed. Aggregate API inaccessible.",
+      "coverage": "Official KEV mirror and targeted public searches; comprehensive 72-hour and baseline reconciliation, direct NVD/CVE.org, MSRC, NCSC, vendor PSIRTs, GHSA, EPSS and sector campaign coverage incomplete."
     }
   ]
 }
