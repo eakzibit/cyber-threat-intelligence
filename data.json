@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-09T11:50:23Z",
+  "as_of": "2026-12-09T14:50:55.819Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3035,22 +3035,22 @@
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
       "date": "2026-12-09",
-      "event": "Discovering researcher reports GreyNoise-observed exploitation",
-      "evidence": "Researcher demonstration; in-the-wild exploitation reported by discoverer citing GreyNoise; direct telemetry not retrieved",
-      "priority": "P2",
+      "event": "Huntress confirms real-world exploitation and successful command execution",
+      "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry",
+      "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Searchlight Cyber reports GreyNoise observed exploitation; CERT-EU corroborates the report. Successful malicious compromise not independently established.",
+      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
-      "action": "Emergency patch or contain internet-facing IIS; apply applicable .NET Framework and Windows updates; investigate compromise and rotate exposed secrets after containment.",
-      "hunt": "Review IIS and WAF logs, unexpected worker child processes, file changes and outbound connections.",
+      "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets.",
+      "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
       "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
       "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
-      "patch": "Available per Akamai",
-      "kev": "Not verified",
+      "patch": "Available; December 8 .NET Framework security update",
+      "kev": "No",
       "published": "2026-12-08",
       "epss": null,
-      "notes": "Urgent escalation for demonstrated remote compromise and credible reported exploitation; direct telemetry unavailable, P1 confirmation pending.",
+      "notes": "P1 based on direct Huntress observations; KEV not listed in catalogue 2026.12.08. No organization-specific exposure established.",
       "sources": [
         {
           "label": "Akamai security research",
@@ -3071,9 +3071,17 @@
         {
           "label": "CERT-EU advisory 2026-024",
           "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+        },
+        {
+          "label": "Huntress primary incident response research",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+        },
+        {
+          "label": "Huntress support advisory",
+          "url": "https://support.huntress.io/hc/en-us/articles/58413236199955-2026-December-NemesIIS"
         }
       ],
-      "owner": "Windows Infrastructure / Application Security",
+      "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
       "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours",
       "history": [
         {
@@ -3082,6 +3090,53 @@
           "summary": "NemesIIS permits unauthenticated remote code execution on IIS with classic ASP.NET, demonstrated on a default installation.",
           "evidence": "Researcher demonstrated; corroborated by Akamai; active exploitation not verified",
           "priority": "P2"
+        },
+        {
+          "cve": "CVE-2026-142748",
+          "vendor": "Microsoft",
+          "technology": "IIS / classic ASP.NET / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-09",
+          "event": "Discovering researcher reports GreyNoise-observed exploitation",
+          "evidence": "Researcher demonstration; in-the-wild exploitation reported by discoverer citing GreyNoise; direct telemetry not retrieved",
+          "priority": "P2",
+          "score": 9.8,
+          "cvss_version": "3.1",
+          "summary": "Searchlight Cyber reports GreyNoise observed exploitation; CERT-EU corroborates the report. Successful malicious compromise not independently established.",
+          "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
+          "action": "Emergency patch or contain internet-facing IIS; apply applicable .NET Framework and Windows updates; investigate compromise and rotate exposed secrets after containment.",
+          "hunt": "Review IIS and WAF logs, unexpected worker child processes, file changes and outbound connections.",
+          "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
+          "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
+          "patch": "Available per Akamai",
+          "kev": "Not verified",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Urgent escalation for demonstrated remote compromise and credible reported exploitation; direct telemetry unavailable, P1 confirmation pending.",
+          "sources": [
+            {
+              "label": "Akamai security research",
+              "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis"
+            },
+            {
+              "label": "Searchlight Cyber research (original link)",
+              "url": "https://www.slcyber.io/research/nemesiis"
+            },
+            {
+              "label": "MSRC advisory (direct access unavailable)",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            },
+            {
+              "label": "Searchlight Cyber researcher update",
+              "url": "https://www.slcyber.io/research/nemesiis-writeup"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
         }
       ]
     },
