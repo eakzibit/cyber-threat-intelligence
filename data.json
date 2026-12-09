@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-09T14:50:55.819Z",
+  "as_of": "2026-12-09T22:50:24Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3178,6 +3178,103 @@
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
       "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+    },
+    {
+      "vendor": "F5",
+      "date": "2026-12-09",
+      "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
+      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+      "priority": "P1",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-12-09",
+      "epss": null,
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history.",
+      "cve": "CVE-2026-144435",
+      "technology": "AI Guardrails and Red Team",
+      "asset": "Application",
+      "score": 8.5,
+      "cvss_version": "4.0",
+      "summary": "Exploited SSRF requiring high-level administrative access and a non-default configuration.",
+      "impact": "Access to internal HTTP services.",
+      "action": "Upgrade to 10.160.5.1; restrict administrative access and assess compromise.",
+      "hunt": "Review admin sessions, configuration changes and unusual internal HTTP requests.",
+      "affected": "10.102.0.7 to before 10.160.5.1",
+      "fixed": "10.160.5.1",
+      "owner": "AI Security / Platform Engineering / SOC",
+      "sources": [
+        {
+          "label": "Canadian Cyber Centre",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249"
+        },
+        {
+          "label": "Replicated F5 CNA record",
+          "url": "https://cve.report/CVE-2026-144435"
+        },
+        {
+          "label": "Vendor advisory (direct retrieval unavailable)",
+          "url": "https://my.f5.com/manage/s/article/K000163962"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-09",
+          "event": "Canadian government exploitation warning",
+          "summary": "Earlier P1 alert; publication pending."
+        }
+      ]
+    },
+    {
+      "vendor": "F5",
+      "date": "2026-12-09",
+      "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
+      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+      "priority": "P1",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-12-09",
+      "epss": null,
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history.",
+      "cve": "CVE-2026-145717",
+      "technology": "BIG-IP APM / VDI",
+      "asset": "Network",
+      "score": 9.3,
+      "cvss_version": "4.0",
+      "summary": "Exploited unauthenticated remote code execution in VDI-enabled BIG-IP APM data plane.",
+      "impact": "Traffic processing compromise and remote access disruption.",
+      "action": "Apply applicable engineering hotfix; restrict exposure and investigate compromise.",
+      "hunt": "Review TMM crashes, anomalous sessions and network activity.",
+      "affected": "21.1, 17.5 and 17.1 release families with APM and VDI; verify exact ranges",
+      "fixed": "21.1.0.4.0.48.3-EHF; other branch hotfixes verify with F5",
+      "owner": "Network Security / Infrastructure / SOC",
+      "sources": [
+        {
+          "label": "Canadian Cyber Centre",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249"
+        },
+        {
+          "label": "Replicated CVE record",
+          "url": "https://www.openadvisories.org/vuln/CVE-2026-145717"
+        },
+        {
+          "label": "Vendor advisory (direct retrieval unavailable)",
+          "url": "https://my.f5.com/manage/s/article/K000163963"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-09",
+          "event": "NCSC-NL vendor-attributed exploitation warning",
+          "summary": "Earlier P1 alert for BIG-IP APM VDI."
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Canadian government corroboration",
+          "summary": "Both F5 vulnerabilities reported exploited."
+        }
+      ]
     }
   ]
 }
