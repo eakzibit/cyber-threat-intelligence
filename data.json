@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-08T04:26:49.169Z",
+  "as_of": "2026-12-09T00:40:24Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3028,6 +3028,45 @@
           "summary": "Microsoft confirms exploitation of an OWA browser-context JavaScript execution vulnerability triggered by malicious email and user interaction."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "technology": "IIS / classic ASP.NET / .NET Framework",
+      "asset": "Application",
+      "date": "2026-12-08",
+      "event": "Researcher demonstration and patch release",
+      "evidence": "Researcher demonstrated; corroborated by Akamai; active exploitation not verified",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "NemesIIS permits unauthenticated remote code execution on IIS with classic ASP.NET, demonstrated on a default installation.",
+      "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
+      "action": "Prioritise internet-facing IIS; apply applicable December 8 .NET Framework security updates; use WAF protection pending patching.",
+      "hunt": "Review IIS and WAF logs, unexpected worker child processes, file changes and outbound connections.",
+      "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
+      "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
+      "patch": "Available per Akamai",
+      "kev": "Not verified",
+      "published": "2026-12-08",
+      "epss": null,
+      "notes": "Urgent escalation for demonstrated unauthenticated remote compromise. Searchlight Cyber research reproduced by a news mirror; direct MSRC and researcher pages inaccessible. No active exploitation verified.",
+      "sources": [
+        {
+          "label": "Akamai security research",
+          "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis"
+        },
+        {
+          "label": "Searchlight Cyber research (original link)",
+          "url": "https://www.slcyber.io/research/nemesiis"
+        },
+        {
+          "label": "MSRC advisory (direct access unavailable)",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        }
+      ],
+      "owner": "Windows Infrastructure / Application Security",
+      "sla": "Exposure assessment 4 hours; expedited patching 24 hours where applicable"
     }
   ]
 }
