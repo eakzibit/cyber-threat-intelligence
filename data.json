@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-09T22:50:24Z",
+  "as_of": "2026-12-10T10:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3035,8 +3035,8 @@
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
       "date": "2026-12-09",
-      "event": "Huntress confirms real-world exploitation and successful command execution",
-      "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
       "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
@@ -3047,10 +3047,10 @@
       "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
       "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
       "patch": "Available; December 8 .NET Framework security update",
-      "kev": "No",
+      "kev": "Yes",
       "published": "2026-12-08",
       "epss": null,
-      "notes": "P1 based on direct Huntress observations; KEV not listed in catalogue 2026.12.08. No organization-specific exposure established.",
+      "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history.",
       "sources": [
         {
           "label": "Akamai security research",
@@ -3079,6 +3079,10 @@
         {
           "label": "Huntress support advisory",
           "url": "https://support.huntress.io/hc/en-us/articles/58413236199955-2026-December-NemesIIS"
+        },
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3137,6 +3141,15 @@
           ],
           "owner": "Windows Infrastructure / Application Security",
           "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Huntress confirms real-world exploitation and successful command execution",
+          "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data.",
+          "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry",
+          "priority": "P1",
+          "kev": "No",
+          "notes": "P1 based on direct Huntress observations; KEV not listed in catalogue 2026.12.08. No organization-specific exposure established."
         }
       ]
     },
@@ -3182,15 +3195,15 @@
     {
       "vendor": "F5",
       "date": "2026-12-09",
-      "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
-      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record; official CISA KEV confirmation",
       "priority": "P1",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-12-09",
       "epss": null,
       "sla": "Assess within 1 hour; patch or contain within 4 hours",
-      "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history.",
+      "notes": "Official KEV confirmed; CISA deadline 2026-12-23; forensic triage No. Prior notes preserved in history.",
       "cve": "CVE-2026-144435",
       "technology": "AI Guardrails and Red Team",
       "asset": "Application",
@@ -3215,6 +3228,10 @@
         {
           "label": "Vendor advisory (direct retrieval unavailable)",
           "url": "https://my.f5.com/manage/s/article/K000163962"
+        },
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "history": [
@@ -3222,21 +3239,30 @@
           "date": "2026-12-09",
           "event": "Canadian government exploitation warning",
           "summary": "Earlier P1 alert; publication pending."
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
+          "summary": "Exploited SSRF requiring high-level administrative access and a non-default configuration.",
+          "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+          "priority": "P1",
+          "kev": "Unverified",
+          "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history."
         }
       ]
     },
     {
       "vendor": "F5",
       "date": "2026-12-09",
-      "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
-      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record; official CISA KEV confirmation",
       "priority": "P1",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-12-09",
       "epss": null,
       "sla": "Assess within 1 hour; patch or contain within 4 hours",
-      "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history.",
+      "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history.",
       "cve": "CVE-2026-145717",
       "technology": "BIG-IP APM / VDI",
       "asset": "Network",
@@ -3261,6 +3287,10 @@
         {
           "label": "Vendor advisory (direct retrieval unavailable)",
           "url": "https://my.f5.com/manage/s/article/K000163963"
+        },
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "history": [
@@ -3273,8 +3303,125 @@
           "date": "2026-12-09",
           "event": "Canadian government corroboration",
           "summary": "Both F5 vulnerabilities reported exploited."
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Vendor-reported exploitation corroborated by Canadian Cyber Centre",
+          "summary": "Exploited unauthenticated remote code execution in VDI-enabled BIG-IP APM data plane.",
+          "evidence": "Vendor-attributed exploitation in official Canadian government advisory and replicated F5 CNA record",
+          "priority": "P1",
+          "kev": "Unverified",
+          "notes": "Direct F5 advisory unavailable; official KEV mirror dated Dec 8 conflicts with newer replicated KEV entries. Earlier alerts Dec 9 preserved in history."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-131530",
+      "vendor": "Cisco",
+      "technology": "Secure Email Gateway / AsyncOS",
+      "asset": "Network",
+      "date": "2026-12-09",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Confirmed known exploitation via official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote unauthenticated code execution may compromise the appliance with root privileges.",
+      "impact": "Remote unauthenticated code execution may compromise the appliance with root privileges.",
+      "action": "Obtain applicable Cisco security updates; contain exposure and conduct forensic triage.",
+      "hunt": "Review anomalous mail processing, administrative changes and unexpected outbound connections.",
+      "affected": "Multiple versions; verify with Cisco",
+      "fixed": "Unverified",
+      "patch": "Verify vendor update availability",
+      "kev": "Yes",
+      "published": "2026-12-09",
+      "epss": null,
+      "notes": "CISA deadline 2026-12-12; forensic triage Yes. No organisation-specific exposure established.",
+      "sources": [
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Technical or government advisory",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1250"
+        }
+      ],
+      "owner": "Messaging Security / SOC",
+      "sla": "Assess 1 hour; contain 4 hours",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "technology": "Kernel / BPF reuseport",
+      "asset": "Infrastructure",
+      "date": "2026-12-09",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Confirmed known exploitation via official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Local privilege escalation through kernel memory corruption may yield root access.",
+      "impact": "Local privilege escalation through kernel memory corruption may yield root access.",
+      "action": "Apply distribution-approved kernel fixes and conduct forensic triage.",
+      "hunt": "Review unexpected privilege escalation, kernel faults and privileged processes.",
+      "affected": "Verify distribution kernel and backports",
+      "fixed": "Upstream fix referenced by CISA; distribution builds unverified",
+      "patch": "Upstream fix available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-12; forensic triage Yes. No organisation-specific exposure established.",
+      "sources": [
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Technical or government advisory",
+          "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
+        }
+      ],
+      "owner": "Linux Infrastructure / SOC",
+      "sla": "Assess 4 hours; contain or patch 24 hours",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "technology": "WhatsApp / WhatsApp Business Android",
+      "asset": "Application",
+      "date": "2026-12-09",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Confirmed known exploitation via official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Messaging content may disclose device IP information; device takeover not established.",
+      "impact": "Messaging content may disclose device IP information; device takeover not established.",
+      "action": "Update to 2.26.17.4 or later approved version.",
+      "hunt": "Review suspicious advertisement-related messages and mobile network telemetry.",
+      "affected": "Before 2.26.17.4",
+      "fixed": "2.26.17.4",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-23; forensic triage No. No organisation-specific exposure established.",
+      "sources": [
+        {
+          "label": "CISA KEV catalogue 2026.12.09",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Technical or government advisory",
+          "url": "https://www.whatsapp.com/security/advisories/2026"
+        }
+      ],
+      "owner": "Mobile Security",
+      "sla": "Assess 4 hours; update 24 hours",
+      "history": []
     }
   ]
 }
