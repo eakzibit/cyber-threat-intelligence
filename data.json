@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-10T20:50:25Z",
+  "as_of": "2026-12-10T22:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3457,6 +3457,41 @@
       ],
       "owner": "Network Security / SOC",
       "sla": "Assess within 1 hour; patch or mitigate within 4 hours"
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "technology": "IIS / Windows / .NET Framework",
+      "asset": "Application",
+      "date": "2026-12-10",
+      "event": "Vendor confirms active exploitation and releases emergency update",
+      "evidence": "Microsoft MSRC primary advisory confirms active exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update.",
+      "impact": "Potential sensitive data exposure, protected functionality access, denial of service or remote code execution.",
+      "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment.",
+      "hunt": "Review IIS worker anomalies, suspicious assemblies, web shells and Defender alerts; investigate exposed ASP.NET machine keys.",
+      "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
+      "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-12-10",
+      "epss": null,
+      "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only.",
+      "sources": [
+        {
+          "label": "Microsoft MSRC primary guidance",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+        },
+        {
+          "label": "Microsoft Security Update Guide",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+        }
+      ],
+      "owner": "Windows Infrastructure / Application Security / SOC",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours"
     }
   ]
 }
