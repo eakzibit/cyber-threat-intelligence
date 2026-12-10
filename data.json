@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-10T10:50:22Z",
+  "as_of": "2026-12-10T20:50:25Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3422,6 +3422,41 @@
       "owner": "Mobile Security",
       "sla": "Assess 4 hours; update 24 hours",
       "history": []
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "technology": "PAN-OS / Panorama / Prisma Access",
+      "asset": "Network",
+      "date": "2026-12-09",
+      "event": "Vendor disclosure and observed exploit attempts",
+      "evidence": "Vendor confirms exploit attempts against unpatched unmitigated devices; successful compromise not established",
+      "priority": "P1",
+      "score": 8.3,
+      "cvss_version": "4.0",
+      "summary": "SAML signature validation weakness permits unauthenticated denial of service or unauthorized internal requests.",
+      "impact": "Firewall or VPN disruption, potential internal service access.",
+      "action": "Apply branch-specific fixes; replace active SAML profiles with alternative authentication where necessary; restrict administrative access; enable applicable threat prevention signatures.",
+      "hunt": "Review SAML authentication anomalies, unexpected reboots, maintenance-mode events and unusual firewall-originated internal requests.",
+      "affected": "PAN-OS 10.2, 11.1, 11.2, 12.1, 12.2 and specified Prisma Access versions with active SAML; Cloud NGFW unaffected.",
+      "fixed": "PAN-OS 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 or applicable branch hotfix; see vendor matrix. Some hotfixes ETA Dec 16.",
+      "patch": "Available for multiple branches; some hotfixes pending",
+      "kev": "Not verified",
+      "published": "2026-12-09",
+      "epss": null,
+      "notes": "Vendor advisory updated Dec 10. Secondary reports of Dec 10 KEV addition conflict with official mirror version Dec 9; do not mark KEV Yes yet. P1 based on observed attacks, not confirmed successful compromise.",
+      "sources": [
+        {
+          "label": "Vendor PSIRT",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+        },
+        {
+          "label": "NHS England",
+          "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4916"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Assess within 1 hour; patch or mitigate within 4 hours"
     }
   ]
 }
