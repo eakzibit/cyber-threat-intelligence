@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-10T22:50:22Z",
+  "as_of": "2026-12-11T03:50:21Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1944,9 +1944,9 @@
       "vendor": "JetBrains",
       "technology": "TeamCity On-Premises",
       "asset": "Application",
-      "date": "2026-12-04",
-      "event": "Researcher reports active exploitation",
-      "evidence": "Indexed original watchTowr advisory explicitly marks exploitation in the wild; direct page retrieval unavailable.",
+      "date": "2026-12-10",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Indexed original watchTowr advisory explicitly marks exploitation in the wild; direct page retrieval unavailable.; official CISA KEV confirmation",
       "priority": "P1",
       "score": 9.1,
       "cvss_version": "3.1",
@@ -1957,10 +1957,10 @@
       "affected": "Affected on-premises releases; exact ranges not reverified",
       "fixed": "2026.1.7; 2026.2.3; 2026.3 (previous government advisory verification)",
       "patch": "Available per prior government advisory",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-12-02",
       "epss": null,
-      "notes": "Original researcher advisory indexed on 4 December; full page inaccessible. Production compromise not established.",
+      "notes": "Original researcher advisory indexed on 4 December; full page inaccessible. Production compromise not established.; KEV confirmed in catalogue 2026.12.10.",
       "sources": [
         {
           "label": "watchTowr advisory",
@@ -1969,10 +1969,55 @@
         {
           "label": "Canadian Centre for Cyber Security",
           "url": "https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "DevSecOps; SOC",
-      "sla": "4h assessment; 24h remediation"
+      "sla": "4h assessment; 24h remediation",
+      "history": [
+        {
+          "cve": "CVE-2026-136858",
+          "vendor": "JetBrains",
+          "technology": "TeamCity On-Premises",
+          "asset": "Application",
+          "date": "2026-12-04",
+          "event": "Researcher reports active exploitation",
+          "evidence": "Indexed original watchTowr advisory explicitly marks exploitation in the wild; direct page retrieval unavailable.",
+          "priority": "P1",
+          "score": 9.1,
+          "cvss_version": "3.1",
+          "summary": "Authentication bypass affecting TeamCity build-agent trust.",
+          "impact": "Potential CI/CD credential exposure and build integrity compromise.",
+          "action": "Verify vendor updates, restrict exposure and investigate agent activity.",
+          "hunt": "Review unexpected agent connections, build changes and credential use.",
+          "affected": "Affected on-premises releases; exact ranges not reverified",
+          "fixed": "2026.1.7; 2026.2.3; 2026.3 (previous government advisory verification)",
+          "patch": "Available per prior government advisory",
+          "kev": "Unverified",
+          "published": "2026-12-02",
+          "epss": null,
+          "notes": "Original researcher advisory indexed on 4 December; full page inaccessible. Production compromise not established.",
+          "sources": [
+            {
+              "label": "watchTowr advisory",
+              "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"
+            },
+            {
+              "label": "Canadian Centre for Cyber Security",
+              "url": "https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224"
+            },
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "DevSecOps; SOC",
+          "sla": "4h assessment; 24h remediation"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-124469",
@@ -3034,13 +3079,13 @@
       "vendor": "Microsoft",
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
-      "date": "2026-12-09",
-      "event": "Official CISA KEV inclusion",
+      "date": "2026-12-10",
+      "event": "FortiGuard exploitation telemetry",
       "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
       "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data.",
+      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
       "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets.",
       "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
@@ -3083,6 +3128,10 @@
         {
           "label": "CISA KEV catalogue 2026.12.09",
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "FortiGuard Labs",
+          "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3150,6 +3199,69 @@
           "priority": "P1",
           "kev": "No",
           "notes": "P1 based on direct Huntress observations; KEV not listed in catalogue 2026.12.08. No organization-specific exposure established."
+        },
+        {
+          "cve": "CVE-2026-142748",
+          "vendor": "Microsoft",
+          "technology": "IIS / classic ASP.NET / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-09",
+          "event": "Official CISA KEV inclusion",
+          "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
+          "priority": "P1",
+          "score": 9.8,
+          "cvss_version": "3.1",
+          "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data.",
+          "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
+          "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets.",
+          "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
+          "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
+          "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
+          "patch": "Available; December 8 .NET Framework security update",
+          "kev": "Yes",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history.",
+          "sources": [
+            {
+              "label": "Akamai security research",
+              "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis"
+            },
+            {
+              "label": "Searchlight Cyber research (original link)",
+              "url": "https://www.slcyber.io/research/nemesiis"
+            },
+            {
+              "label": "MSRC advisory (direct access unavailable)",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            },
+            {
+              "label": "Searchlight Cyber researcher update",
+              "url": "https://www.slcyber.io/research/nemesiis-writeup"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            },
+            {
+              "label": "Huntress primary incident response research",
+              "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+            },
+            {
+              "label": "Huntress support advisory",
+              "url": "https://support.huntress.io/hc/en-us/articles/58413236199955-2026-December-NemesIIS"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.09",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "FortiGuard Labs",
+              "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
         }
       ]
     },
@@ -3428,9 +3540,9 @@
       "vendor": "Palo Alto Networks",
       "technology": "PAN-OS / Panorama / Prisma Access",
       "asset": "Network",
-      "date": "2026-12-09",
-      "event": "Vendor disclosure and observed exploit attempts",
-      "evidence": "Vendor confirms exploit attempts against unpatched unmitigated devices; successful compromise not established",
+      "date": "2026-12-10",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Vendor confirms exploit attempts against unpatched unmitigated devices; successful compromise not established; official CISA KEV confirmation",
       "priority": "P1",
       "score": 8.3,
       "cvss_version": "4.0",
@@ -3441,10 +3553,10 @@
       "affected": "PAN-OS 10.2, 11.1, 11.2, 12.1, 12.2 and specified Prisma Access versions with active SAML; Cloud NGFW unaffected.",
       "fixed": "PAN-OS 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 or applicable branch hotfix; see vendor matrix. Some hotfixes ETA Dec 16.",
       "patch": "Available for multiple branches; some hotfixes pending",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-09",
       "epss": null,
-      "notes": "Vendor advisory updated Dec 10. Secondary reports of Dec 10 KEV addition conflict with official mirror version Dec 9; do not mark KEV Yes yet. P1 based on observed attacks, not confirmed successful compromise.",
+      "notes": "Vendor advisory updated Dec 10. Secondary reports of Dec 10 KEV addition conflict with official mirror version Dec 9; do not mark KEV Yes yet. P1 based on observed attacks, not confirmed successful compromise.; KEV confirmed in catalogue 2026.12.10.",
       "sources": [
         {
           "label": "Vendor PSIRT",
@@ -3453,10 +3565,55 @@
         {
           "label": "NHS England",
           "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4916"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Network Security / SOC",
-      "sla": "Assess within 1 hour; patch or mitigate within 4 hours"
+      "sla": "Assess within 1 hour; patch or mitigate within 4 hours",
+      "history": [
+        {
+          "cve": "CVE-2026-0342",
+          "vendor": "Palo Alto Networks",
+          "technology": "PAN-OS / Panorama / Prisma Access",
+          "asset": "Network",
+          "date": "2026-12-09",
+          "event": "Vendor disclosure and observed exploit attempts",
+          "evidence": "Vendor confirms exploit attempts against unpatched unmitigated devices; successful compromise not established",
+          "priority": "P1",
+          "score": 8.3,
+          "cvss_version": "4.0",
+          "summary": "SAML signature validation weakness permits unauthenticated denial of service or unauthorized internal requests.",
+          "impact": "Firewall or VPN disruption, potential internal service access.",
+          "action": "Apply branch-specific fixes; replace active SAML profiles with alternative authentication where necessary; restrict administrative access; enable applicable threat prevention signatures.",
+          "hunt": "Review SAML authentication anomalies, unexpected reboots, maintenance-mode events and unusual firewall-originated internal requests.",
+          "affected": "PAN-OS 10.2, 11.1, 11.2, 12.1, 12.2 and specified Prisma Access versions with active SAML; Cloud NGFW unaffected.",
+          "fixed": "PAN-OS 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 or applicable branch hotfix; see vendor matrix. Some hotfixes ETA Dec 16.",
+          "patch": "Available for multiple branches; some hotfixes pending",
+          "kev": "Not verified",
+          "published": "2026-12-09",
+          "epss": null,
+          "notes": "Vendor advisory updated Dec 10. Secondary reports of Dec 10 KEV addition conflict with official mirror version Dec 9; do not mark KEV Yes yet. P1 based on observed attacks, not confirmed successful compromise.",
+          "sources": [
+            {
+              "label": "Vendor PSIRT",
+              "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+            },
+            {
+              "label": "NHS England",
+              "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4916"
+            },
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "Network Security / SOC",
+          "sla": "Assess within 1 hour; patch or mitigate within 4 hours"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-105519",
@@ -3492,6 +3649,41 @@
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
       "sla": "Assess within 1 hour; patch or contain within 4 hours"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "technology": "FortiAnalyzer / FortiManager",
+      "asset": "Network",
+      "date": "2026-12-10",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "CISA confirms known exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Improper authentication permits unauthorized administrative commands.",
+      "impact": "Management appliance compromise and potential downstream exposure.",
+      "action": "Apply vendor mitigations and updates; restrict management access; perform forensic triage.",
+      "hunt": "Review unexpected administrative activity, accounts and configuration changes.",
+      "affected": "Exact versions not independently verified",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor mitigation guidance referenced by CISA",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-13; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Fortinet PSIRT",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Assess within 1 hour; contain or remediate within 4 hours"
     }
   ]
 }
