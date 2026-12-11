@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-10T00:50:25Z",
+  "as_of": "2026-12-11T03:50:21Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -191,6 +191,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-09; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
       "coverage": "Canonical register checked; official CISA main site and JSON inaccessible; mirror dated December 8 conflicts with newer secondary reports. Targeted searches only; full 72-hour and baseline reconciliation, NVD/CVE.org, MSRC, NCSC, vendor PSIRTs, GHSA, EPSS and sector campaign coverage incomplete."
+    },
+    {
+      "date": "2026-12-11",
+      "checked_at": "2026-12-11T03:50:21Z",
+      "register_as_of": "2026-12-11T03:50:21Z",
+      "total": 90,
+      "p1": 56,
+      "kev": 41,
+      "ai": {
+        "active_ips": 6741,
+        "new_ips": 2844,
+        "agent_types": 37,
+        "c2_ips": 29,
+        "multi_agent_ips": 710,
+        "domains": 1002
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-10; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
+      "coverage": "Official KEV mirror refreshed; targeted exploitation searches and canonical reconciliation partial; comprehensive 72-hour and fixed-baseline scans, NVD/CVE.org, MSRC, GHSA, EPSS and sector/AI campaign review incomplete."
     }
   ]
 }
