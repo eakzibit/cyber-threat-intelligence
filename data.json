@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-11T03:50:21Z",
+  "as_of": "2026-12-11T05:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3080,12 +3080,12 @@
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
       "date": "2026-12-10",
-      "event": "FortiGuard exploitation telemetry",
+      "event": "Fluency firsthand compromise observations and new detections; CISA ransomware classification",
       "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
       "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises.",
+      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
       "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets.",
       "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
@@ -3095,7 +3095,7 @@
       "kev": "Yes",
       "published": "2026-12-08",
       "epss": null,
-      "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history.",
+      "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history. CISA ransomware campaign use Known; timing of classification change not established. Fluency telemetry may overlap other providers.",
       "sources": [
         {
           "label": "Akamai security research",
@@ -3132,6 +3132,14 @@
         {
           "label": "FortiGuard Labs",
           "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
+        },
+        {
+          "label": "Fluency primary advisory",
+          "url": "https://manual.fluencysecurity.com/splash/2026-12-10-nemesiis-iis-exploitation/"
+        },
+        {
+          "label": "CISA KEV catalogue 2026.12.10",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3258,6 +3266,77 @@
             {
               "label": "FortiGuard Labs",
               "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "cve": "CVE-2026-142748",
+          "vendor": "Microsoft",
+          "technology": "IIS / classic ASP.NET / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-10",
+          "event": "FortiGuard exploitation telemetry",
+          "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
+          "priority": "P1",
+          "score": 9.8,
+          "cvss_version": "3.1",
+          "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises.",
+          "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
+          "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets.",
+          "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
+          "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
+          "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
+          "patch": "Available; December 8 .NET Framework security update",
+          "kev": "Yes",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history.",
+          "sources": [
+            {
+              "label": "Akamai security research",
+              "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis"
+            },
+            {
+              "label": "Searchlight Cyber research (original link)",
+              "url": "https://www.slcyber.io/research/nemesiis"
+            },
+            {
+              "label": "MSRC advisory (direct access unavailable)",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            },
+            {
+              "label": "Searchlight Cyber researcher update",
+              "url": "https://www.slcyber.io/research/nemesiis-writeup"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            },
+            {
+              "label": "Huntress primary incident response research",
+              "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+            },
+            {
+              "label": "Huntress support advisory",
+              "url": "https://support.huntress.io/hc/en-us/articles/58413236199955-2026-December-NemesIIS"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.09",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "FortiGuard Labs",
+              "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
+            },
+            {
+              "label": "Fluency primary advisory",
+              "url": "https://manual.fluencysecurity.com/splash/2026-12-10-nemesiis-iis-exploitation/"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.10",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
             }
           ],
           "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3621,8 +3700,8 @@
       "technology": "IIS / Windows / .NET Framework",
       "asset": "Application",
       "date": "2026-12-10",
-      "event": "Vendor confirms active exploitation and releases emergency update",
-      "evidence": "Microsoft MSRC primary advisory confirms active exploitation",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "Microsoft MSRC primary advisory confirms active exploitation; official CISA KEV",
       "priority": "P1",
       "score": null,
       "cvss_version": null,
@@ -3633,10 +3712,10 @@
       "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
       "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-12-10",
       "epss": null,
-      "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only.",
+      "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only. CISA deadline 2026-12-13; forensic triage required. Affected application uses ASP.NET Forms authentication and configuration-based access restrictions.",
       "sources": [
         {
           "label": "Microsoft MSRC primary guidance",
@@ -3645,10 +3724,55 @@
         {
           "label": "Microsoft Security Update Guide",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+        },
+        {
+          "label": "CISA KEV catalogue 2026.12.10",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
-      "sla": "Assess within 1 hour; patch or contain within 4 hours"
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "history": [
+        {
+          "cve": "CVE-2026-105519",
+          "vendor": "Microsoft",
+          "technology": "IIS / Windows / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-10",
+          "event": "Vendor confirms active exploitation and releases emergency update",
+          "evidence": "Microsoft MSRC primary advisory confirms active exploitation",
+          "priority": "P1",
+          "score": null,
+          "cvss_version": null,
+          "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update.",
+          "impact": "Potential sensitive data exposure, protected functionality access, denial of service or remote code execution.",
+          "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment.",
+          "hunt": "Review IIS worker anomalies, suspicious assemblies, web shells and Defender alerts; investigate exposed ASP.NET machine keys.",
+          "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
+          "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
+          "patch": "Available",
+          "kev": "Unverified",
+          "published": "2026-12-10",
+          "epss": null,
+          "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only.",
+          "sources": [
+            {
+              "label": "Microsoft MSRC primary guidance",
+              "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+            },
+            {
+              "label": "Microsoft Security Update Guide",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.10",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC",
+          "sla": "Assess within 1 hour; patch or contain within 4 hours"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-147577",
