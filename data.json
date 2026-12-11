@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-11T11:50:22Z",
+  "as_of": "2026-12-11T18:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3861,15 +3861,15 @@
       "vendor": "Microsoft",
       "technology": "IIS / Windows / .NET Framework",
       "asset": "Application",
-      "date": "2026-12-10",
-      "event": "Microsoft expands Azure WAF mitigation guidance",
+      "date": "2026-12-11",
+      "event": "NHS England confirms separate IIS and NemesIIS updates required",
       "evidence": "Microsoft MSRC primary advisory confirms active exploitation; official CISA KEV",
       "priority": "P1",
-      "score": null,
-      "cvss_version": null,
-      "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update. Microsoft provides custom blocking rules for Azure Front Door, Application Gateway and Application Gateway for Containers; coverage is limited to known patterns and does not replace patching.",
+      "score": 8.1,
+      "cvss_version": "3.x",
+      "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update. Microsoft provides custom blocking rules for Azure Front Door, Application Gateway and Application Gateway for Containers; coverage is limited to known patterns and does not replace patching. NHS England confirms the emergency IIS update does not fix NemesIIS; both applicable updates are required. New Zealand NCSC reports awareness of machine-key theft from targeted services.",
       "impact": "Potential sensitive data exposure, protected functionality access, denial of service or remote code execution.",
-      "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment. Review vendor custom WAF rules across all three supported Azure services.",
+      "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment. Review vendor custom WAF rules across all three supported Azure services. Verify both the December ASP.NET update and December 10 out-of-band Windows update independently.",
       "hunt": "Review IIS worker anomalies, suspicious assemblies, web shells and Defender alerts; investigate exposed ASP.NET machine keys.",
       "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
       "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
@@ -3877,7 +3877,7 @@
       "kev": "Yes",
       "published": "2026-12-10",
       "epss": null,
-      "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only. CISA deadline 2026-12-13; forensic triage required. Affected application uses ASP.NET Forms authentication and configuration-based access restrictions.",
+      "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only. CISA deadline 2026-12-13; forensic triage required. Affected application uses ASP.NET Forms authentication and configuration-based access restrictions. NHS England reports CVSS v3 8.1; minor version and vector unverified. Huntress reports likely laboratory reproduction, not observed exploitation of this CVE in its customers.",
       "sources": [
         {
           "label": "Microsoft MSRC primary guidance",
@@ -3894,6 +3894,18 @@
         {
           "label": "Microsoft Azure Network Security",
           "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166"
+        },
+        {
+          "label": "NHS England CC-4918",
+          "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4918"
+        },
+        {
+          "label": "New Zealand NCSC",
+          "url": "https://www.ncsc.govt.nz/alerts/cve-2026-105519-affecting-microsoft-internet-information-services-iis/"
+        },
+        {
+          "label": "Huntress research",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
@@ -3952,6 +3964,49 @@
           "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update.",
           "impact": "Potential sensitive data exposure, protected functionality access, denial of service or remote code execution.",
           "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment.",
+          "hunt": "Review IIS worker anomalies, suspicious assemblies, web shells and Defender alerts; investigate exposed ASP.NET machine keys.",
+          "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
+          "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
+          "patch": "Available",
+          "kev": "Yes",
+          "published": "2026-12-10",
+          "epss": null,
+          "notes": "Microsoft rates Critical; numeric CVSS not verified. Azure Front Door WAF mitigation is interim only. CISA deadline 2026-12-13; forensic triage required. Affected application uses ASP.NET Forms authentication and configuration-based access restrictions.",
+          "sources": [
+            {
+              "label": "Microsoft MSRC primary guidance",
+              "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+            },
+            {
+              "label": "Microsoft Security Update Guide",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.10",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "Microsoft Azure Network Security",
+              "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC",
+          "sla": "Assess within 1 hour; patch or contain within 4 hours"
+        },
+        {
+          "cve": "CVE-2026-105519",
+          "vendor": "Microsoft",
+          "technology": "IIS / Windows / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-10",
+          "event": "Microsoft expands Azure WAF mitigation guidance",
+          "evidence": "Microsoft MSRC primary advisory confirms active exploitation; official CISA KEV",
+          "priority": "P1",
+          "score": null,
+          "cvss_version": null,
+          "summary": "Unauthenticated bypass of application access restrictions; impact depends on configuration. Microsoft released an out-of-band update. Microsoft provides custom blocking rules for Azure Front Door, Application Gateway and Application Gateway for Containers; coverage is limited to known patterns and does not replace patching.",
+          "impact": "Potential sensitive data exposure, protected functionality access, denial of service or remote code execution.",
+          "action": "Prioritize exposed IIS; install applicable Windows and .NET updates, restart and verify. Investigate compromise and rotate exposed machine keys after containment. Review vendor custom WAF rules across all three supported Azure services.",
           "hunt": "Review IIS worker anomalies, suspicious assemblies, web shells and Defender alerts; investigate exposed ASP.NET machine keys.",
           "affected": "Applicable supported Windows and Windows Server IIS installations; consult MSRC product matrix.",
           "fixed": "Applicable December 10 out-of-band updates; consult MSRC release notes.",
