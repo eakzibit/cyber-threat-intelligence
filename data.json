@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-11T07:50:22Z",
+  "as_of": "2026-12-11T11:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3079,16 +3079,16 @@
       "vendor": "Microsoft",
       "technology": "IIS / classic ASP.NET / .NET Framework",
       "asset": "Application",
-      "date": "2026-12-11",
-      "event": "SANS honeypot malware upload observation",
-      "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
+      "date": "2026-12-10",
+      "event": "Bitdefender December 10 revision: credential theft, privileged persistence and SQL Server lateral movement",
+      "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation; Bitdefender firsthand post-exploitation telemetry",
       "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known. SANS ISC reports a malware upload to a vulnerable honeypot; execution was not observed. December 10 telemetry showed approximately 400 scanning sources per hour, without observed worm-like acceleration. Investigate unexpected file uploads and malware artifacts.",
+      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known. SANS ISC reports a malware upload to a vulnerable honeypot; execution was not observed. December 10 telemetry showed approximately 400 scanning sources per hour, without observed worm-like acceleration. Investigate unexpected file uploads and malware artifacts. Bitdefender's December 10 revision reports theft of credentials and application secrets, unauthorized administrator accounts, security-control tampering and lateral movement to SQL Server; its initial December 9 report documents attempted ransomware deployment and cryptojacking.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
-      "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets. Investigate unexpected uploads and malware artifacts.",
-      "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
+      "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets. Investigate unexpected uploads and malware artifacts. Extend compromise assessment to identity and database infrastructure; rotate exposed credentials and API keys after containment.",
+      "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety. Review unexpected privileged accounts, anomalous database access and endpoint security tampering.",
       "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
       "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
       "patch": "Available; December 8 .NET Framework security update",
@@ -3144,6 +3144,10 @@
         {
           "label": "SANS ISC primary observation",
           "url": "https://isc.sans.edu/podcastdetail/100111"
+        },
+        {
+          "label": "Bitdefender dated primary advisory",
+          "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3416,6 +3420,85 @@
             {
               "label": "SANS ISC primary observation",
               "url": "https://isc.sans.edu/podcastdetail/100111"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "cve": "CVE-2026-142748",
+          "vendor": "Microsoft",
+          "technology": "IIS / classic ASP.NET / .NET Framework",
+          "asset": "Application",
+          "date": "2026-12-11",
+          "event": "SANS honeypot malware upload observation",
+          "evidence": "Confirmed active exploitation; primary Huntress incident-response telemetry; official CISA KEV confirmation",
+          "priority": "P1",
+          "score": 9.8,
+          "cvss_version": "3.1",
+          "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known. SANS ISC reports a malware upload to a vulnerable honeypot; execution was not observed. December 10 telemetry showed approximately 400 scanning sources per hour, without observed worm-like acceleration. Investigate unexpected file uploads and malware artifacts.",
+          "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
+          "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets. Investigate unexpected uploads and malware artifacts.",
+          "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety.",
+          "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
+          "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
+          "patch": "Available; December 8 .NET Framework security update",
+          "kev": "Yes",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Official KEV confirmed; CISA deadline 2026-12-12; forensic triage Yes. Prior notes preserved in history. CISA ransomware campaign use Known; timing of classification change not established. Fluency telemetry may overlap other providers.",
+          "sources": [
+            {
+              "label": "Akamai security research",
+              "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis"
+            },
+            {
+              "label": "Searchlight Cyber research (original link)",
+              "url": "https://www.slcyber.io/research/nemesiis"
+            },
+            {
+              "label": "MSRC advisory (direct access unavailable)",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            },
+            {
+              "label": "Searchlight Cyber researcher update",
+              "url": "https://www.slcyber.io/research/nemesiis-writeup"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            },
+            {
+              "label": "Huntress primary incident response research",
+              "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+            },
+            {
+              "label": "Huntress support advisory",
+              "url": "https://support.huntress.io/hc/en-us/articles/58413236199955-2026-December-NemesIIS"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.09",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "FortiGuard Labs",
+              "url": "https://filestore.fortinet.com/fortiguard/outbreak_alert/nemesiis/report.pdf"
+            },
+            {
+              "label": "Fluency primary advisory",
+              "url": "https://manual.fluencysecurity.com/splash/2026-12-10-nemesiis-iis-exploitation/"
+            },
+            {
+              "label": "CISA KEV catalogue 2026.12.10",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "SANS ISC primary observation",
+              "url": "https://isc.sans.edu/podcastdetail/100111"
+            },
+            {
+              "label": "Bitdefender dated primary advisory",
+              "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748"
             }
           ],
           "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
