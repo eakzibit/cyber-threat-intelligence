@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-12T05:50:22Z",
+  "as_of": "2026-12-12T09:50:29Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -4211,9 +4211,9 @@
       "impact": "Management appliance compromise and potential downstream exposure.",
       "action": "Apply vendor mitigations and updates; restrict management access; perform forensic triage.",
       "hunt": "Review unexpected administrative activity, accounts and configuration changes.",
-      "affected": "Exact versions not independently verified",
-      "fixed": "Consult vendor advisory",
-      "patch": "Vendor mitigation guidance referenced by CISA",
+      "affected": "FortiManager, FortiAnalyzer and cloud editions: 8.0.1–8.0.2 and 7.6.8; 7.4 and 7.2 unaffected per California CSIC",
+      "fixed": "8.0.3 or later; 7.6.9 or later",
+      "patch": "Available per California CSIC; direct PSIRT retrieval unavailable",
       "kev": "Yes",
       "published": null,
       "epss": null,
@@ -4226,9 +4226,61 @@
         {
           "label": "Fortinet PSIRT",
           "url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+        },
+        {
+          "label": "California CSIC remediation matrix",
+          "url": "https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Remote-Code-Execution-Vulnerability-in-Fortinet-FortiManager-and-FortiAnalyzer.pdf#page=2"
         }
       ],
       "owner": "Network Security / SOC",
+      "sla": "Assess within 1 hour; contain or remediate within 4 hours",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "event": "Government remediation matrix",
+          "summary": "California CSIC confirms affected and fixed releases; observed exploitation reported on FortiManager only.",
+          "sources": [
+            {
+              "label": "California CSIC",
+              "url": "https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Remote-Code-Execution-Vulnerability-in-Fortinet-FortiManager-and-FortiAnalyzer.pdf#page=2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-140097",
+      "vendor": "Vite",
+      "technology": "Vite / vite-plus",
+      "asset": "Application",
+      "date": "2026-12-11",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed known exploitation (CISA); project advisory demonstrates exploitability",
+      "priority": "P1",
+      "score": 9.1,
+      "cvss_version": "4.0",
+      "summary": "Network-exposed development servers permit unauthorized code execution and local file disclosure.",
+      "impact": "Development host compromise and exposure of source code or secrets.",
+      "action": "Restrict development server network access; upgrade to fixed release; perform forensic triage.",
+      "hunt": "Review unexpected Node.js child processes, file access and outbound connections; assess credential exposure.",
+      "affected": "Vite 4.0.0–6.4.5, 7.0.0–7.3.7, 8.0.0–8.1.6, 8.2.0–8.2.4, 8.3.0–8.3.6; vite-plus through 1.5.0; network-exposed dev servers",
+      "fixed": "6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus 1.5.1",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-11-10",
+      "epss": null,
+      "notes": "Project advisory publication date; CVE publication date not independently verified. CISA deadline 2026-12-14; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vite project advisory",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+        }
+      ],
+      "owner": "Application Security / DevSecOps / SOC",
       "sla": "Assess within 1 hour; contain or remediate within 4 hours"
     }
   ]
