@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-12T09:50:29Z",
+  "as_of": "2026-12-12T13:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -3085,10 +3085,10 @@
       "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known. SANS ISC reports a malware upload to a vulnerable honeypot; execution was not observed. December 10 telemetry showed approximately 400 scanning sources per hour, without observed worm-like acceleration. Investigate unexpected file uploads and malware artifacts. Bitdefender's December 10 revision reports theft of credentials and application secrets, unauthorized administrator accounts, security-control tampering and lateral movement to SQL Server; its initial December 9 report documents attempted ransomware deployment and cryptojacking. Microsoft directly observed ARTEX-assisted intrusions, including attempts to access cloud identity, vault secrets and internal services. Acronis December 10 research identifies at least eight operations including DDoS recruitment; stolen machine keys can enable renewed access after patching.",
+      "summary": "Huntress reports exploitation activity affecting at least 300 IIS servers across 200 organizations in its telemetry, including successful command execution. No lateral movement, credential access or theft observed in its investigated data. FortiGuard reports 12,377 blocked attempts in 24 hours to December 10, not confirmed compromises. Fluency reports ten exploited IIS servers across five monitored organizations on December 9–10 and new detections on December 10. CISA catalogue 2026.12.10 marks ransomware campaign use Known. SANS ISC reports a malware upload to a vulnerable honeypot; execution was not observed. December 10 telemetry showed approximately 400 scanning sources per hour, without observed worm-like acceleration. Investigate unexpected file uploads and malware artifacts. Bitdefender's December 10 revision reports theft of credentials and application secrets, unauthorized administrator accounts, security-control tampering and lateral movement to SQL Server; its initial December 9 report documents attempted ransomware deployment and cryptojacking. Microsoft directly observed ARTEX-assisted intrusions, including attempts to access cloud identity, vault secrets and internal services. Acronis December 10 research identifies at least eight operations including DDoS recruitment; stolen machine keys can enable renewed access after patching. Unit 42 reports TDGate (td-agent) among post-exploitation toolsets observed in NemesIIS attacks.",
       "impact": "Server-side code execution with application worker privileges; potential application and data compromise.",
       "action": "Immediately assess exposed IIS, isolate suspected compromised hosts and preserve evidence; apply December 8 .NET Framework and Windows updates, restart and verify; investigate persistence and rotate exposed secrets. Investigate unexpected uploads and malware artifacts. Extend compromise assessment to identity and database infrastructure; rotate exposed credentials and API keys after containment. Install December 8 .NET Framework and December 10 out-of-band Windows updates where applicable; the latter supersedes December 8 Windows update. Perform full server reboot, not IIS restart alone. Verify deployment and use supported application-specific key recovery if compromise suspected.",
-      "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety. Review unexpected privileged accounts, anomalous database access and endpoint security tampering. Investigate unusual cloud identity access, vault access, database queries, internal share access, endpoint protection tampering and DDoS-related outbound traffic.",
+      "hunt": "Correlate IIS logs with paired vbc.exe launches from w3wp.exe, unexpected discovery processes and temporary output files. HTTP response status alone cannot establish safety. Review unexpected privileged accounts, anomalous database access and endpoint security tampering. Investigate unusual cloud identity access, vault access, database queries, internal share access, endpoint protection tampering and DDoS-related outbound traffic. Review Unit 42 TDGate indicators and unauthorized remote-access software.",
       "affected": "Windows Server 2012–2025 with IIS and classic ASP.NET enabled; ASP.NET Core outside scope.",
       "fixed": "Applicable December 8 security updates; exact builds not independently verified.",
       "patch": "Available; December 8 .NET Framework security update",
@@ -3156,6 +3156,10 @@
         {
           "label": "Acronis TRU, December 10",
           "url": "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/"
+        },
+        {
+          "label": "Unit 42 primary research",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
@@ -3598,6 +3602,19 @@
           ],
           "owner": "Windows Infrastructure / Application Security / SOC / Incident Response",
           "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Unit 42 observes TDGate remote-access malware",
+          "summary": "Unit 42 reports TDGate (td-agent) among post-exploitation toolsets observed in NemesIIS attacks.",
+          "evidence": "Firsthand researcher observations",
+          "priority": "P1",
+          "sources": [
+            {
+              "label": "Unit 42 primary research",
+              "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+            }
+          ]
         }
       ]
     },
