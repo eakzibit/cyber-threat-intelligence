@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-12T01:50:22Z",
+  "as_of": "2026-12-13T01:50:22Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -227,6 +227,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-11; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
       "coverage": "Official KEV mirror retrieved; targeted recent search only. Full 72-hour and fixed-baseline reconciliation, NVD/CVE.org, MSRC, GHSA, NCSC, vendor PSIRTs, EPSS and sector/AI campaign review incomplete."
+    },
+    {
+      "date": "2026-12-13",
+      "checked_at": "2026-12-13T01:50:22Z",
+      "register_as_of": "2026-12-12T13:50:22Z",
+      "total": 91,
+      "p1": 57,
+      "kev": 43,
+      "ai": {
+        "active_ips": 6941,
+        "new_ips": 2984,
+        "agent_types": 37,
+        "c2_ips": 32,
+        "multi_agent_ips": 696,
+        "domains": 969
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-12; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
+      "coverage": "Official KEV mirror retrieved; targeted recent searches and Microsoft, NCSC, Health-ISAC reporting reviewed. Full 72-hour and fixed-baseline reconciliation, NVD/CVE.org, MSRC, GHSA, vendor PSIRTs, EPSS and comprehensive sector/AI campaign review incomplete."
     }
   ]
 }
