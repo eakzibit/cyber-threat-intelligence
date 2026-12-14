@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-13T01:50:22Z",
+  "as_of": "2026-12-14T00:50:24Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -245,6 +245,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-12; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API inaccessible.",
       "coverage": "Official KEV mirror retrieved; targeted recent searches and Microsoft, NCSC, Health-ISAC reporting reviewed. Full 72-hour and fixed-baseline reconciliation, NVD/CVE.org, MSRC, GHSA, vendor PSIRTs, EPSS and comprehensive sector/AI campaign review incomplete."
+    },
+    {
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14T00:50:24Z",
+      "register_as_of": "2026-12-13T13:50:22Z",
+      "total": 91,
+      "p1": 57,
+      "kev": 43,
+      "ai": {
+        "active_ips": 7033,
+        "new_ips": 3027,
+        "agent_types": 37,
+        "c2_ips": 33,
+        "multi_agent_ips": 708,
+        "domains": 937
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-13; active and first-seen IPs over seven days ending that date; other counts as displayed. Aggregate API https://offensive.agency/api/v1/stats inaccessible.",
+      "coverage": "Official KEV mirror and targeted recent searches including Microsoft and Unit 42 reviewed; comprehensive 72-hour and fixed-baseline reconciliation, direct NVD/CVE.org, GHSA, MSRC, NCSC, vendor PSIRTs, EPSS and comprehensive sector/AI campaign review incomplete."
     }
   ]
 }
