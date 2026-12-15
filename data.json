@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-14T21:53:55.454Z",
+  "as_of": "2026-12-15T03:50:38.592Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -4618,16 +4618,16 @@
       "vendor": "Vite",
       "technology": "Vite / vite-plus",
       "asset": "Application",
-      "date": "2026-12-11",
-      "event": "CISA KEV inclusion",
-      "evidence": "Confirmed known exploitation (CISA); project advisory demonstrates exploitability",
+      "date": "2026-12-12",
+      "event": "Second exploitation campaign observed targeting AI developer credentials",
+      "evidence": "Confirmed known exploitation (CISA); project advisory demonstrates exploitability; firsthand Lupovis sensor observations of malicious campaign, not confirmed individual victim credential theft",
       "priority": "P1",
       "score": 9.1,
       "cvss_version": "4.0",
-      "summary": "Network-exposed development servers permit unauthorized code execution and local file disclosure.",
-      "impact": "Development host compromise and exposure of source code or secrets.",
-      "action": "Restrict development server network access; upgrade to fixed release; perform forensic triage.",
-      "hunt": "Review unexpected Node.js child processes, file access and outbound connections; assess credential exposure.",
+      "summary": "Lupovis observed a distinct Vite implant targeting AI coding tool credentials on its sensors on December 12; research published December 13. Network-exposed development servers permit unauthorized code execution and local file disclosure.",
+      "impact": "Development host compromise and exposure of source code or secrets. Potential downstream identity and software supply-chain compromise.",
+      "action": "Restrict development server network access; upgrade to fixed release; perform forensic triage. Investigate credential exposure and revoke affected sessions and tokens after containment.",
+      "hunt": "Review unexpected Node.js child processes, file access and outbound connections; assess credential exposure. Investigate unexpected /_sw_rpc requests, runtime modifications and downstream identity activity.",
       "affected": "Vite 4.0.0–6.4.5, 7.0.0–7.3.7, 8.0.0–8.1.6, 8.2.0–8.2.4, 8.3.0–8.3.6; vite-plus through 1.5.0; network-exposed dev servers",
       "fixed": "6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus 1.5.1",
       "patch": "Available",
@@ -4643,10 +4643,22 @@
         {
           "label": "Vite project advisory",
           "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+        },
+        {
+          "label": "Lupovis primary campaign research",
+          "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity"
         }
       ],
       "owner": "Application Security / DevSecOps / SOC",
-      "sla": "Assess within 1 hour; contain or remediate within 4 hours"
+      "sla": "Assess within 1 hour; contain or remediate within 4 hours",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "event": "CISA KEV inclusion",
+          "summary": "Network-exposed development servers permit unauthorized code execution and local file disclosure.",
+          "evidence": "Confirmed known exploitation (CISA); project advisory demonstrates exploitability"
+        }
+      ]
     }
   ]
 }
