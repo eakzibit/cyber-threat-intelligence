@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-15T03:50:38.592Z",
+  "as_of": "2026-12-15T14:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -136,16 +136,16 @@
       "vendor": "Mitel",
       "technology": "MiCollab",
       "asset": "Application",
-      "date": "2026-11-26",
-      "event": "Newly reported APEX Labs pre-disclosure intrusion and enterprise compromise evidence",
+      "date": "2026-12-14",
+      "event": "Lupovis reports second MiCollab AWV exploitation campaign",
       "evidence": "Confirmed exploitation",
       "priority": "P1",
       "score": 10,
       "cvss_version": "3.1",
-      "summary": "Unauthenticated OS command injection in conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established.",
+      "summary": "Unauthenticated OS command injection in conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established. Lupovis observed malicious upload attempts on sensors on December 13 and recovered tooling aimed at directory credentials and backup data. The observed request characteristics fit this CVE but exact attribution is not vendor-confirmed.",
       "impact": "Execution of system commands; service disruption or compromise.",
-      "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials.",
-      "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets.",
+      "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials. Apply revised MISA-2026-0015 hardening guidance separately; restrict untrusted HTTP and HTTPS; assess directory and backup access.",
+      "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets. Review unexpected conferencing web scripts, anomalous directory authentication, outbound tunnels and backup access.",
       "affected": "10.3 (10.3.0.18) and earlier",
       "fixed": "10.3.0.18 plus KB000129195 patch or later fixed release",
       "patch": "Available",
@@ -173,6 +173,10 @@
         {
           "label": "Dated campaign reporting, 26 November",
           "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/"
+        },
+        {
+          "label": "Lupovis primary research, December 14",
+          "url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory"
         }
       ],
       "owner": "Application security / DevSecOps",
@@ -182,6 +186,57 @@
           "date": "2026-11-25",
           "event": "CISA KEV addition",
           "summary": "Unauthenticated OS command injection in conferencing component."
+        },
+        {
+          "cve": "CVE-2026-133323",
+          "vendor": "Mitel",
+          "technology": "MiCollab",
+          "asset": "Application",
+          "date": "2026-11-26",
+          "event": "Newly reported APEX Labs pre-disclosure intrusion and enterprise compromise evidence",
+          "evidence": "Confirmed exploitation",
+          "priority": "P1",
+          "score": 10,
+          "cvss_version": "3.1",
+          "summary": "Unauthenticated OS command injection in conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established.",
+          "impact": "Execution of system commands; service disruption or compromise.",
+          "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials.",
+          "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets.",
+          "affected": "10.3 (10.3.0.18) and earlier",
+          "fixed": "10.3.0.18 plus KB000129195 patch or later fixed release",
+          "patch": "Available",
+          "kev": "Yes",
+          "published": "2026-11-16 (advisory; CVE numbers updated 24 Nov)",
+          "epss": "Not verified",
+          "notes": "Vendor scores; exploit chaining can amplify impact.",
+          "sources": [
+            {
+              "label": "Primary advisory / research",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+            },
+            {
+              "label": "CVE record",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133323"
+            },
+            {
+              "label": "CISA KEV official mirror",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "Accenture APEX Labs primary incident research",
+              "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/"
+            },
+            {
+              "label": "Dated campaign reporting, 26 November",
+              "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/"
+            },
+            {
+              "label": "Lupovis primary research, December 14",
+              "url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory"
+            }
+          ],
+          "owner": "Application security / DevSecOps",
+          "sla": "Immediate assessment; target 24h for exposed systems"
         }
       ]
     },
@@ -298,16 +353,16 @@
       "vendor": "Mitel",
       "technology": "MiCollab",
       "asset": "Application",
-      "date": "2026-11-26",
-      "event": "Newly reported APEX Labs pre-disclosure intrusion and enterprise compromise evidence",
+      "date": "2026-12-14",
+      "event": "Lupovis reports second MiCollab AWV exploitation campaign",
       "evidence": "Confirmed exploitation",
       "priority": "P1",
       "score": 5.3,
       "cvss_version": "3.1",
-      "summary": "Unrestricted file uploads in the conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established.",
+      "summary": "Unrestricted file uploads in the conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established. Lupovis observed malicious upload attempts on sensors on December 13 and recovered tooling aimed at directory credentials and backup data. The observed request characteristics fit this CVE but exact attribution is not vendor-confirmed.",
       "impact": "Unauthorised file placement; risk increases in combination with other flaws.",
-      "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials.",
-      "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets.",
+      "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials. Apply revised MISA-2026-0015 hardening guidance separately; restrict untrusted HTTP and HTTPS; assess directory and backup access.",
+      "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets. Review unexpected conferencing web scripts, anomalous directory authentication, outbound tunnels and backup access.",
       "affected": "10.3 (10.3.0.18) and earlier",
       "fixed": "10.3.0.18 plus KB000129195 patch or later fixed release",
       "patch": "Available",
@@ -335,6 +390,10 @@
         {
           "label": "Dated campaign reporting, 26 November",
           "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/"
+        },
+        {
+          "label": "Lupovis primary research, December 14",
+          "url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory"
         }
       ],
       "owner": "Application security / DevSecOps",
@@ -344,6 +403,57 @@
           "date": "2026-11-25",
           "event": "CISA KEV addition",
           "summary": "Unrestricted file uploads in the conferencing component."
+        },
+        {
+          "cve": "CVE-2026-133275",
+          "vendor": "Mitel",
+          "technology": "MiCollab",
+          "asset": "Application",
+          "date": "2026-11-26",
+          "event": "Newly reported APEX Labs pre-disclosure intrusion and enterprise compromise evidence",
+          "evidence": "Confirmed exploitation",
+          "priority": "P1",
+          "score": 5.3,
+          "cvss_version": "3.1",
+          "summary": "Unrestricted file uploads in the conferencing component. Accenture APEX Labs reports pre-patch exploitation of the advisory's vulnerability set, followed by LDAP credential theft, directory access and data exfiltration; exact use of each individual CVE is not established.",
+          "impact": "Unauthorised file placement; risk increases in combination with other flaws.",
+          "action": "Preserve forensic images before changes; restrict AWV including proxy-published paths; apply KB000129195; investigate directory compromise and rotate exposed credentials.",
+          "hunt": "Compare upstream proxy/WAF and host logs; hunt 204.76.203[.]204 from Nov 6 and 204.76.203[.]216 from Nov 12, unexpected web scripts, outbound HTTPS uploads, LDAP connector logons and anomalous Kerberos tickets.",
+          "affected": "10.3 (10.3.0.18) and earlier",
+          "fixed": "10.3.0.18 plus KB000129195 patch or later fixed release",
+          "patch": "Available",
+          "kev": "Yes",
+          "published": "2026-11-16 (advisory; CVE numbers updated 24 Nov)",
+          "epss": "Not verified",
+          "notes": "Vendor scores; exploit chaining can amplify impact.",
+          "sources": [
+            {
+              "label": "Primary advisory / research",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+            },
+            {
+              "label": "CVE record",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133275"
+            },
+            {
+              "label": "CISA KEV official mirror",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "Accenture APEX Labs primary incident research",
+              "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/"
+            },
+            {
+              "label": "Dated campaign reporting, 26 November",
+              "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/"
+            },
+            {
+              "label": "Lupovis primary research, December 14",
+              "url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory"
+            }
+          ],
+          "owner": "Application security / DevSecOps",
+          "sla": "Immediate assessment; target 24h for exposed systems"
         }
       ]
     },
