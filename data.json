@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-16T10:50:24Z",
+  "as_of": "2026-12-16T18:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -4998,6 +4998,45 @@
       ],
       "owner": "Linux Infrastructure / Application Security / SOC",
       "sla": "Assess within 1 hour; patch or contain within 4 hours"
+    },
+    {
+      "cve": "CVE-2026-127507",
+      "vendor": "Oracle",
+      "technology": "Oracle Database XML DB (Oracle24Shell)",
+      "asset": "Database",
+      "date": "2026-12-16",
+      "event": "Original researcher demonstration of unauthenticated remote code execution; patch available",
+      "evidence": "Researcher demonstration",
+      "priority": "P2",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Xint demonstrated remote OS command execution without credentials on a default Oracle Database Free 23.26.3 test installation. No confirmed malicious exploitation.",
+      "impact": "Potential database host compromise, data theft and disruption under database service privileges.",
+      "action": "Restrict listener access to trusted clients and apply December CSPU urgently; assess internal exposure too.",
+      "hunt": "Correlate listener connections with unexpected database service account processes, outbound connections and file changes. Login logs alone cannot exclude compromise.",
+      "affected": "19.3–19.32; 21.3–21.24; 23.4.0–23.26.3",
+      "fixed": "19.33 or later; 23.26.4 or later; 21c December 2026 CSPU per platform guidance",
+      "patch": "Available 2026-12-15",
+      "kev": "No",
+      "published": "2026-12-15",
+      "epss": null,
+      "notes": "Urgent P2 escalation for demonstrated pre-auth remote compromise. Third-party exploit code not independently validated in this check. Public vendor disclosure 15 December; researcher write-up 16 December.",
+      "sources": [
+        {
+          "label": "Oracle December CSPU",
+          "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+        },
+        {
+          "label": "Xint original research",
+          "url": "https://www.oracle24shell.com/"
+        },
+        {
+          "label": "NHS England advisory",
+          "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4922"
+        }
+      ],
+      "owner": "Database Infrastructure / SOC",
+      "sla": "Immediate exposure assessment; patch within 72 hours or sooner for exposed systems"
     }
   ]
 }
