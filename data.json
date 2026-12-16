@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-16T00:50:32Z",
+  "as_of": "2026-12-16T10:50:24Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1352,23 +1352,23 @@
       "vendor": "Broadcom VMware",
       "technology": "vCenter Directory Service",
       "asset": "Infrastructure",
-      "date": "2026-11-25",
-      "event": "Rapid7 validates public authentication-bypass PoC",
-      "evidence": "Validated public PoC; active exploitation unconfirmed",
-      "priority": "P2",
+      "date": "2026-12-15",
+      "event": "CISA KEV inclusion; confirmed exploitation",
+      "evidence": "Validated public PoC; confirmed exploitation per official CISA KEV",
+      "priority": "P1",
       "score": 9.8,
       "cvss_version": "3.1",
-      "summary": "Rapid7 independently validated a public PoC achieving unauthenticated vCenter Directory Service access over LDAP.",
+      "summary": "Rapid7 independently validated a public PoC achieving unauthenticated vCenter Directory Service access over LDAP. CISA added this CVE on 15 December, confirming exploitation.",
       "impact": "Unauthorized access to virtualization management infrastructure; potential administrative compromise.",
-      "action": "Urgently patch vCenter outside normal cycles; restrict management and directory-service access to trusted networks.",
+      "action": "Urgently patch vCenter outside normal cycles; restrict management and directory-service access to trusted networks. Conduct forensic triage.",
       "hunt": "Review directory-service and SSO logs, unexpected privileged accounts, identity changes and anomalous management sessions; preserve appliance logs.",
       "affected": "vCenter 9.1.x, 9.0.x, 8.0 and dependent VMware platforms; consult vendor matrix.",
       "fixed": "9.1.2, 9.0.2.0300, 8.0 U3m; consult Broadcom matrix for dependent products.",
       "patch": "Available; no vendor workaround; not Quick Patch eligible.",
-      "kev": "Not listed in 2026-11-25 catalogue",
+      "kev": "Yes",
       "published": "2026-11-24",
       "epss": "Not verified",
-      "notes": "Distinct from actively exploited CVE-2026-123890. No confirmed in-the-wild exploitation of this CVE.",
+      "notes": "CISA deadline 2026-12-18; forensic triage required; ransomware association unknown. Previous assessment preserved in history.",
       "sources": [
         {
           "label": "Broadcom VMSA-2026-0011",
@@ -1377,10 +1377,51 @@
         {
           "label": "Rapid7 validated PoC",
           "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+        },
+        {
+          "label": "CISA KEV 2026.12.15",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Virtualization Platform / SOC",
-      "sla": "Immediate assessment; target 24h for reachable management systems"
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "history": [
+        {
+          "cve": "CVE-2026-123903",
+          "vendor": "Broadcom VMware",
+          "technology": "vCenter Directory Service",
+          "asset": "Infrastructure",
+          "date": "2026-11-25",
+          "event": "Rapid7 validates public authentication-bypass PoC",
+          "evidence": "Validated public PoC; active exploitation unconfirmed",
+          "priority": "P2",
+          "score": 9.8,
+          "cvss_version": "3.1",
+          "summary": "Rapid7 independently validated a public PoC achieving unauthenticated vCenter Directory Service access over LDAP.",
+          "impact": "Unauthorized access to virtualization management infrastructure; potential administrative compromise.",
+          "action": "Urgently patch vCenter outside normal cycles; restrict management and directory-service access to trusted networks.",
+          "hunt": "Review directory-service and SSO logs, unexpected privileged accounts, identity changes and anomalous management sessions; preserve appliance logs.",
+          "affected": "vCenter 9.1.x, 9.0.x, 8.0 and dependent VMware platforms; consult vendor matrix.",
+          "fixed": "9.1.2, 9.0.2.0300, 8.0 U3m; consult Broadcom matrix for dependent products.",
+          "patch": "Available; no vendor workaround; not Quick Patch eligible.",
+          "kev": "Not listed in 2026-11-25 catalogue",
+          "published": "2026-11-24",
+          "epss": "Not verified",
+          "notes": "Distinct from actively exploited CVE-2026-123890. No confirmed in-the-wild exploitation of this CVE.",
+          "sources": [
+            {
+              "label": "Broadcom VMSA-2026-0011",
+              "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+            },
+            {
+              "label": "Rapid7 validated PoC",
+              "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+            }
+          ],
+          "owner": "Virtualization Platform / SOC",
+          "sla": "Immediate assessment; target 24h for reachable management systems"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-46300",
@@ -4922,6 +4963,41 @@
           "evidence": "Confirmed known exploitation (CISA); project advisory demonstrates exploitability"
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-142119",
+      "vendor": "ONLYOFFICE",
+      "technology": "Workspace / Linux / Mono",
+      "asset": "Application",
+      "date": "2026-12-15",
+      "event": "CISA KEV inclusion; confirmed exploitation",
+      "evidence": "Official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Integrity validation flaw permits unauthenticated remote command execution with service-account privileges.",
+      "impact": "Potential document, application and credential compromise.",
+      "action": "Restrict exposure, consult vendor update guidance and conduct forensic triage.",
+      "hunt": "Unexpected application child processes, file changes, outbound connections and service-account activity.",
+      "affected": "Linux deployments running Mono; exact versions unverified",
+      "fixed": "CISA references Workspace 12.9 release; exact fixed matrix unverified",
+      "patch": "Vendor release referenced by CISA",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-18; forensic triage required; ransomware association unknown. CVSS and original disclosure date not independently verified.",
+      "sources": [
+        {
+          "label": "CISA KEV 2026.12.15",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor release referenced by CISA",
+          "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+        }
+      ],
+      "owner": "Linux Infrastructure / Application Security / SOC",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours"
     }
   ]
 }
