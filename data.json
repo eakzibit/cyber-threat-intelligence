@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-16T18:50:23Z",
+  "as_of": "2026-12-17T03:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2834,10 +2834,10 @@
       "vendor": "Veeam",
       "technology": "Veeam Service Provider Console",
       "asset": "Infrastructure",
-      "date": "2026-12-02",
-      "event": "Canadian Cyber Centre exploitation warning",
-      "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
-      "priority": "P2",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
       "cvss_version": "4.0",
       "impact": "Potential compromise of backup management and managed tenants.",
       "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
@@ -2845,7 +2845,7 @@
       "affected": "Version 9 through 9.2.1.33875",
       "fixed": "9.3.0.35057",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-08-04",
       "epss": null,
       "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
@@ -2857,22 +2857,63 @@
         {
           "label": "Canadian Cyber Centre",
           "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Backup Engineering; Infrastructure Security; SOC",
       "sla": "4h assessment; 24h remediation or containment",
       "cve": "CVE-2026-58073",
       "score": 9.5,
-      "summary": "Agent impersonation and credential exposure."
+      "summary": "Agent impersonation and credential exposure. CISA subsequently confirmed exploitation through KEV inclusion on 16 December.",
+      "history": [
+        {
+          "vendor": "Veeam",
+          "technology": "Veeam Service Provider Console",
+          "asset": "Infrastructure",
+          "date": "2026-12-02",
+          "event": "Canadian Cyber Centre exploitation warning",
+          "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
+          "priority": "P2",
+          "cvss_version": "4.0",
+          "impact": "Potential compromise of backup management and managed tenants.",
+          "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
+          "hunt": "Review unexpected agent registrations, certificate use, file changes and abnormal processes.",
+          "affected": "Version 9 through 9.2.1.33875",
+          "fixed": "9.3.0.35057",
+          "patch": "Available",
+          "kev": "Unverified",
+          "published": "2026-08-04",
+          "epss": null,
+          "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
+          "sources": [
+            {
+              "label": "Bishop Fox original research",
+              "url": "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console"
+            },
+            {
+              "label": "Canadian Cyber Centre",
+              "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+            }
+          ],
+          "owner": "Backup Engineering; Infrastructure Security; SOC",
+          "sla": "4h assessment; 24h remediation or containment",
+          "cve": "CVE-2026-58073",
+          "score": 9.5,
+          "summary": "Agent impersonation and credential exposure."
+        }
+      ]
     },
     {
       "vendor": "Veeam",
       "technology": "Veeam Service Provider Console",
       "asset": "Infrastructure",
-      "date": "2026-12-02",
-      "event": "Canadian Cyber Centre exploitation warning",
-      "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
-      "priority": "P2",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
       "cvss_version": "4.0",
       "impact": "Potential compromise of backup management and managed tenants.",
       "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
@@ -2880,7 +2921,7 @@
       "affected": "Version 9 through 9.2.1.33875",
       "fixed": "9.3.0.35057",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-08-04",
       "epss": null,
       "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
@@ -2892,13 +2933,54 @@
         {
           "label": "Canadian Cyber Centre",
           "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Backup Engineering; Infrastructure Security; SOC",
       "sla": "4h assessment; 24h remediation or containment",
       "cve": "CVE-2026-58072",
       "score": 9,
-      "summary": "Arbitrary file write with potential remote execution in demonstrated chain."
+      "summary": "Arbitrary file write with potential remote execution in demonstrated chain. CISA subsequently confirmed exploitation through KEV inclusion on 16 December.",
+      "history": [
+        {
+          "vendor": "Veeam",
+          "technology": "Veeam Service Provider Console",
+          "asset": "Infrastructure",
+          "date": "2026-12-02",
+          "event": "Canadian Cyber Centre exploitation warning",
+          "evidence": "Researcher-validated practical chain; government-reported exploitation, underlying observations unverified",
+          "priority": "P2",
+          "cvss_version": "4.0",
+          "impact": "Potential compromise of backup management and managed tenants.",
+          "action": "Upgrade to 9.3.0.35057 or later supported fixed release; assess historical compromise.",
+          "hunt": "Review unexpected agent registrations, certificate use, file changes and abnormal processes.",
+          "affected": "Version 9 through 9.2.1.33875",
+          "fixed": "9.3.0.35057",
+          "patch": "Available",
+          "kev": "Unverified",
+          "published": "2026-08-04",
+          "epss": null,
+          "notes": "Original demonstration 2026-08-26; urgent escalation based on December 2 government warning, not independently confirmed malicious exploitation.",
+          "sources": [
+            {
+              "label": "Bishop Fox original research",
+              "url": "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console"
+            },
+            {
+              "label": "Canadian Cyber Centre",
+              "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+            }
+          ],
+          "owner": "Backup Engineering; Infrastructure Security; SOC",
+          "sla": "4h assessment; 24h remediation or containment",
+          "cve": "CVE-2026-58072",
+          "score": 9,
+          "summary": "Arbitrary file write with potential remote execution in demonstrated chain."
+        }
+      ]
     },
     {
       "cve": "CVE-2026-79850",
@@ -4216,20 +4298,20 @@
       "vendor": "Microsoft",
       "technology": "Windows HTTP.sys / IIS",
       "asset": "Infrastructure",
-      "date": "2026-12-11",
-      "event": "Health-ISAC reports member-observed exploitation",
-      "evidence": "Researcher demonstrated practical chain; no observed malicious exploitation verified; Health-ISAC member report, underlying evidence unverified",
-      "priority": "P2",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
       "score": 7.5,
       "cvss_version": "3.1",
-      "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding.",
+      "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding. CISA subsequently confirmed exploitation through KEV inclusion on 16 December.",
       "impact": "Secret disclosure, application compromise and possible system crash.",
       "action": "Apply December 8 Windows updates; assess compromise and rotate exposed application secrets. If patch delayed, evaluate disabling HTTP/2 and HTTP/3 with service impact and reboot planning. Akamai App & API Protector customers should verify rule 3000994 enforcement; this is not a replacement for patching. Accelerate remediation of exposed HTTP.sys systems and assess potential secret exposure.",
       "hunt": "Correlate unusual partial-content responses and short-name requests with unexpected IIS worker child processes and HTTP.sys crashes; not definitive indicators. Correlate rule alerts with IIS and endpoint telemetry. Review anomalous HTTP responses, crashes and suspected application secret misuse.",
       "affected": "Windows HTTP.sys on affected Windows 10/11 and Server 2019/2022/2025; code execution chain requires susceptible IIS ASP.NET configuration and explicit machine key.",
       "fixed": "December 8 Windows updates; researcher cites KB5134635 for Server 2025 and KB5133464 for Server 2022; verify applicability.",
       "patch": "Available",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-08",
       "epss": null,
       "notes": "Urgent P2 for demonstrated remote compromise; researcher chain rating 9.8 CVSS 3.1 differs from vendor flaw rating 7.5. No organisation-specific exposure established.",
@@ -4253,6 +4335,10 @@
         {
           "label": "Health-ISAC advisory hosted by AHA",
           "url": "https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
@@ -4302,6 +4388,53 @@
             {
               "label": "Akamai December 11 mitigation advisory",
               "url": "https://www.akamai.com/blog/security-research/2026/dec/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "cve": "CVE-2026-145705",
+          "vendor": "Microsoft",
+          "technology": "Windows HTTP.sys / IIS",
+          "asset": "Infrastructure",
+          "date": "2026-12-11",
+          "event": "Health-ISAC reports member-observed exploitation",
+          "evidence": "Researcher demonstrated practical chain; no observed malicious exploitation verified; Health-ISAC member report, underlying evidence unverified",
+          "priority": "P2",
+          "score": 7.5,
+          "cvss_version": "3.1",
+          "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding.",
+          "impact": "Secret disclosure, application compromise and possible system crash.",
+          "action": "Apply December 8 Windows updates; assess compromise and rotate exposed application secrets. If patch delayed, evaluate disabling HTTP/2 and HTTP/3 with service impact and reboot planning. Akamai App & API Protector customers should verify rule 3000994 enforcement; this is not a replacement for patching. Accelerate remediation of exposed HTTP.sys systems and assess potential secret exposure.",
+          "hunt": "Correlate unusual partial-content responses and short-name requests with unexpected IIS worker child processes and HTTP.sys crashes; not definitive indicators. Correlate rule alerts with IIS and endpoint telemetry. Review anomalous HTTP responses, crashes and suspected application secret misuse.",
+          "affected": "Windows HTTP.sys on affected Windows 10/11 and Server 2019/2022/2025; code execution chain requires susceptible IIS ASP.NET configuration and explicit machine key.",
+          "fixed": "December 8 Windows updates; researcher cites KB5134635 for Server 2025 and KB5133464 for Server 2022; verify applicability.",
+          "patch": "Available",
+          "kev": "Not verified",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Urgent P2 for demonstrated remote compromise; researcher chain rating 9.8 CVSS 3.1 differs from vendor flaw rating 7.5. No organisation-specific exposure established.",
+          "sources": [
+            {
+              "label": "Equixly primary research",
+              "url": "https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            },
+            {
+              "label": "MSRC advisory",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+            },
+            {
+              "label": "Akamai December 11 mitigation advisory",
+              "url": "https://www.akamai.com/blog/security-research/2026/dec/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read"
+            },
+            {
+              "label": "Health-ISAC advisory hosted by AHA",
+              "url": "https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf"
             }
           ],
           "owner": "Windows Infrastructure / Application Security / SOC",
