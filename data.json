@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T03:50:23Z",
+  "as_of": "2026-12-17T07:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -5170,6 +5170,457 @@
       ],
       "owner": "Database Infrastructure / SOC",
       "sla": "Immediate exposure assessment; patch within 72 hours or sooner for exposed systems"
+    },
+    {
+      "cve": "CVE-2026-151754",
+      "vendor": "Barracuda",
+      "technology": "Email Security Gateway",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "Vendor disclosure and observed exploitation",
+      "evidence": "Vendor confirmed exploitation",
+      "priority": "P1",
+      "score": 9.2,
+      "cvss_version": "4.0",
+      "summary": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
+      "impact": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
+      "action": "Restrict management access; apply BNSF-40690; contact vendor if compromise suspected.",
+      "hunt": "Review unexpected files, scheduled tasks and missing logs.",
+      "affected": "9.2.x–9.4.x; 9.1.x and earlier also affected",
+      "fixed": "BNSF-40690; older releases upgrade to 9.4.0.033",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-16",
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://trust.barracuda.com/security/cve-2026-151754"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-120017",
+      "vendor": "SAP",
+      "technology": "NetWeaver AS ABAP / ABAP Platform",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authentication bypass and privileged impersonation under susceptible configurations.",
+      "impact": "Authentication bypass and privileged impersonation under susceptible configurations.",
+      "action": "Apply SAP note 3849308; review SSO exposure.",
+      "hunt": "Investigate anomalous privileged authentication.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://me.sap.com/notes/3849308"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "technology": "Next.js",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Middleware authorization bypass permits access to protected resources.",
+      "impact": "Middleware authorization bypass permits access to protected resources.",
+      "action": "Apply vendor fixes and review authorization controls.",
+      "hunt": "Review unexpected access to protected routes.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-86934",
+      "vendor": "Claris",
+      "technology": "FileMaker Server",
+      "asset": "Database",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authorization bypass exposes disabled XML publishing interface.",
+      "impact": "Authorization bypass exposes disabled XML publishing interface.",
+      "action": "Apply vendor remediation and restrict publishing access.",
+      "hunt": "Review unexpected XML publishing requests.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Database Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2022-32793",
+      "vendor": "Apple",
+      "technology": "Multiple operating systems",
+      "asset": "Endpoint",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "GPU driver memory flaw may expose kernel memory.",
+      "impact": "GPU driver memory flaw may expose kernel memory.",
+      "action": "Update affected devices.",
+      "hunt": "Assess suspicious applications and endpoint compromise.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.apple.com/en-us/HT213345"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Endpoint Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2022-26771",
+      "vendor": "Apple",
+      "technology": "Multiple operating systems",
+      "asset": "Endpoint",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Memory corruption may permit kernel privilege code execution.",
+      "impact": "Memory corruption may permit kernel privilege code execution.",
+      "action": "Update affected devices.",
+      "hunt": "Assess suspicious applications and endpoint compromise.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.apple.com/en-us/HT213258"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Endpoint Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2024-3157",
+      "vendor": "Google",
+      "technology": "Chromium",
+      "asset": "Endpoint",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Potential sandbox escape following GPU process compromise.",
+      "impact": "Potential sandbox escape following GPU process compromise.",
+      "action": "Update Chromium-based browsers.",
+      "hunt": "Investigate browser crashes and suspicious child processes.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Endpoint Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "technology": "FortiWeb",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote authentication bypass permits administrative requests.",
+      "impact": "Remote authentication bypass permits administrative requests.",
+      "action": "Apply vendor remediation; restrict management access.",
+      "hunt": "Audit administrator accounts and configuration changes.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-131524",
+      "vendor": "Cisco",
+      "technology": "ASA / FTD",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote unauthenticated code execution on affected appliances.",
+      "impact": "Remote unauthenticated code execution on affected appliances.",
+      "action": "Apply vendor remediation and restrict exposure.",
+      "hunt": "Investigate appliance integrity and unusual VPN activity.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2025-4576",
+      "vendor": "Liferay",
+      "technology": "Portal / DXP",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Reflected cross-site scripting in blogs component.",
+      "impact": "Reflected cross-site scripting in blogs component.",
+      "action": "Apply vendor remediation.",
+      "hunt": "Review suspicious requests and session misuse.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2025-4123",
+      "vendor": "Grafana",
+      "technology": "Grafana",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Cross-site scripting and redirect flaw; conditional server-side request forgery.",
+      "impact": "Cross-site scripting and redirect flaw; conditional server-side request forgery.",
+      "action": "Apply vendor remediation; review renderer exposure.",
+      "hunt": "Investigate unusual redirects and outbound requests.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2024-25608",
+      "vendor": "Liferay",
+      "technology": "Portal / DXP",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Open redirect bypass.",
+      "impact": "Open redirect bypass.",
+      "action": "Apply vendor remediation.",
+      "hunt": "Review suspicious redirects and phishing reports.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2024-37152",
+      "vendor": "Argo Project",
+      "technology": "Argo CD",
+      "asset": "Containers",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated disclosure of password pattern setting.",
+      "impact": "Unauthenticated disclosure of password pattern setting.",
+      "action": "Apply vendor remediation; restrict API exposure.",
+      "hunt": "Review unusual settings access.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Vendor remediation referenced; exact patch not verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "sources": [
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Containers Security / SOC",
+      "sla": "Immediate assessment; target 24h remediation or containment"
     }
   ]
 }
