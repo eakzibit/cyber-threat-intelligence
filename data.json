@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T19:50:22Z",
+  "as_of": "2026-12-17T23:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6104,6 +6104,45 @@
       ],
       "owner": "Linux Infrastructure / Container Security / SOC",
       "sla": "4h assessment; 24h remediation, sooner on shared hosts"
+    },
+    {
+      "cve": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "technology": "PingAM / ForgeOps",
+      "asset": "Identity",
+      "date": "2026-12-17",
+      "event": "CISA KEV inclusion with forensic triage required",
+      "evidence": "Confirmed exploitation — official CISA KEV",
+      "priority": "P1",
+      "score": 9.5,
+      "cvss_version": "4.0",
+      "summary": "Reserved identity collision in exposed self-service registration can grant temporary elevated access.",
+      "impact": "Identity privilege escalation and potential compromise of protected resources.",
+      "action": "Restrict or disable exposed top-level self-service registration pending vendor remediation; perform forensic triage. CISA deadline 2026-12-20.",
+      "hunt": "Review registration and identity audit logs for reserved-name collisions, unexpected privilege changes, sessions and downstream access.",
+      "affected": "Default unhardened self-hosted PingAM, including certain PingIDM and ForgeOps deployments; reported ranges 8.1.0–8.1.1, 8.0.0–8.0.2, 7.5.0–7.5.3, 7.4.0–7.4.2, 7.3.0–7.3.3, 7.2.0–7.2.2, 7.1.0–7.1.4, 7.0.0–7.0.2",
+      "fixed": "Not verified",
+      "patch": "Vendor advisory referenced; fixed builds not verified",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": null,
+      "notes": "CVSS and version ranges from mirrored Ping Identity CNA record; direct vendor advisory inaccessible. KEV release 2026-12-17T20:04:47.4534Z. Ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Ping Identity advisory",
+          "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+        },
+        {
+          "label": "Mirrored CNA record",
+          "url": "https://cve.radiocsirt.org/vuln/CVE-2026-133146"
+        }
+      ],
+      "owner": "IAM / SOC / Incident Response",
+      "sla": "1h assessment; 4h containment or remediation"
     }
   ]
 }
