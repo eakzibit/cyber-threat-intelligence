@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T07:50:23Z",
+  "as_of": "2026-12-17T11:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -5621,6 +5621,251 @@
       ],
       "owner": "Containers Security / SOC",
       "sla": "Immediate assessment; target 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-41225",
+      "vendor": "F5",
+      "technology": "BIG-IP",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Privileged management API abuse permits OS command execution; Manager role or higher required.",
+      "impact": "Privileged management API abuse permits OS command execution; Manager role or higher required.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review privileged API activity and configuration changes.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://my.f5.com/manage/s/article/K000160916"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2025-54249",
+      "vendor": "Adobe",
+      "technology": "Experience Manager",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Low-privileged SSRF may expose protected resources.",
+      "impact": "Low-privileged SSRF may expose protected resources.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review unusual server egress and internal resource access.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-30; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2025-4388",
+      "vendor": "Liferay",
+      "technology": "Portal / DXP",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Reflected XSS in Marketplace App Manager may compromise browser sessions.",
+      "impact": "Reflected XSS in Marketplace App Manager may compromise browser sessions.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review suspicious portal requests and session anomalies.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2025-46337",
+      "vendor": "ADOdb",
+      "technology": "ADOdb",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "SQL injection in PostgreSQL-backed applications using affected functionality with untrusted input.",
+      "impact": "SQL injection in PostgreSQL-backed applications using affected functionality with untrusted input.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review anomalous database queries and application errors.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2024-38474",
+      "vendor": "Apache",
+      "technology": "HTTP Server",
+      "asset": "Infrastructure",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Rewrite configuration dependent script execution or source disclosure.",
+      "impact": "Rewrite configuration dependent script execution or source disclosure.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review rewrite configuration, unexpected script execution and access logs.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+        }
+      ],
+      "owner": "Infrastructure Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2023-45648",
+      "vendor": "Apache",
+      "technology": "Tomcat",
+      "asset": "Application",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "HTTP request parsing discrepancy may enable request smuggling behind reverse proxies.",
+      "impact": "HTTP request parsing discrepancy may enable request smuggling behind reverse proxies.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Compare proxy and backend logs for request discrepancies.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://tomcat.apache.org/security-9"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "cve": "CVE-2022-0342",
+      "vendor": "Zyxel",
+      "technology": "Multiple firewalls",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation per official CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated web authentication bypass permits administrative access.",
+      "impact": "Unauthenticated web authentication bypass permits administrative access.",
+      "action": "Apply vendor remediation, restrict exposure and assess historical compromise.",
+      "hunt": "Review administrator accounts, configuration changes and management logs.",
+      "affected": "Consult vendor advisory",
+      "fixed": "Consult vendor advisory",
+      "patch": "Not independently verified",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2026-12-19; reconciliation of previously reported catalogue additions.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Assess within 4 hours; remediate or contain within 24 hours"
     }
   ]
 }
