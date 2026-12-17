@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T11:50:22Z",
+  "as_of": "2026-12-17T16:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -5866,6 +5866,103 @@
       ],
       "owner": "Network Security / SOC",
       "sla": "Assess within 4 hours; remediate or contain within 24 hours"
+    },
+    {
+      "score": null,
+      "cvss_version": null,
+      "epss": null,
+      "kev": "Not verified",
+      "patch": "Available",
+      "asset": "Application",
+      "cve": "CVE-2026-154269",
+      "vendor": "Drupal",
+      "technology": "Core JSON:API",
+      "date": "2026-12-16",
+      "event": "Vendor confirms active exploitation",
+      "evidence": "Vendor-confirmed active exploitation",
+      "priority": "P1",
+      "summary": "Insufficient access checks expose restricted data via JSON:API.",
+      "impact": "Confidential content disclosure.",
+      "action": "Update supported branch or uninstall JSON:API temporarily; assess historical access.",
+      "hunt": "Review API access logs and unusual restricted data retrieval.",
+      "affected": "Below 10.6.24; 11.0–11.4 before 11.4.15; 11.5 before 11.5.1; 12.0 before 12.0.1; JSON:API installed",
+      "fixed": "10.6.24, 11.4.15, 11.5.1, 12.0.1",
+      "published": "2026-12-16",
+      "notes": "Drupal risk rating 17/25, not CVSS. Unsupported branches require migration; Drupal 10 emergency fix.",
+      "sources": [
+        {
+          "label": "Drupal advisory",
+          "url": "https://www.drupal.org/sa-core-2026-020"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "1h assessment; 4h containment or remediation"
+    },
+    {
+      "score": 10,
+      "cvss_version": "4.0",
+      "epss": null,
+      "kev": "Not verified",
+      "patch": "Available",
+      "asset": "Application",
+      "cve": "CVE-2026-152979",
+      "vendor": "sooperset",
+      "technology": "mcp-atlassian",
+      "date": "2026-12-16",
+      "event": "CVE-linked GHSA publication",
+      "evidence": "Maintainer-documented exploitability; no observed exploitation established",
+      "priority": "P2",
+      "summary": "Authentication bypass under susceptible SSE credential fallback configurations.",
+      "impact": "Unauthorised Jira and Confluence data access or modification.",
+      "action": "Upgrade, restrict network access and minimise integration permissions.",
+      "hunt": "Review integration access and Atlassian audit logs.",
+      "affected": "Maintainer: through 0.23.0; CVE: 0.22.0 through 0.23.0",
+      "fixed": "0.23.1",
+      "published": "2026-12-15",
+      "notes": "Original advisory 2026-08-19; CVSS 4.0 from CVE-linked GHSA. Urgent assessment.",
+      "sources": [
+        {
+          "label": "Maintainer advisory",
+          "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5"
+        },
+        {
+          "label": "CVE-linked GHSA",
+          "url": "https://github.com/advisories/GHSA-3p95-mgrw-c735"
+        }
+      ],
+      "owner": "AI Platform Security / SOC",
+      "sla": "1h assessment; 4h containment for reachable deployments"
+    },
+    {
+      "score": null,
+      "cvss_version": null,
+      "epss": null,
+      "kev": "Not verified",
+      "patch": "Available",
+      "asset": "Infrastructure",
+      "cve": "CVE-2026-145930",
+      "vendor": "Linux kernel",
+      "technology": "kTLS (Dirty Wrap)",
+      "date": "2026-12-16",
+      "event": "Researcher reports demonstrated local privilege escalation and conditional container escape",
+      "evidence": "Primary researcher demonstration across six distributions; malicious exploitation not established",
+      "priority": "P2",
+      "summary": "Kernel page-cache integrity weakness permits local privilege escalation.",
+      "impact": "Host root compromise and conditional container isolation failure.",
+      "action": "Apply distribution kernel updates and reboot; prioritise shared hosts.",
+      "hunt": "Review unexpected privileged processes, container boundary anomalies and integrity alerts.",
+      "affected": "Researcher reports Linux 4.20 through 7.4-rc6; distribution backports vary",
+      "fixed": "Supported stable branches received fixes 2026-12-14 per researcher; exact distribution builds unverified",
+      "published": "2026-12-16",
+      "notes": "Local access required. No independent exploit execution performed.",
+      "sources": [
+        {
+          "label": "Researcher disclosure",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/16/3"
+        }
+      ],
+      "owner": "Linux Infrastructure / Container Security / SOC",
+      "sla": "4h assessment; 24h remediation, sooner on shared hosts"
     }
   ]
 }
