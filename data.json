@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T16:50:23Z",
+  "as_of": "2026-12-17T19:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -4298,13 +4298,13 @@
       "vendor": "Microsoft",
       "technology": "Windows HTTP.sys / IIS",
       "asset": "Infrastructure",
-      "date": "2026-12-16",
-      "event": "CISA KEV inclusion",
-      "evidence": "Confirmed exploitation — CISA KEV",
+      "date": "2026-12-17",
+      "event": "NCSC-NL reports Microsoft confirmation of active exploitation",
+      "evidence": "Confirmed exploitation — CISA KEV and Microsoft confirmation reported by NCSC-NL",
       "priority": "P1",
       "score": 7.5,
       "cvss_version": "3.1",
-      "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding. CISA subsequently confirmed exploitation through KEV inclusion on 16 December.",
+      "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding. CISA subsequently confirmed exploitation through KEV inclusion on 16 December. On 17 December NCSC-NL reported Microsoft confirmation of active exploitation.",
       "impact": "Secret disclosure, application compromise and possible system crash.",
       "action": "Apply December 8 Windows updates; assess compromise and rotate exposed application secrets. If patch delayed, evaluate disabling HTTP/2 and HTTP/3 with service impact and reboot planning. Akamai App & API Protector customers should verify rule 3000994 enforcement; this is not a replacement for patching. Accelerate remediation of exposed HTTP.sys systems and assess potential secret exposure.",
       "hunt": "Correlate unusual partial-content responses and short-name requests with unexpected IIS worker child processes and HTTP.sys crashes; not definitive indicators. Correlate rule alerts with IIS and endpoint telemetry. Review anomalous HTTP responses, crashes and suspected application secret misuse.",
@@ -4339,6 +4339,10 @@
         {
           "label": "Official CISA KEV",
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "NCSC-NL 17 December update",
+          "url": "https://www.ncsc.nl/en/alerts/case-microsoft-net-framework-nemesiis"
         }
       ],
       "owner": "Windows Infrastructure / Application Security / SOC",
@@ -4435,6 +4439,61 @@
             {
               "label": "Health-ISAC advisory hosted by AHA",
               "url": "https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf"
+            }
+          ],
+          "owner": "Windows Infrastructure / Application Security / SOC",
+          "sla": "Exposure assessment 1 hour; emergency remediation or containment 4 hours"
+        },
+        {
+          "cve": "CVE-2026-145705",
+          "vendor": "Microsoft",
+          "technology": "Windows HTTP.sys / IIS",
+          "asset": "Infrastructure",
+          "date": "2026-12-16",
+          "event": "CISA KEV inclusion",
+          "evidence": "Confirmed exploitation — CISA KEV",
+          "priority": "P1",
+          "score": 7.5,
+          "cvss_version": "3.1",
+          "summary": "iis2bleed permits unauthenticated memory disclosure; researchers demonstrated code execution on a susceptible ASP.NET application with an explicit machine key. Akamai released Rapid Rule 3000994 on December 10, documented December 11, for HTTP/2 range over-read attempts. Health-ISAC reports receiving a member report of active exploitation. Underlying incident evidence is not public; independent confirmation remains outstanding. CISA subsequently confirmed exploitation through KEV inclusion on 16 December.",
+          "impact": "Secret disclosure, application compromise and possible system crash.",
+          "action": "Apply December 8 Windows updates; assess compromise and rotate exposed application secrets. If patch delayed, evaluate disabling HTTP/2 and HTTP/3 with service impact and reboot planning. Akamai App & API Protector customers should verify rule 3000994 enforcement; this is not a replacement for patching. Accelerate remediation of exposed HTTP.sys systems and assess potential secret exposure.",
+          "hunt": "Correlate unusual partial-content responses and short-name requests with unexpected IIS worker child processes and HTTP.sys crashes; not definitive indicators. Correlate rule alerts with IIS and endpoint telemetry. Review anomalous HTTP responses, crashes and suspected application secret misuse.",
+          "affected": "Windows HTTP.sys on affected Windows 10/11 and Server 2019/2022/2025; code execution chain requires susceptible IIS ASP.NET configuration and explicit machine key.",
+          "fixed": "December 8 Windows updates; researcher cites KB5134635 for Server 2025 and KB5133464 for Server 2022; verify applicability.",
+          "patch": "Available",
+          "kev": "Yes",
+          "published": "2026-12-08",
+          "epss": null,
+          "notes": "Urgent P2 for demonstrated remote compromise; researcher chain rating 9.8 CVSS 3.1 differs from vendor flaw rating 7.5. No organisation-specific exposure established.",
+          "sources": [
+            {
+              "label": "Equixly primary research",
+              "url": "https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/"
+            },
+            {
+              "label": "CERT-EU advisory 2026-024",
+              "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+            },
+            {
+              "label": "MSRC advisory",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+            },
+            {
+              "label": "Akamai December 11 mitigation advisory",
+              "url": "https://www.akamai.com/blog/security-research/2026/dec/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read"
+            },
+            {
+              "label": "Health-ISAC advisory hosted by AHA",
+              "url": "https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf"
+            },
+            {
+              "label": "Official CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "NCSC-NL 17 December update",
+              "url": "https://www.ncsc.nl/en/alerts/case-microsoft-net-framework-nemesiis"
             }
           ],
           "owner": "Windows Infrastructure / Application Security / SOC",
@@ -5176,31 +5235,72 @@
       "vendor": "Barracuda",
       "technology": "Email Security Gateway",
       "asset": "Network",
-      "date": "2026-12-16",
-      "event": "Vendor disclosure and observed exploitation",
-      "evidence": "Vendor confirmed exploitation",
+      "date": "2026-12-17",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — vendor and CISA KEV",
       "priority": "P1",
       "score": 9.2,
       "cvss_version": "4.0",
-      "summary": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
+      "summary": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion. CISA added this CVE to KEV on 17 December, with a 20 December deadline.",
       "impact": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
       "action": "Restrict management access; apply BNSF-40690; contact vendor if compromise suspected.",
       "hunt": "Review unexpected files, scheduled tasks and missing logs.",
       "affected": "9.2.x–9.4.x; 9.1.x and earlier also affected",
       "fixed": "BNSF-40690; older releases upgrade to 9.4.0.033",
       "patch": "Available",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-16",
       "epss": null,
-      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+      "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified. CISA deadline 2026-12-20; forensic triage: Yes.",
       "sources": [
         {
           "label": "Vendor advisory",
           "url": "https://trust.barracuda.com/security/cve-2026-151754"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Network Security / SOC",
-      "sla": "Immediate assessment; target 24h remediation or containment"
+      "sla": "Immediate assessment; target 24h remediation or containment",
+      "history": [
+        {
+          "cve": "CVE-2026-151754",
+          "vendor": "Barracuda",
+          "technology": "Email Security Gateway",
+          "asset": "Network",
+          "date": "2026-12-16",
+          "event": "Vendor disclosure and observed exploitation",
+          "evidence": "Vendor confirmed exploitation",
+          "priority": "P1",
+          "score": 9.2,
+          "cvss_version": "4.0",
+          "summary": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
+          "impact": "Vendor confirms unauthenticated command execution and observed root compromise, persistence and log deletion.",
+          "action": "Restrict management access; apply BNSF-40690; contact vendor if compromise suspected.",
+          "hunt": "Review unexpected files, scheduled tasks and missing logs.",
+          "affected": "9.2.x–9.4.x; 9.1.x and earlier also affected",
+          "fixed": "BNSF-40690; older releases upgrade to 9.4.0.033",
+          "patch": "Available",
+          "kev": "Not verified",
+          "published": "2026-12-16",
+          "epss": null,
+          "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
+          "sources": [
+            {
+              "label": "Vendor advisory",
+              "url": "https://trust.barracuda.com/security/cve-2026-151754"
+            },
+            {
+              "label": "Official CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "Network Security / SOC",
+          "sla": "Immediate assessment; target 24h remediation or containment"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-120017",
@@ -5871,32 +5971,73 @@
       "score": null,
       "cvss_version": null,
       "epss": null,
-      "kev": "Not verified",
+      "kev": "Yes",
       "patch": "Available",
       "asset": "Application",
       "cve": "CVE-2026-154269",
       "vendor": "Drupal",
       "technology": "Core JSON:API",
-      "date": "2026-12-16",
-      "event": "Vendor confirms active exploitation",
-      "evidence": "Vendor-confirmed active exploitation",
+      "date": "2026-12-17",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation — vendor and CISA KEV",
       "priority": "P1",
-      "summary": "Insufficient access checks expose restricted data via JSON:API.",
+      "summary": "Insufficient access checks expose restricted data via JSON:API. CISA added this CVE to KEV on 17 December, with a 20 December deadline.",
       "impact": "Confidential content disclosure.",
       "action": "Update supported branch or uninstall JSON:API temporarily; assess historical access.",
       "hunt": "Review API access logs and unusual restricted data retrieval.",
       "affected": "Below 10.6.24; 11.0–11.4 before 11.4.15; 11.5 before 11.5.1; 12.0 before 12.0.1; JSON:API installed",
       "fixed": "10.6.24, 11.4.15, 11.5.1, 12.0.1",
       "published": "2026-12-16",
-      "notes": "Drupal risk rating 17/25, not CVSS. Unsupported branches require migration; Drupal 10 emergency fix.",
+      "notes": "Drupal risk rating 17/25, not CVSS. Unsupported branches require migration; Drupal 10 emergency fix. CISA deadline 2026-12-20; forensic triage: No.",
       "sources": [
         {
           "label": "Drupal advisory",
           "url": "https://www.drupal.org/sa-core-2026-020"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Security / SOC",
-      "sla": "1h assessment; 4h containment or remediation"
+      "sla": "1h assessment; 4h containment or remediation",
+      "history": [
+        {
+          "score": null,
+          "cvss_version": null,
+          "epss": null,
+          "kev": "Not verified",
+          "patch": "Available",
+          "asset": "Application",
+          "cve": "CVE-2026-154269",
+          "vendor": "Drupal",
+          "technology": "Core JSON:API",
+          "date": "2026-12-16",
+          "event": "Vendor confirms active exploitation",
+          "evidence": "Vendor-confirmed active exploitation",
+          "priority": "P1",
+          "summary": "Insufficient access checks expose restricted data via JSON:API.",
+          "impact": "Confidential content disclosure.",
+          "action": "Update supported branch or uninstall JSON:API temporarily; assess historical access.",
+          "hunt": "Review API access logs and unusual restricted data retrieval.",
+          "affected": "Below 10.6.24; 11.0–11.4 before 11.4.15; 11.5 before 11.5.1; 12.0 before 12.0.1; JSON:API installed",
+          "fixed": "10.6.24, 11.4.15, 11.5.1, 12.0.1",
+          "published": "2026-12-16",
+          "notes": "Drupal risk rating 17/25, not CVSS. Unsupported branches require migration; Drupal 10 emergency fix.",
+          "sources": [
+            {
+              "label": "Drupal advisory",
+              "url": "https://www.drupal.org/sa-core-2026-020"
+            },
+            {
+              "label": "Official CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "Application Security / SOC",
+          "sla": "1h assessment; 4h containment or remediation"
+        }
+      ]
     },
     {
       "score": 10,
