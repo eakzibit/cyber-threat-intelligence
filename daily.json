@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-17T00:50:23Z",
+  "as_of": "2026-12-18T00:50:22Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -317,6 +317,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; public page https://offensive.agency/ data through 2026-12-16; active and first-seen IPs seven-day window; other counts as displayed. API inaccessible.",
       "coverage": "Partial KEV and indexed vendor, NCSC and Unit 42 review; outstanding KEV publication backlog, incomplete 72-hour and baseline reconciliation, NVD/CVE.org, MSRC, GHSA, EPSS and sector coverage."
+    },
+    {
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18T00:50:22Z",
+      "register_as_of": "2026-12-18T00:50:22Z",
+      "total": 117,
+      "p1": 84,
+      "kev": 70,
+      "ai": {
+        "active_ips": 7145,
+        "new_ips": 3078,
+        "agent_types": 39,
+        "c2_ips": 33,
+        "multi_agent_ips": 552,
+        "domains": 394
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-17; active and first-seen IPs seven-day window ending that date; other counts as displayed. https://offensive.agency/api/v1/stats inaccessible.",
+      "coverage": "Official KEV mirror, targeted vendor, GHSA, NCSC-NL, Microsoft and Unit 42 searches; NVD and FIRST API retrieval unsuccessful; comprehensive 72-hour and baseline reconciliation, UK NCSC, MSRC and sector coverage incomplete; Trellix individual exploitation attribution unresolved."
     }
   ]
 }
