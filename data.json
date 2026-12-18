@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-18T03:50:23Z",
+  "as_of": "2026-12-18T10:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6216,6 +6216,132 @@
       ],
       "owner": "Network Security / SOC",
       "sla": "Immediate assessment; 24h remediation or containment"
+    },
+    {
+      "cve": "CVE-2026-13403",
+      "vendor": "Trellix",
+      "technology": "HX / HX-DMZ",
+      "asset": "Infrastructure",
+      "date": "2026-12-16",
+      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+      "priority": "P2",
+      "score": 10,
+      "cvss_version": "4.0",
+      "summary": "Unauthenticated command execution. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "impact": "Potential compromise of endpoint security management and sensitive information.",
+      "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
+      "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
+      "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
+      "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
+      "patch": "Available; supplementary remediation December 16",
+      "kev": "Not verified",
+      "published": "2026-12-14",
+      "epss": null,
+      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "sources": [
+        {
+          "label": "Trellix primary advisory",
+          "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+        },
+        {
+          "label": "Ireland NCSC advisory",
+          "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        }
+      ],
+      "owner": "Endpoint Security Engineering / SOC / Incident Response",
+      "sla": "1h assessment; 4h containment or remediation",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "event": "Vendor disclosed CVE in HX incident remediation",
+          "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-107105",
+      "vendor": "Trellix",
+      "technology": "HX / HX-DMZ",
+      "asset": "Infrastructure",
+      "date": "2026-12-16",
+      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authorization bypass and arbitrary file upload. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "impact": "Potential compromise of endpoint security management and sensitive information.",
+      "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
+      "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
+      "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
+      "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
+      "patch": "Available; supplementary remediation December 16",
+      "kev": "Not verified",
+      "published": "2026-12-14",
+      "epss": null,
+      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "sources": [
+        {
+          "label": "Trellix primary advisory",
+          "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+        },
+        {
+          "label": "Ireland NCSC advisory",
+          "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        }
+      ],
+      "owner": "Endpoint Security Engineering / SOC / Incident Response",
+      "sla": "1h assessment; 4h containment or remediation",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "event": "Vendor disclosed CVE in HX incident remediation",
+          "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-107101",
+      "vendor": "Trellix",
+      "technology": "HX / HX-DMZ",
+      "asset": "Infrastructure",
+      "date": "2026-12-16",
+      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authentication bypass and protected information disclosure. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "impact": "Potential compromise of endpoint security management and sensitive information.",
+      "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
+      "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
+      "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
+      "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
+      "patch": "Available; supplementary remediation December 16",
+      "kev": "Not verified",
+      "published": "2026-12-14",
+      "epss": null,
+      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "sources": [
+        {
+          "label": "Trellix primary advisory",
+          "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+        },
+        {
+          "label": "Ireland NCSC advisory",
+          "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        }
+      ],
+      "owner": "Endpoint Security Engineering / SOC / Incident Response",
+      "sla": "1h assessment; 4h containment or remediation",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "event": "Vendor disclosed CVE in HX incident remediation",
+          "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        }
+      ]
     }
   ]
 }
