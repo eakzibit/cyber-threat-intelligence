@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-18T10:50:23Z",
+  "as_of": "2026-12-18T12:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6342,6 +6342,103 @@
           "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-13355",
+      "vendor": "Meta Box",
+      "technology": "WordPress Meta Box AIO",
+      "asset": "Application",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "event": "Patchstack observed active exploitation attempts",
+      "evidence": "Observed malicious exploitation attempts; successful compromise not established",
+      "summary": "Unauthenticated privilege escalation through combined extensions.",
+      "impact": "Administrator takeover and website compromise.",
+      "action": "Upgrade affected plugins; review administrator accounts and page changes.",
+      "hunt": "Review new administrators, unexpected registration and page modifications.",
+      "affected": "AIO through 3.11.0; Frontend Submission through 4.6.0; User Profile through 2.6.0; both extensions required.",
+      "fixed": "AIO 3.12.0; Frontend Submission 4.6.1; User Profile 2.7.0",
+      "published": null,
+      "epss": 0.00442,
+      "notes": "First attempts 17 December 04:11 UTC; EPSS dated 17 December. P1 for observed active attempts, not confirmed successful intrusion.",
+      "sources": [
+        {
+          "label": "Patchstack telemetry",
+          "url": "https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-13355"
+        }
+      ],
+      "owner": "Web application security / SOC",
+      "sla": "Immediate assessment; 24h remediation",
+      "date": "2026-12-17",
+      "patch": "Available",
+      "kev": "Not verified"
+    },
+    {
+      "cve": "CVE-2026-151113",
+      "vendor": "PHP",
+      "technology": "Apache mod_php",
+      "asset": "Application",
+      "priority": "P2",
+      "score": 9.2,
+      "cvss_version": "4.0",
+      "event": "PHP maintainer confirms controlled command execution demonstration",
+      "evidence": "Maintainer-confirmed researcher demonstration; no observed malicious exploitation established",
+      "summary": "Request lifecycle use-after-free during internal redirects; command execution demonstrated with known runtime addresses.",
+      "impact": "Potential web worker compromise or service disruption.",
+      "action": "Upgrade; use static error responses temporarily or migrate to PHP-FPM.",
+      "hunt": "Review worker crashes, anomalous child processes and unexpected webroot changes.",
+      "affected": "mod_php branches before corresponding fixed releases; PHP-FPM/CGI not affected by this mechanism",
+      "fixed": "8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1",
+      "published": "2026-12-17",
+      "epss": null,
+      "notes": "Demonstrated chain requires runtime address knowledge; independent ASLR bypass not established.",
+      "sources": [
+        {
+          "label": "PHP maintainer advisory",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+        }
+      ],
+      "owner": "Web platform engineering / SOC",
+      "sla": "Urgent assessment; 24h remediation or containment",
+      "date": "2026-12-17",
+      "patch": "Available",
+      "kev": "Not verified"
+    },
+    {
+      "cve": "CVE-2026-150630",
+      "vendor": "PHP",
+      "technology": "Apache mod_php",
+      "asset": "Application",
+      "priority": "P2",
+      "score": 9.2,
+      "cvss_version": "4.0",
+      "event": "PHP maintainer confirms controlled command execution demonstration",
+      "evidence": "Maintainer-confirmed researcher demonstration; no observed malicious exploitation established",
+      "summary": "Memory corruption following aborted nested PHP includes; controlled command execution demonstrated.",
+      "impact": "Potential web worker compromise or service disruption.",
+      "action": "Upgrade; remove PHP-backed nested includes temporarily or migrate to PHP-FPM.",
+      "hunt": "Review worker crashes, anomalous child processes and unexpected webroot changes.",
+      "affected": "mod_php branches before corresponding fixed releases; PHP-FPM/CGI not affected by this mechanism",
+      "fixed": "8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1",
+      "published": "2026-12-17",
+      "epss": null,
+      "notes": "Demonstration depends on application behavior and deployed binaries.",
+      "sources": [
+        {
+          "label": "PHP maintainer advisory",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r"
+        }
+      ],
+      "owner": "Web platform engineering / SOC",
+      "sla": "Urgent assessment; 24h remediation or containment",
+      "date": "2026-12-17",
+      "patch": "Available",
+      "kev": "Not verified"
     }
   ]
 }
