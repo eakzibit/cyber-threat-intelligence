@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-18T00:50:22Z",
+  "as_of": "2026-12-18T03:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -5531,17 +5531,17 @@
       "event": "CISA KEV inclusion",
       "evidence": "Confirmed exploitation — CISA KEV",
       "priority": "P1",
-      "score": null,
-      "cvss_version": null,
+      "score": 9.8,
+      "cvss_version": "3.1",
       "summary": "Remote authentication bypass permits administrative requests.",
       "impact": "Remote authentication bypass permits administrative requests.",
-      "action": "Apply vendor remediation; restrict management access.",
-      "hunt": "Audit administrator accounts and configuration changes.",
-      "affected": "Consult vendor advisory",
-      "fixed": "Consult vendor advisory",
-      "patch": "Vendor remediation referenced; exact patch not verified",
+      "action": "Patch, isolate management, remove unauthorized administrators, assess configuration theft and rotate stored credentials and certificates if compromised.",
+      "hunt": "Audit administrator creation, configuration exports, policy changes and downstream authentication.",
+      "affected": "8.0.2–8.0.5; 7.6.5–7.6.9; 7.4.10–7.4.13; 7.2.12",
+      "fixed": "8.0.6; 7.6.10; 7.4.14; 7.2.13 or later",
+      "patch": "Available",
       "kev": "Yes",
-      "published": null,
+      "published": "2026-12-09",
       "epss": null,
       "notes": "Partial reconciliation; exact versions and scores not independently verified unless specified.",
       "sources": [
@@ -5552,10 +5552,38 @@
         {
           "label": "Official CISA KEV",
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "LAVA primary research",
+          "url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild"
+        },
+        {
+          "label": "NHS advisory",
+          "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4924"
         }
       ],
       "owner": "Network Security / SOC",
-      "sla": "Immediate assessment; target 24h remediation or containment"
+      "sla": "Immediate assessment; target 24h remediation or containment",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "CISA KEV inclusion",
+          "summary": "Remote authentication bypass permits administrative requests.",
+          "evidence": "Confirmed exploitation — CISA KEV"
+        },
+        {
+          "date": "2026-12-16",
+          "event": "Observed honeypot intrusion and persistent administrator access",
+          "summary": "LAVA observed rogue administrator creation, configuration theft and downstream application access in a monitored honeypot environment.",
+          "evidence": "Observed malicious exploitation in honeypot",
+          "sources": [
+            {
+              "label": "LAVA primary research",
+              "url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild"
+            }
+          ]
+        }
+      ]
     },
     {
       "cve": "CVE-2026-131524",
@@ -6153,6 +6181,41 @@
       ],
       "owner": "IAM / SOC / Incident Response",
       "sla": "1h assessment; 4h containment or remediation"
+    },
+    {
+      "cve": "CVE-2026-151937",
+      "vendor": "DrayTek",
+      "technology": "Vigor routers",
+      "asset": "Network",
+      "date": "2026-12-16",
+      "event": "Vendor confirms public PoC and firmware remediation",
+      "evidence": "Vendor-confirmed public PoC; no confirmed malicious exploitation",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "DNS response processing buffer overflow can permit remote unauthenticated code execution.",
+      "impact": "Potential router compromise and network disruption.",
+      "action": "Upgrade to 4.4.6.4; restrict unsolicited DNS responses upstream where feasible pending patch.",
+      "hunt": "Review unexpected accounts, configuration changes and anomalous DNS traffic.",
+      "affected": "Vigor2962/2962P, 3910, 3912/3912S through 4.4.6.3",
+      "fixed": "4.4.6.4",
+      "patch": "Available since 2026-12-03 per vendor",
+      "kev": "Not verified",
+      "published": null,
+      "epss": null,
+      "notes": "Vendor advisory dated 2026-12-16; Ireland NCSC reports score 10 but version not established. Urgent exposure assessment.",
+      "sources": [
+        {
+          "label": "DrayTek advisory",
+          "url": "https://www.draytek.co.uk/support/security-advisories/kb-advisory-vigor-2962-3910-3912-dns-vulnerability-cve-2026-151937"
+        },
+        {
+          "label": "Ireland NCSC",
+          "url": "https://www.ncsc.gov.ie/pdfs/2612150283_CVE-2026-151937.pdf"
+        }
+      ],
+      "owner": "Network Security / SOC",
+      "sla": "Immediate assessment; 24h remediation or containment"
     }
   ]
 }
