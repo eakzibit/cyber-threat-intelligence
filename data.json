@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-18T12:50:23Z",
+  "as_of": "2026-12-19T01:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6439,6 +6439,460 @@
       "date": "2026-12-17",
       "patch": "Available",
       "kev": "Not verified"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 9,
+      "cvss_version": "3.1",
+      "summary": "Command injection",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 6.5,
+      "cvss_version": "3.1",
+      "summary": "Embedded credentials",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage not flagged. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "technology": "MiCollab / MiVB SVI",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 9.9,
+      "cvss_version": "3.1",
+      "summary": "Unsafe file upload",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier; MiVB SVI R2.1.0.9-5 and earlier",
+      "fixed": "MiCollab 10.3.0.105; MiVB SVI R2.1.0.9-6 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 7.2,
+      "cvss_version": "3.1",
+      "summary": "Command injection",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage not flagged. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 7.2,
+      "cvss_version": "3.1",
+      "summary": "SQL injection",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 7.8,
+      "cvss_version": "3.1",
+      "summary": "Local privilege escalation",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-155111",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 8.1,
+      "cvss_version": "3.1",
+      "summary": "Insecure web server defaults",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-155112",
+      "vendor": "Mitel",
+      "technology": "MiCollab",
+      "asset": "Application",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": 8.8,
+      "cvss_version": "3.1",
+      "summary": "Command injection",
+      "impact": "Potential unauthorized access or appliance compromise, depending on vulnerability.",
+      "action": "Upgrade and apply KB000129466 hardening; assess compromise.",
+      "hunt": "Review unexpected files, processes, account activity and network connections.",
+      "affected": "MiCollab 10.3.0.18 and earlier",
+      "fixed": "MiCollab 10.3.0.105 or later",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": "2026-12-17",
+      "epss": "Not verified",
+      "notes": "CISA due 2026-12-21; forensic triage required. Vendor advisory revised 2026-12-17.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "owner": "Unified Communications / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "event": "Vendor advisory revision 3",
+          "summary": "Individual vulnerability details and permanent remediation published.",
+          "sources": [
+            {
+              "label": "Mitel advisory",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "technology": "Acronis Backup plugin for cPanel & WHM",
+      "asset": "Infrastructure",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Improper authorization; local privilege escalation",
+      "impact": "Local privilege escalation on backup host.",
+      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+      "hunt": "Review privileged processes, backup plugin logs and account changes.",
+      "affected": "Not verified",
+      "fixed": "Not verified",
+      "patch": "Not verified",
+      "kev": "Yes",
+      "published": "Not verified",
+      "epss": "Not verified",
+      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+        }
+      ],
+      "owner": "Infrastructure / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "technology": "Acronis Backup plugin for cPanel & WHM",
+      "asset": "Infrastructure",
+      "date": "2026-12-18",
+      "event": "CISA KEV inclusion",
+      "evidence": "Confirmed exploitation (CISA KEV)",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Command injection; local privilege escalation",
+      "impact": "Local privilege escalation on backup host.",
+      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+      "hunt": "Review privileged processes, backup plugin logs and account changes.",
+      "affected": "Not verified",
+      "fixed": "Not verified",
+      "patch": "Not verified",
+      "kev": "Yes",
+      "published": "Not verified",
+      "epss": "Not verified",
+      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+        }
+      ],
+      "owner": "Infrastructure / SOC",
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
     }
   ]
 }
