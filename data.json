@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-19T03:50:22Z",
+  "as_of": "2026-12-19T05:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6840,23 +6840,23 @@
       "vendor": "Acronis",
       "technology": "Acronis Backup plugin for cPanel & WHM",
       "asset": "Infrastructure",
-      "date": "2026-12-18",
-      "event": "CISA KEV inclusion",
+      "date": "2026-12-17",
+      "event": "CNA affected-version boundary and CVSS verified; Canadian Cyber Centre corroborates exploitation",
       "evidence": "Confirmed exploitation (CISA KEV)",
       "priority": "P1",
-      "score": null,
-      "cvss_version": null,
+      "score": 8.8,
+      "cvss_version": "3.0",
       "summary": "Improper authorization; local privilege escalation",
       "impact": "Local privilege escalation on backup host.",
-      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise. Upgrade to build 1.9.3.1039 or later; validate backup integrity.",
       "hunt": "Review privileged processes, backup plugin logs and account changes.",
-      "affected": "Not verified",
-      "fixed": "Not verified",
-      "patch": "Not verified",
+      "affected": "Linux plugin before build 1.9.3.1039",
+      "fixed": "1.9.3.1039 or later",
+      "patch": "Fixed version boundary verified by CNA",
       "kev": "Yes",
-      "published": "Not verified",
+      "published": "2026-12-17",
       "epss": "Not verified",
-      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible. CNA record verifies affected version boundary; direct release advisory not independently retrieved.",
       "sources": [
         {
           "label": "CISA KEV",
@@ -6865,33 +6865,93 @@
         {
           "label": "Vendor advisory",
           "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+        },
+        {
+          "label": "Acronis CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152070"
+        },
+        {
+          "label": "Canadian Cyber Centre AV26-1281",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281"
         }
       ],
       "owner": "Infrastructure / SOC",
-      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "cve": "CVE-2026-152070",
+          "vendor": "Acronis",
+          "technology": "Acronis Backup plugin for cPanel & WHM",
+          "asset": "Infrastructure",
+          "date": "2026-12-18",
+          "event": "CISA KEV inclusion",
+          "evidence": "Confirmed exploitation (CISA KEV)",
+          "priority": "P1",
+          "score": null,
+          "cvss_version": null,
+          "summary": "Improper authorization; local privilege escalation",
+          "impact": "Local privilege escalation on backup host.",
+          "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+          "hunt": "Review privileged processes, backup plugin logs and account changes.",
+          "affected": "Not verified",
+          "fixed": "Not verified",
+          "patch": "Not verified",
+          "kev": "Yes",
+          "published": "Not verified",
+          "epss": "Not verified",
+          "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+          "sources": [
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "Vendor advisory",
+              "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+            }
+          ],
+          "owner": "Infrastructure / SOC",
+          "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
+        },
+        {
+          "date": "2026-12-17",
+          "event": "CNA affected-version boundary and CVSS verified; Canadian Cyber Centre corroborates exploitation",
+          "summary": "CNA confirms CVSS 8.8 v3.0 and affected builds before 1.9.3.1039.",
+          "sources": [
+            {
+              "label": "Acronis CNA record",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-152070"
+            },
+            {
+              "label": "Canadian Cyber Centre AV26-1281",
+              "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281"
+            }
+          ]
+        }
+      ]
     },
     {
       "cve": "CVE-2026-152079",
       "vendor": "Acronis",
       "technology": "Acronis Backup plugin for cPanel & WHM",
       "asset": "Infrastructure",
-      "date": "2026-12-18",
-      "event": "CISA KEV inclusion",
+      "date": "2026-12-17",
+      "event": "CNA affected-version boundary and CVSS verified; Canadian Cyber Centre corroborates exploitation",
       "evidence": "Confirmed exploitation (CISA KEV)",
       "priority": "P1",
-      "score": null,
-      "cvss_version": null,
+      "score": 8.8,
+      "cvss_version": "3.0",
       "summary": "Command injection; local privilege escalation",
       "impact": "Local privilege escalation on backup host.",
-      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+      "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise. Upgrade to build 1.9.3.1039 or later; validate backup integrity.",
       "hunt": "Review privileged processes, backup plugin logs and account changes.",
-      "affected": "Not verified",
-      "fixed": "Not verified",
-      "patch": "Not verified",
+      "affected": "Linux plugin before build 1.9.3.1039",
+      "fixed": "1.9.3.1039 or later",
+      "patch": "Fixed version boundary verified by CNA",
       "kev": "Yes",
-      "published": "Not verified",
+      "published": "2026-12-17",
       "epss": "Not verified",
-      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+      "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible. CNA record verifies affected version boundary; direct release advisory not independently retrieved.",
       "sources": [
         {
           "label": "CISA KEV",
@@ -6900,10 +6960,70 @@
         {
           "label": "Vendor advisory",
           "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+        },
+        {
+          "label": "Acronis CNA record",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-152079"
+        },
+        {
+          "label": "Canadian Cyber Centre AV26-1281",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281"
         }
       ],
       "owner": "Infrastructure / SOC",
-      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
+      "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems",
+      "history": [
+        {
+          "cve": "CVE-2026-152079",
+          "vendor": "Acronis",
+          "technology": "Acronis Backup plugin for cPanel & WHM",
+          "asset": "Infrastructure",
+          "date": "2026-12-18",
+          "event": "CISA KEV inclusion",
+          "evidence": "Confirmed exploitation (CISA KEV)",
+          "priority": "P1",
+          "score": null,
+          "cvss_version": null,
+          "summary": "Command injection; local privilege escalation",
+          "impact": "Local privilege escalation on backup host.",
+          "action": "Review vendor mitigation and update guidance; restrict local access and assess compromise.",
+          "hunt": "Review privileged processes, backup plugin logs and account changes.",
+          "affected": "Not verified",
+          "fixed": "Not verified",
+          "patch": "Not verified",
+          "kev": "Yes",
+          "published": "Not verified",
+          "epss": "Not verified",
+          "notes": "CISA due 2027-01-01; forensic triage not flagged. Vendor advisory contents inaccessible.",
+          "sources": [
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            },
+            {
+              "label": "Vendor advisory",
+              "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+            }
+          ],
+          "owner": "Infrastructure / SOC",
+          "sla": "Immediate assessment; prioritize remediation within 24h for exposed systems"
+        },
+        {
+          "date": "2026-12-17",
+          "event": "CNA affected-version boundary and CVSS verified; Canadian Cyber Centre corroborates exploitation",
+          "summary": "CNA confirms CVSS 8.8 v3.0 and affected builds before 1.9.3.1039.",
+          "sources": [
+            {
+              "label": "Acronis CNA record",
+              "url": "https://nvd.nist.gov/vuln/detail/cve-2026-152079"
+            },
+            {
+              "label": "Canadian Cyber Centre AV26-1281",
+              "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
