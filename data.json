@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-19T05:50:23Z",
+  "as_of": "2026-12-19T22:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7024,6 +7024,80 @@
           ]
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-143945",
+      "vendor": "Node.js / OpenJS Foundation",
+      "technology": "Node.js V8 JSON parser",
+      "asset": "Application",
+      "date": "2026-12-17",
+      "event": "Vendor reproduced remote code execution",
+      "evidence": "Vendor-validated researcher demonstration",
+      "priority": "P2",
+      "score": 9.8,
+      "cvss_version": "3.0",
+      "summary": "Node.js security team reproduced remote code execution against a vulnerable Node.js 26 application. Active malicious exploitation not established.",
+      "impact": "Application compromise or service outage.",
+      "action": "Urgent upgrade and restart; restrict untrusted access pending patch.",
+      "hunt": "Review unexpected process crashes, abnormal child processes and outbound connections.",
+      "affected": "26.0.0–26.15.0; 27 alpha through 27.0.0-alpha.0.3.0",
+      "fixed": "26.15.1; 27.0.0-alpha.0.4.0",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-17",
+      "epss": null,
+      "notes": "Urgent escalation for demonstrated remote compromise. Exploit depends on application and build conditions; proxy is not a complete mitigation. Red Hat rates 8.1 CVSS 3.1.",
+      "sources": [
+        {
+          "label": "Node.js advisory",
+          "url": "https://nodejs.org/uk/blog/vulnerability/december-2026-json-parse-vulnerability"
+        },
+        {
+          "label": "CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945"
+        },
+        {
+          "label": "Red Hat",
+          "url": "https://access.redhat.com/security/cve/cve-2026-143945"
+        }
+      ],
+      "owner": "Application Engineering / SOC",
+      "sla": "Immediate assessment; target 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "technology": "ServiceNow AI Platform",
+      "asset": "Cloud",
+      "date": "2026-12-17",
+      "event": "CNA reports limited exploitation before remediation",
+      "evidence": "Vendor CNA reports exploitation; conflicting vendor bulletin",
+      "priority": "P1",
+      "score": 9.3,
+      "cvss_version": "4.0",
+      "summary": "Vendor CNA reports limited exploitation of unauthenticated sandbox escape before remediation; separate vendor bulletin states no evidence of malicious exploitation. Malicious intent remains unresolved.",
+      "impact": "Potential arbitrary code execution on affected instances.",
+      "action": "Confirm hosted patch status or apply applicable self-hosted update; contact vendor for exposure assessment.",
+      "hunt": "Review unexpected script execution, privileged changes and anomalous access; seek vendor incident guidance.",
+      "affected": "Unpatched affected Yokohama, Zurich, Australia and Brazil releases",
+      "fixed": "Yokohama Patch 13 HF5a; Zurich Patch 10 HF4b, 12, 12a, 13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, 2 (verify branch applicability)",
+      "patch": "Available; hosted update deployed per CNA",
+      "kev": "Not verified",
+      "published": "2026-12-17",
+      "epss": null,
+      "notes": "P1 precautionary escalation based on credible critical exploitation evidence; vendor sources conflict on malicious exploitation.",
+      "sources": [
+        {
+          "label": "Vendor CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+        },
+        {
+          "label": "Vendor bulletin",
+          "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+        }
+      ],
+      "owner": "ServiceNow Platform / SOC",
+      "sla": "Immediate assessment; target 24h remediation"
     }
   ]
 }
