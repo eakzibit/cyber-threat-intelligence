@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-19T22:50:22Z",
+  "as_of": "2026-12-22T09:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7098,6 +7098,68 @@
       ],
       "owner": "ServiceNow Platform / SOC",
       "sla": "Immediate assessment; target 24h remediation"
+    },
+    {
+      "date": "2026-12-21",
+      "priority": "P1",
+      "kev": "Not verified",
+      "published": "2026-12-21",
+      "epss": null,
+      "patch": "Available",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "technology": "CatDV Server",
+      "asset": "Application",
+      "event": "CNA disclosure confirming exploitation",
+      "evidence": "Confirmed exploitation per MITRE CNA record",
+      "score": 9.1,
+      "cvss_version": "3.1",
+      "summary": "Missing authentication permits unauthorized account creation, including administrator accounts.",
+      "impact": "Unauthorized privileged access and data compromise",
+      "action": "Upgrade to 10.8.1 or later; restrict access and audit accounts",
+      "hunt": "Unexpected privileged account creation, privilege changes and abnormal logins",
+      "affected": "Before 10.8.1",
+      "fixed": "10.8.1",
+      "notes": "Previously alerted; exact exploitation dates and combined exploitation unknown.",
+      "sources": [
+        {
+          "label": "Official CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441"
+        }
+      ],
+      "owner": "Application Operations / IAM / SOC"
+    },
+    {
+      "date": "2026-12-21",
+      "priority": "P1",
+      "kev": "Not verified",
+      "published": "2026-12-21",
+      "epss": null,
+      "patch": "Available",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "cve": "CVE-2026-145459",
+      "vendor": "Apple",
+      "technology": "iOS / iPadOS MobileBackup",
+      "asset": "Endpoint",
+      "event": "Vendor disclosure and patch with credible targeted exploitation report",
+      "evidence": "Vendor acknowledges possible highly targeted exploitation; not independently confirmed",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Processing malicious SQLite databases during backup may permit arbitrary code execution.",
+      "impact": "Potential mobile endpoint compromise and sensitive information exposure",
+      "action": "Deploy iOS/iPadOS 27.3.1 or later applicable release; prioritize high-risk users",
+      "hunt": "Review abnormal backup activity, crashes and identity sessions; preserve evidence",
+      "affected": "Supported iPhone and iPad models per advisory; reported exploitation on iOS before 27.3",
+      "fixed": "iOS 27.3.1 / iPadOS 27.3.1",
+      "notes": "Previously alerted. Exact delivery and exploitation dates unknown; hunting suggestions are not validated indicators.",
+      "sources": [
+        {
+          "label": "Apple security advisory",
+          "url": "https://support.apple.com/en-tm/150281"
+        }
+      ],
+      "owner": "Endpoint Security / MDM / SOC"
     }
   ]
 }
