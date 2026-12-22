@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-22T12:50:22Z",
+  "as_of": "2026-12-22T21:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7069,9 +7069,9 @@
       "vendor": "ServiceNow",
       "technology": "ServiceNow AI Platform",
       "asset": "Cloud",
-      "date": "2026-12-17",
-      "event": "CNA reports limited exploitation before remediation",
-      "evidence": "Vendor CNA reports exploitation; conflicting vendor bulletin",
+      "date": "2026-12-22",
+      "event": "CISA KEV inclusion and forensic triage requirement",
+      "evidence": "Confirmed exploitation — CISA KEV",
       "priority": "P1",
       "score": 9.3,
       "cvss_version": "4.0",
@@ -7082,10 +7082,10 @@
       "affected": "Unpatched affected Yokohama, Zurich, Australia and Brazil releases",
       "fixed": "Yokohama Patch 13 HF5a; Zurich Patch 10 HF4b, 12, 12a, 13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, 2 (verify branch applicability)",
       "patch": "Available; hosted update deployed per CNA",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-17",
       "epss": null,
-      "notes": "P1 precautionary escalation based on credible critical exploitation evidence; vendor sources conflict on malicious exploitation.",
+      "notes": "P1 precautionary escalation based on credible critical exploitation evidence; vendor sources conflict on malicious exploitation. CISA KEV added 2026-12-22; deadline 2026-12-25; forensic triage required.",
       "sources": [
         {
           "label": "Vendor CNA",
@@ -7094,10 +7094,55 @@
         {
           "label": "Vendor bulletin",
           "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "ServiceNow Platform / SOC",
-      "sla": "Immediate assessment; target 24h remediation"
+      "sla": "Immediate assessment; target 24h remediation",
+      "history": [
+        {
+          "cve": "CVE-2026-138442",
+          "vendor": "ServiceNow",
+          "technology": "ServiceNow AI Platform",
+          "asset": "Cloud",
+          "date": "2026-12-17",
+          "event": "CNA reports limited exploitation before remediation",
+          "evidence": "Vendor CNA reports exploitation; conflicting vendor bulletin",
+          "priority": "P1",
+          "score": 9.3,
+          "cvss_version": "4.0",
+          "summary": "Vendor CNA reports limited exploitation of unauthenticated sandbox escape before remediation; separate vendor bulletin states no evidence of malicious exploitation. Malicious intent remains unresolved.",
+          "impact": "Potential arbitrary code execution on affected instances.",
+          "action": "Confirm hosted patch status or apply applicable self-hosted update; contact vendor for exposure assessment.",
+          "hunt": "Review unexpected script execution, privileged changes and anomalous access; seek vendor incident guidance.",
+          "affected": "Unpatched affected Yokohama, Zurich, Australia and Brazil releases",
+          "fixed": "Yokohama Patch 13 HF5a; Zurich Patch 10 HF4b, 12, 12a, 13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, 2 (verify branch applicability)",
+          "patch": "Available; hosted update deployed per CNA",
+          "kev": "Not verified",
+          "published": "2026-12-17",
+          "epss": null,
+          "notes": "P1 precautionary escalation based on credible critical exploitation evidence; vendor sources conflict on malicious exploitation.",
+          "sources": [
+            {
+              "label": "Vendor CNA",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+            },
+            {
+              "label": "Vendor bulletin",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+            },
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "ServiceNow Platform / SOC",
+          "sla": "Immediate assessment; target 24h remediation"
+        }
+      ]
     },
     {
       "date": "2026-12-21",
@@ -7131,9 +7176,9 @@
       "owner": "Application Operations / IAM / SOC"
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "priority": "P1",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-21",
       "epss": null,
       "patch": "Available",
@@ -7142,8 +7187,8 @@
       "vendor": "Apple",
       "technology": "iOS / iPadOS MobileBackup",
       "asset": "Endpoint",
-      "event": "Vendor disclosure and patch with credible targeted exploitation report",
-      "evidence": "Vendor acknowledges possible highly targeted exploitation; not independently confirmed",
+      "event": "CISA KEV inclusion and forensic triage requirement",
+      "evidence": "Confirmed exploitation — CISA KEV",
       "score": null,
       "cvss_version": null,
       "summary": "Processing malicious SQLite databases during backup may permit arbitrary code execution.",
@@ -7152,14 +7197,55 @@
       "hunt": "Review abnormal backup activity, crashes and identity sessions; preserve evidence",
       "affected": "Supported iPhone and iPad models per advisory; reported exploitation on iOS before 27.3",
       "fixed": "iOS 27.3.1 / iPadOS 27.3.1",
-      "notes": "Previously alerted. Exact delivery and exploitation dates unknown; hunting suggestions are not validated indicators.",
+      "notes": "Previously alerted. Exact delivery and exploitation dates unknown; hunting suggestions are not validated indicators. CISA KEV added 2026-12-22; deadline 2026-12-25; forensic triage required.",
       "sources": [
         {
           "label": "Apple security advisory",
           "url": "https://support.apple.com/en-tm/150281"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
-      "owner": "Endpoint Security / MDM / SOC"
+      "owner": "Endpoint Security / MDM / SOC",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "priority": "P1",
+          "kev": "Not verified",
+          "published": "2026-12-21",
+          "epss": null,
+          "patch": "Available",
+          "sla": "Assess within 1 hour; patch or contain within 4 hours",
+          "cve": "CVE-2026-145459",
+          "vendor": "Apple",
+          "technology": "iOS / iPadOS MobileBackup",
+          "asset": "Endpoint",
+          "event": "Vendor disclosure and patch with credible targeted exploitation report",
+          "evidence": "Vendor acknowledges possible highly targeted exploitation; not independently confirmed",
+          "score": null,
+          "cvss_version": null,
+          "summary": "Processing malicious SQLite databases during backup may permit arbitrary code execution.",
+          "impact": "Potential mobile endpoint compromise and sensitive information exposure",
+          "action": "Deploy iOS/iPadOS 27.3.1 or later applicable release; prioritize high-risk users",
+          "hunt": "Review abnormal backup activity, crashes and identity sessions; preserve evidence",
+          "affected": "Supported iPhone and iPad models per advisory; reported exploitation on iOS before 27.3",
+          "fixed": "iOS 27.3.1 / iPadOS 27.3.1",
+          "notes": "Previously alerted. Exact delivery and exploitation dates unknown; hunting suggestions are not validated indicators.",
+          "sources": [
+            {
+              "label": "Apple security advisory",
+              "url": "https://support.apple.com/en-tm/150281"
+            },
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "owner": "Endpoint Security / MDM / SOC"
+        }
+      ]
     },
     {
       "cve": "CVE-2026-156442",
@@ -7191,6 +7277,37 @@
       ],
       "owner": "Application Operations / Database Security / SOC",
       "sla": "Assess within 1 hour; patch or contain within 4 hours"
+    },
+    {
+      "cve": "CVE-2026-125632",
+      "vendor": "Samba",
+      "technology": "SMB / Active Directory",
+      "asset": "Infrastructure",
+      "date": "2026-12-22",
+      "event": "Vendor-confirmed practical credential theft demonstration",
+      "evidence": "Vendor-confirmed researcher demonstration; malicious exploitation unverified",
+      "priority": "P2",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Unauthenticated memory disclosure permits theft of authentication material.",
+      "impact": "Potential domain-wide identity compromise",
+      "action": "Emergency patch assessment; restrict SMB access; investigate and rotate compromised credentials",
+      "hunt": "Abnormal SMB activity and privileged authentication",
+      "affected": "Samba since 3.4.0 before applicable fixes",
+      "fixed": "4.25.4 / 4.24.11 / 4.23.15",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": null,
+      "epss": null,
+      "notes": "Urgent escalation; previously stolen credentials remain valid after patching.",
+      "sources": [
+        {
+          "label": "Samba advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-125632.html"
+        }
+      ],
+      "owner": "Infrastructure / IAM / SOC",
+      "sla": "Assess 1h; patch or contain 4h"
     }
   ]
 }
