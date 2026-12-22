@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-22T09:50:23Z",
+  "as_of": "2026-12-22T12:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7160,6 +7160,37 @@
         }
       ],
       "owner": "Endpoint Security / MDM / SOC"
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "technology": "CatDV Server",
+      "asset": "Application",
+      "date": "2026-12-21",
+      "event": "CNA disclosure confirming exploitation",
+      "evidence": "Confirmed in-the-wild exploitation per MITRE CNA",
+      "priority": "P1",
+      "score": 7.7,
+      "cvss_version": "3.1",
+      "summary": "Authenticated SQL injection affects confidentiality and integrity; exploitation reported in December 2026.",
+      "impact": "Unauthorised data access and modification",
+      "action": "Upgrade to 10.8.1 or later; restrict access and assess compromise",
+      "hunt": "Review anomalous database queries, privileged sessions and data changes",
+      "affected": "Before 10.8.1",
+      "fixed": "10.8.1",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-21",
+      "epss": null,
+      "notes": "Previously alerted; direct CNA record now verified. High privileges required; combined exploitation unverified.",
+      "sources": [
+        {
+          "label": "MITRE CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442"
+        }
+      ],
+      "owner": "Application Operations / Database Security / SOC",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours"
     }
   ]
 }
