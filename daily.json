@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-22T00:50:22Z",
+  "as_of": "2026-12-23T00:50:22Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -407,6 +407,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data to 2026-12-21 12:06 UTC; active and first-seen IPs last seven days, other counts as displayed; https://offensive.agency/api/v1/stats inaccessible.",
       "coverage": "Official KEV mirror, targeted public searches, CVE.org, Red Hat, GHSA, MSRC and Unit 42 indexed results reviewed. Full rolling 72-hour and fixed-baseline reconciliation, NVD, UK NCSC, vendor PSIRT, researcher and sector campaign coverage incomplete; FIRST EPSS API inaccessible."
+    },
+    {
+      "date": "2026-12-23",
+      "checked_at": "2026-12-23T00:50:22Z",
+      "register_as_of": "2026-12-23T00:50:22Z",
+      "total": 141,
+      "p1": 100,
+      "kev": 82,
+      "ai": {
+        "active_ips": 7523,
+        "new_ips": 3452,
+        "agent_types": 41,
+        "c2_ips": 39,
+        "multi_agent_ips": 523,
+        "domains": 2506
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-21, displayed update 2026-12-22 00:03 UTC; active and first-seen IPs seven-day window; other counts as displayed. https://offensive.agency/api/v1/stats inaccessible.",
+      "coverage": "Official KEV mirror, targeted public searches, CERT Polska, JPCERT/CC and Six Apart reviewed. Full rolling 72-hour and baseline reconciliation incomplete; direct NVD/CVE.org, MSRC, GHSA, NCSC, Unit 42, vendor and researcher coverage incomplete; FIRST EPSS inaccessible."
     }
   ]
 }
