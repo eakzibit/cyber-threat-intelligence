@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-23T00:50:22Z",
+  "as_of": "2026-12-23T23:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -1891,23 +1891,23 @@
       "vendor": "Six Apart",
       "technology": "Movable Type CMS",
       "asset": "Application",
-      "date": "2026-12-01",
-      "event": "JPCERT/CC confirms vendor-reported exploitation and emergency updates",
+      "date": "2026-12-23",
+      "event": "CISA KEV addition",
       "evidence": "Confirmed active exploitation",
       "priority": "P1",
       "score": null,
       "cvss_version": null,
-      "summary": "Remote unauthenticated OS command injection in Movable Type; JPCERT/CC confirms vendor reports of attacks.",
+      "summary": "Remote unauthenticated OS command injection in Movable Type; JPCERT/CC confirms vendor reports of attacks. CISA added this vulnerability to KEV on 23 December; federal remediation deadline 26 December 2026.",
       "impact": "Potential server compromise and data exposure.",
       "action": "Apply vendor updates immediately; if delayed, remove mt-wizard.cgi per JPCERT/CC guidance. Assess compromise.",
       "hunt": "Review web logs, unexpected child processes, file changes and outbound connections; preserve evidence.",
       "affected": "Unpatched versions from 3.3 onward; 9.3.1, 9.0.11, 8.8.7 and Premium 2.19 or earlier in respective branches.",
       "fixed": "9.3.2, 9.0.12, 8.8.8; Cloud updated December 1. Verify Premium release with vendor.",
       "patch": "Available",
-      "kev": "No",
+      "kev": "Yes",
       "published": "2026-12-01",
       "epss": null,
-      "notes": "Vendor advisory inaccessible directly; national CERT confirms vendor-reported exploitation. CVSS and EPSS unverified.",
+      "notes": "Vendor advisory inaccessible directly; national CERT confirms vendor-reported exploitation. CVSS and EPSS unverified. CISA forensic triage required: Yes. Ransomware use unknown.",
       "sources": [
         {
           "label": "JPCERT/CC alert",
@@ -1916,10 +1916,21 @@
         {
           "label": "Vendor release referenced by JPCERT/CC",
           "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Security / Web Platform / SOC",
-      "sla": "Immediate containment; 24 hours remediation"
+      "sla": "Immediate containment; 24 hours remediation",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "event": "JPCERT/CC confirms vendor-reported exploitation and emergency updates",
+          "summary": "Remote unauthenticated OS command injection in Movable Type; JPCERT/CC confirms vendor reports of attacks."
+        }
+      ]
     },
     {
       "cve": "CVE-2026-97631",
@@ -7145,9 +7156,9 @@
       ]
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "priority": "P1",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-21",
       "epss": null,
       "patch": "Available",
@@ -7156,24 +7167,35 @@
       "vendor": "Quantum",
       "technology": "CatDV Server",
       "asset": "Application",
-      "event": "CNA disclosure confirming exploitation",
+      "event": "CISA KEV addition",
       "evidence": "Confirmed exploitation per MITRE CNA record",
       "score": 9.1,
       "cvss_version": "3.1",
-      "summary": "Missing authentication permits unauthorized account creation, including administrator accounts.",
+      "summary": "Missing authentication permits unauthorized account creation, including administrator accounts. CISA added this vulnerability to KEV on 23 December; federal remediation deadline 26 December 2026.",
       "impact": "Unauthorized privileged access and data compromise",
       "action": "Upgrade to 10.8.1 or later; restrict access and audit accounts",
       "hunt": "Unexpected privileged account creation, privilege changes and abnormal logins",
       "affected": "Before 10.8.1",
       "fixed": "10.8.1",
-      "notes": "Previously alerted; exact exploitation dates and combined exploitation unknown.",
+      "notes": "Previously alerted; exact exploitation dates and combined exploitation unknown. CISA forensic triage required: Yes. Ransomware use unknown.",
       "sources": [
         {
           "label": "Official CNA record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
-      "owner": "Application Operations / IAM / SOC"
+      "owner": "Application Operations / IAM / SOC",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "event": "CNA disclosure confirming exploitation",
+          "summary": "Missing authentication permits unauthorized account creation, including administrator accounts."
+        }
+      ]
     },
     {
       "date": "2026-12-22",
@@ -7252,31 +7274,42 @@
       "vendor": "Quantum",
       "technology": "CatDV Server",
       "asset": "Application",
-      "date": "2026-12-21",
-      "event": "CNA disclosure confirming exploitation",
+      "date": "2026-12-23",
+      "event": "CISA KEV addition",
       "evidence": "Confirmed in-the-wild exploitation per MITRE CNA",
       "priority": "P1",
       "score": 7.7,
       "cvss_version": "3.1",
-      "summary": "Authenticated SQL injection affects confidentiality and integrity; exploitation reported in December 2026.",
+      "summary": "Authenticated SQL injection affects confidentiality and integrity; exploitation reported in December 2026. CISA added this vulnerability to KEV on 23 December; federal remediation deadline 26 December 2026.",
       "impact": "Unauthorised data access and modification",
       "action": "Upgrade to 10.8.1 or later; restrict access and assess compromise",
       "hunt": "Review anomalous database queries, privileged sessions and data changes",
       "affected": "Before 10.8.1",
       "fixed": "10.8.1",
       "patch": "Available",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-21",
       "epss": null,
-      "notes": "Previously alerted; direct CNA record now verified. High privileges required; combined exploitation unverified.",
+      "notes": "Previously alerted; direct CNA record now verified. High privileges required; combined exploitation unverified. CISA forensic triage required: Yes. Ransomware use unknown.",
       "sources": [
         {
           "label": "MITRE CNA",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Operations / Database Security / SOC",
-      "sla": "Assess within 1 hour; patch or contain within 4 hours"
+      "sla": "Assess within 1 hour; patch or contain within 4 hours",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "event": "CNA disclosure confirming exploitation",
+          "summary": "Authenticated SQL injection affects confidentiality and integrity; exploitation reported in December 2026."
+        }
+      ]
     },
     {
       "cve": "CVE-2026-125632",
@@ -7314,23 +7347,23 @@
       "vendor": "Six Apart",
       "technology": "Movable Type",
       "asset": "Application",
-      "date": "2026-12-22",
-      "event": "Vendor-reported attacks and emergency security release",
+      "date": "2026-12-23",
+      "event": "CISA KEV addition",
       "evidence": "Observed exploitation reported by Six Apart via JPCERT/CC",
       "priority": "P1",
       "score": null,
       "cvss_version": null,
-      "summary": "Data API exposes non-public content.",
+      "summary": "Data API exposes non-public content. CISA added this vulnerability to KEV on 23 December; federal remediation deadline 26 December 2026.",
       "impact": "Confidential information disclosure",
       "action": "Upgrade to supported fixed release; restrict Data API and admin access",
       "hunt": "Review API logs for abnormal retrieval of non-public content",
       "affected": "Movable Type 5.1 onward before applicable fixes; affected Premium editions",
       "fixed": "Standard 9.3.3, 9.0.13, 8.8.9; Cloud remediated 22 December",
       "patch": "Available",
-      "kev": "Unverified",
+      "kev": "Yes",
       "published": "2026-12-22",
       "epss": null,
-      "notes": "Premium fixed versions require vendor confirmation. Previously alerted 22 December.",
+      "notes": "Premium fixed versions require vendor confirmation. Previously alerted 22 December. CISA forensic triage required: No. Ransomware use unknown.",
       "sources": [
         {
           "label": "JPCERT/CC",
@@ -7339,10 +7372,21 @@
         {
           "label": "Six Apart",
           "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Security / SOC",
-      "sla": "Assess 1h; patch or contain 4h"
+      "sla": "Assess 1h; patch or contain 4h",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "event": "Vendor-reported attacks and emergency security release",
+          "summary": "Data API exposes non-public content."
+        }
+      ]
     }
   ]
 }
