@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-22T21:50:22Z",
+  "as_of": "2026-12-23T00:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7307,6 +7307,41 @@
         }
       ],
       "owner": "Infrastructure / IAM / SOC",
+      "sla": "Assess 1h; patch or contain 4h"
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "technology": "Movable Type",
+      "asset": "Application",
+      "date": "2026-12-22",
+      "event": "Vendor-reported attacks and emergency security release",
+      "evidence": "Observed exploitation reported by Six Apart via JPCERT/CC",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Data API exposes non-public content.",
+      "impact": "Confidential information disclosure",
+      "action": "Upgrade to supported fixed release; restrict Data API and admin access",
+      "hunt": "Review API logs for abnormal retrieval of non-public content",
+      "affected": "Movable Type 5.1 onward before applicable fixes; affected Premium editions",
+      "fixed": "Standard 9.3.3, 9.0.13, 8.8.9; Cloud remediated 22 December",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2026-12-22",
+      "epss": null,
+      "notes": "Premium fixed versions require vendor confirmation. Previously alerted 22 December.",
+      "sources": [
+        {
+          "label": "JPCERT/CC",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html"
+        },
+        {
+          "label": "Six Apart",
+          "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+        }
+      ],
+      "owner": "Application Security / SOC",
       "sla": "Assess 1h; patch or contain 4h"
     }
   ]
