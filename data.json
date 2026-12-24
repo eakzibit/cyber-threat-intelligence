@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-24T11:50:22Z",
+  "as_of": "2026-12-24T13:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7422,6 +7422,45 @@
       ],
       "owner": "DevSecOps / CI/CD Platform / SOC",
       "sla": "Assess within 1 hour; patch or contain within 4 hours"
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "vendor": "CAREL",
+      "technology": "boss HVAC/R supervisors",
+      "asset": "OT / ICS",
+      "date": "2026-12-21",
+      "event": "Coordinated disclosure confirms active exploitation",
+      "evidence": "CSIRT Italia confirms active exploitation; CERT-FR validates exploitation since November 2026",
+      "priority": "P1",
+      "score": 9.3,
+      "cvss_version": "4.0",
+      "summary": "Predictable privileged service credentials permit remote administrative access to exposed supervisors.",
+      "impact": "Unauthorized access to supervision data and changes to set points, schedules and alarms; potential refrigeration or HVAC disruption.",
+      "action": "Restrict management access immediately; coordinate patching with site operations using vendor distribution channels.",
+      "hunt": "Review privileged logins, unexpected accounts, configuration changes, alarm and temperature history; preserve logs and coordinate physical safety assessment.",
+      "affected": "boss, boss one, boss micro before SP 1.15.0; boss mini before SP 1.15.0 hotfix 20260501",
+      "fixed": "SP 1.15.0; boss mini SP 1.15.0 hotfix 20260501",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-21",
+      "epss": null,
+      "notes": "Published date refers to coordinated advisory, not CVE database publication. Exact exploitation onset unknown. Vendor advisory updated 2026-12-22.",
+      "sources": [
+        {
+          "label": "CSIRT Toscana coordinated disclosure",
+          "url": "https://csirt.regione.toscana.it/rilevata-vulnerabilita-in-prodotti-carel-al09-261221-csirt-ita/"
+        },
+        {
+          "label": "CERT-FR",
+          "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/"
+        },
+        {
+          "label": "CAREL advisory 26073",
+          "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
+        }
+      ],
+      "owner": "OT Security / Facilities Engineering / SOC",
+      "sla": "Immediate containment; target 24h patch subject to safe operational change"
     }
   ]
 }
