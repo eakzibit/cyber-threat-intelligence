@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-23T23:50:22Z",
+  "as_of": "2026-12-24T11:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7387,6 +7387,41 @@
           "summary": "Data API exposes non-public content."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-159194",
+      "vendor": "Forgejo",
+      "technology": "Forgejo Actions",
+      "asset": "Application",
+      "date": "2026-12-24",
+      "event": "CNA disclosure confirming exploitation in the wild",
+      "evidence": "MITRE CNA confirms exploitation during December 2026",
+      "priority": "P1",
+      "score": 9.9,
+      "cvss_version": "3.1",
+      "summary": "Unauthorized workflow execution with access to repository secrets.",
+      "impact": "Potential credential exposure and software supply-chain compromise.",
+      "action": "Upgrade to applicable fixed release; restrict untrusted workflows and assess secret exposure.",
+      "hunt": "Review unusual pull requests, workflow runs, runner activity and downstream credential use; rotate potentially exposed secrets.",
+      "affected": "Before 15.0.15; 16.0.0 through versions before 17.0.5 per CNA",
+      "fixed": "15.0.15; 17.0.5",
+      "patch": "Available",
+      "kev": "Not verified",
+      "published": "2026-12-24",
+      "epss": null,
+      "notes": "Previously alerted at 08:50 UTC; publication backlog. Exact exploitation dates unknown; EPSS unavailable.",
+      "sources": [
+        {
+          "label": "MITRE CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-159194"
+        }
+      ],
+      "owner": "DevSecOps / CI/CD Platform / SOC",
+      "sla": "Assess within 1 hour; patch or contain within 4 hours"
     }
   ]
 }
