@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-24T13:50:23Z",
+  "as_of": "2026-12-25T09:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7461,6 +7461,56 @@
       ],
       "owner": "OT Security / Facilities Engineering / SOC",
       "sla": "Immediate containment; target 24h patch subject to safe operational change"
+    },
+    {
+      "cve": "CVE-2026-159651",
+      "vendor": "Debian / downstream Linux distributions",
+      "technology": "anacron",
+      "asset": "Infrastructure",
+      "date": "2026-12-25",
+      "event": "NVD indexing and CNA verification of previously disclosed backdoor",
+      "evidence": "Researcher-demonstrated backdoor mechanism; production exploitation unconfirmed",
+      "priority": "P2",
+      "score": 7,
+      "cvss_version": "3.1",
+      "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite.",
+      "impact": "Potential root compromise, persistence and credential theft.",
+      "action": "Inventory affected packages, contain exposure and install trusted corrected distribution packages.",
+      "hunt": "Review historical package installations, unexpected privileged processes and unauthorized persistence.",
+      "affected": "2.3-46 through 2.3-53; includes Ubuntu 26.10 2.3-50ubuntu1",
+      "fixed": "2.3-53.1",
+      "patch": "Debian fix released; verify downstream availability",
+      "kev": "Unknown",
+      "published": "2026-12-24",
+      "epss": null,
+      "notes": "CNA publication 24 December; NVD indexing 25 December. Original attacker payload unknown. Urgent supply-chain response.",
+      "sources": [
+        {
+          "label": "MITRE CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-159651"
+        },
+        {
+          "label": "Google Security",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+        },
+        {
+          "label": "Debian remediation",
+          "url": "https://seclists.org/oss-sec/2026/q4/1320"
+        }
+      ],
+      "owner": "Linux Infrastructure / SOC / Incident Response",
+      "sla": "4 hours initial response; 24 hours remediation",
+      "history": [
+        {
+          "date": "2026-12-24",
+          "event": "Research disclosure and Debian remediation",
+          "summary": "Google Security disclosed concealed privileged execution functionality; Debian reverted the malicious code."
+        }
+      ]
     }
   ]
 }
