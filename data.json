@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-25T09:50:22Z",
+  "as_of": "2026-12-26T01:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7511,6 +7511,45 @@
           "summary": "Google Security disclosed concealed privileged execution functionality; Debian reverted the malicious code."
         }
       ]
+    },
+    {
+      "cve": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "technology": "Movable Type",
+      "asset": "Application",
+      "date": "2026-12-24",
+      "event": "Vendor confirmed observed attacks",
+      "evidence": "Vendor-confirmed active exploitation",
+      "priority": "P1",
+      "score": 9.3,
+      "cvss_version": "4.0",
+      "summary": "Six Apart's December 24 advisory update confirms observed attacks against the listing framework code injection vulnerability.",
+      "impact": "Unauthenticated remote code execution and potential server compromise.",
+      "action": "Upgrade immediately; disable Data API and restrict administrative and API access to trusted networks pending upgrade.",
+      "hunt": "Review web access logs, unexpected processes, file changes and outbound connections; investigate suspected compromise.",
+      "affected": "Movable Type and Advanced 5.1 onward before applicable fixes; Premium 1.x, 2.x and 9.x before applicable fixes.",
+      "fixed": "Movable Type 9.3.3, 9.0.13, 8.8.9; Premium 9.3.3, 9.0.13, 2.21.",
+      "patch": "Available",
+      "kev": "No",
+      "published": "2026-12-23",
+      "epss": null,
+      "notes": "Vendor disclosure December 22; exploitation update December 24 15:00 Japan time. KEV catalogue 2026.12.23; EPSS not verified.",
+      "sources": [
+        {
+          "label": "Six Apart exploitation update",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-139968"
+        },
+        {
+          "label": "Vendor mitigation",
+          "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+        }
+      ],
+      "owner": "Application Security / Web Hosting / SOC",
+      "sla": "Assess within 1 hour; contain or patch within 4 hours"
     }
   ]
 }
