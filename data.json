@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-26T16:50:44Z",
+  "as_of": "2026-12-26T22:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7467,19 +7467,19 @@
       "vendor": "Debian / downstream Linux distributions",
       "technology": "anacron",
       "asset": "Infrastructure",
-      "date": "2026-12-25",
-      "event": "Red Hat distribution exposure clarification",
+      "date": "2026-12-26",
+      "event": "CNA updated Ubuntu fixed-version boundary; vendor patch confirmed",
       "evidence": "Researcher-demonstrated backdoor mechanism; production exploitation unconfirmed",
       "priority": "P2",
       "score": 7,
       "cvss_version": "3.1",
-      "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite. Red Hat confirms none of the anacron versions shipped by Red Hat contain the affected code.",
+      "summary": "MITRE updated the record on 26 December to clarify the Ubuntu 26.10 fixed version 2.3-50ubuntu1.1. Ubuntu's 25 December advisory confirms this fix and lists supported LTS releases as unaffected. Red Hat-distributed packages remain unaffected.",
       "impact": "Potential root compromise, persistence and credential theft.",
       "action": "Inventory affected packages, contain exposure and install trusted corrected distribution packages.",
       "hunt": "Review historical package installations, unexpected privileged processes and unauthorized persistence.",
       "affected": "2.3-46 through 2.3-53; includes Ubuntu 26.10 2.3-50ubuntu1",
-      "fixed": "2.3-53.1",
-      "patch": "Debian fix released; verify downstream availability",
+      "fixed": "Debian 2.3-53.1; Ubuntu 26.10 2.3-50ubuntu1.1",
+      "patch": "Debian and Ubuntu 26.10 fixes available; verify other downstream distributions separately",
       "kev": "Unknown",
       "published": "2026-12-24",
       "epss": null,
@@ -7504,6 +7504,14 @@
         {
           "label": "Red Hat product security",
           "url": "https://access.redhat.com/security/cve/cve-2026-159651"
+        },
+        {
+          "label": "Ubuntu security advisory",
+          "url": "https://ubuntu.com/security/CVE-2026-159651"
+        },
+        {
+          "label": "Ubuntu USN-9926-1",
+          "url": "https://ubuntu.com/security/notices/USN-9926-1"
         }
       ],
       "owner": "Linux Infrastructure / SOC / Incident Response",
@@ -7518,6 +7526,11 @@
           "date": "2026-12-25",
           "event": "NVD indexing and CNA verification of previously disclosed backdoor",
           "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite."
+        },
+        {
+          "date": "2026-12-25",
+          "event": "Red Hat distribution exposure clarification",
+          "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite. Red Hat confirms none of the anacron versions shipped by Red Hat contain the affected code."
         }
       ]
     },
