@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-26T01:50:23Z",
+  "as_of": "2026-12-26T16:50:44Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7468,12 +7468,12 @@
       "technology": "anacron",
       "asset": "Infrastructure",
       "date": "2026-12-25",
-      "event": "NVD indexing and CNA verification of previously disclosed backdoor",
+      "event": "Red Hat distribution exposure clarification",
       "evidence": "Researcher-demonstrated backdoor mechanism; production exploitation unconfirmed",
       "priority": "P2",
       "score": 7,
       "cvss_version": "3.1",
-      "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite.",
+      "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite. Red Hat confirms none of the anacron versions shipped by Red Hat contain the affected code.",
       "impact": "Potential root compromise, persistence and credential theft.",
       "action": "Inventory affected packages, contain exposure and install trusted corrected distribution packages.",
       "hunt": "Review historical package installations, unexpected privileged processes and unauthorized persistence.",
@@ -7483,7 +7483,7 @@
       "kev": "Unknown",
       "published": "2026-12-24",
       "epss": null,
-      "notes": "CNA publication 24 December; NVD indexing 25 December. Original attacker payload unknown. Urgent supply-chain response.",
+      "notes": "CNA publication 24 December; NVD indexing 25 December. Original attacker payload unknown. Urgent supply-chain response. Red Hat products unaffected; assess third-party packages separately.",
       "sources": [
         {
           "label": "MITRE CNA",
@@ -7500,6 +7500,10 @@
         {
           "label": "Debian remediation",
           "url": "https://seclists.org/oss-sec/2026/q4/1320"
+        },
+        {
+          "label": "Red Hat product security",
+          "url": "https://access.redhat.com/security/cve/cve-2026-159651"
         }
       ],
       "owner": "Linux Infrastructure / SOC / Incident Response",
@@ -7509,6 +7513,11 @@
           "date": "2026-12-24",
           "event": "Research disclosure and Debian remediation",
           "summary": "Google Security disclosed concealed privileged execution functionality; Debian reverted the malicious code."
+        },
+        {
+          "date": "2026-12-25",
+          "event": "NVD indexing and CNA verification of previously disclosed backdoor",
+          "summary": "Concealed malicious code in anacron enables local privileged execution subject to a specific payload prerequisite."
         }
       ]
     },
@@ -7550,6 +7559,102 @@
       ],
       "owner": "Application Security / Web Hosting / SOC",
       "sla": "Assess within 1 hour; contain or patch within 4 hours"
+    },
+    {
+      "priority": "P2",
+      "cvss_version": "3.1",
+      "kev": "Unknown",
+      "epss": null,
+      "cve": "CVE-2026-114015",
+      "vendor": "Apple",
+      "technology": "BoringSSL / AirDrop",
+      "asset": "Endpoint",
+      "date": "2026-12-24",
+      "event": "Researcher demonstrated zero-click AirDrop chain",
+      "evidence": "Researcher demonstration; malicious exploitation not confirmed",
+      "score": 8.1,
+      "summary": "Calif demonstrated a zero-click chain on iOS 27.3 using a certificate validation weakness and additional vulnerabilities, including with Contacts Only enabled.",
+      "impact": "Nearby attacker may compromise device confidentiality and integrity through a chained attack; TLS interception also possible.",
+      "action": "Deploy Apple security updates; disable AirDrop receiving pending patching.",
+      "hunt": "Review unexpected AirDrop activity, device crashes and endpoint telemetry; escalate suspicious events to incident response.",
+      "affected": "iOS 27.3 demonstrated; other affected Apple branches listed in CNA record.",
+      "fixed": "iOS/iPadOS 27.3.1, iOS/iPadOS 18.7.13, iPadOS 17.7.12 and 26.7.5; other Apple fixes in CNA record.",
+      "patch": "Released 21 December",
+      "published": "2026-12-21",
+      "notes": "CVSS from EUVD; full chain uses additional flaws. KEV and EPSS not individually verified.",
+      "sources": [
+        {
+          "label": "Calif research",
+          "url": "https://calif.io/research/airdrop"
+        },
+        {
+          "label": "Apple CNA",
+          "url": "https://www.cve.org/CVERecord?id=2026-114015"
+        },
+        {
+          "label": "Apple security update",
+          "url": "https://support.apple.com/en-us/150281"
+        },
+        {
+          "label": "EUVD",
+          "url": "https://euvd.enisa.europa.eu/advisory/NCSC-2026-0569"
+        }
+      ],
+      "owner": "Endpoint / MDM / SOC",
+      "sla": "24 hours for exposed high-risk devices; 72 hours fleet remediation",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "event": "Apple disclosure and patch",
+          "summary": "Apple addressed certificate validation weakness."
+        }
+      ]
+    },
+    {
+      "priority": "P2",
+      "cvss_version": "3.1",
+      "kev": "Unknown",
+      "epss": null,
+      "cve": "CVE-2026-126983",
+      "vendor": "Samba",
+      "technology": "SMB3 signing",
+      "asset": "Infrastructure",
+      "date": "2026-12-24",
+      "event": "CNA update and vendor remediation guidance",
+      "evidence": "Vendor-documented practical signing attack and credited proof of concept; active exploitation unconfirmed",
+      "score": 7.4,
+      "summary": "SMB signing nonce reuse permits an on-path attacker to forge session traffic.",
+      "impact": "Unauthorized reading or modification of files within victim session permissions.",
+      "action": "Upgrade Samba or disable AES-128-GMAC signing following vendor guidance; assess Windows separately.",
+      "hunt": "Review anomalous SMB reconnects, file changes and network interception indicators; correlate with endpoint and file audit logs.",
+      "affected": "4.15.0 to before 4.23.14; 4.24.x before 4.24.10; 4.25.x before 4.25.3",
+      "fixed": "4.23.14, 4.24.10, 4.25.3",
+      "patch": "Available; signing algorithm workaround available",
+      "published": "2026-12-11",
+      "notes": "CNA 7.4; Samba vendor 8.1 v3.1. On-path position and negotiated signing algorithm required. KEV and EPSS not individually verified.",
+      "sources": [
+        {
+          "label": "Samba advisory",
+          "url": "https://devel.samba.org/samba/security/CVE-2026-126983.html"
+        },
+        {
+          "label": "Red Hat CNA",
+          "url": "https://www.cve.org/CVERecord?id=2026-126983"
+        },
+        {
+          "label": "Red Hat mitigation",
+          "url": "https://access.redhat.com/security/cve/cve-2026-126983"
+        }
+      ],
+      "owner": "File services / Network / SOC",
+      "sla": "24 hours mitigation assessment; 72 hours patch",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "event": "CNA disclosure",
+          "summary": "SMB signing weakness publicly documented."
+        }
+      ]
     }
   ]
 }
