@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-28T16:50:23Z",
+  "as_of": "2026-12-28T20:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7730,6 +7730,37 @@
       ],
       "owner": "SOC / Incident Response / MSP platform owner",
       "sla": "Immediate containment; patch within 4 hours"
+    },
+    {
+      "cve": "GHSA-qpc4-4j9q-wc9g",
+      "vendor": "Cacti Project",
+      "technology": "Cacti",
+      "asset": "Infrastructure",
+      "date": "2026-12-27",
+      "event": "Researcher laboratory demonstration of authentication bypass",
+      "evidence": "Primary advisory documents private laboratory reproduction and mitigation control tests",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Unauthenticated administrator account creation under susceptible nginx/PHP-FPM configurations.",
+      "impact": "Monitoring infrastructure compromise and possible credential exposure.",
+      "action": "Restrict management access and apply advisory configuration mitigation.",
+      "hunt": "Audit unexpected administrator accounts, web access and configuration changes.",
+      "affected": "1.2.0–1.2.31 under susceptible configurations",
+      "fixed": "None identified",
+      "patch": "Configuration mitigation available",
+      "kev": "Unknown",
+      "published": "2026-12-27",
+      "epss": null,
+      "notes": "CVE pending. Active exploitation unconfirmed. Alternative researcher CVSS 8.1 depending on complexity.",
+      "sources": [
+        {
+          "label": "Primary advisory",
+          "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g"
+        }
+      ],
+      "owner": "Network Operations / Linux Engineering / SOC",
+      "sla": "Immediate containment; mitigation within four hours"
     }
   ]
 }
