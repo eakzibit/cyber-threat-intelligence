@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-29T17:50:23Z",
+  "as_of": "2026-12-29T21:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7459,7 +7459,7 @@
       "affected": "boss, boss one, boss micro before SP 1.15.0; boss mini before SP 1.15.0 hotfix 20260501",
       "fixed": "SP 1.15.0; boss mini SP 1.15.0 hotfix 20260501",
       "patch": "Available",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-21",
       "epss": null,
       "notes": "Published date refers to coordinated advisory, not CVE database publication. Exact exploitation onset unknown. Vendor advisory updated 2026-12-22.",
@@ -7475,10 +7475,27 @@
         {
           "label": "CAREL advisory 26073",
           "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
+        },
+        {
+          "label": "CISA KEV 2026.12.29",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "OT Security / Facilities Engineering / SOC",
-      "sla": "Immediate containment; target 24h patch subject to safe operational change"
+      "sla": "Immediate containment; target 24h patch subject to safe operational change",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "event": "CISA KEV inclusion",
+          "summary": "Official exploitation confirmation; forensic triage required; deadline 2027-01-01.",
+          "sources": [
+            {
+              "label": "CISA KEV 2026.12.29",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ]
+        }
+      ]
     },
     {
       "cve": "CVE-2026-159651",
@@ -7943,6 +7960,111 @@
       ],
       "owner": "Voice Infrastructure / SOC",
       "sla": "Contain within 4h; assess and remediate within 24h"
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "technology": "Nu Html Checker",
+      "asset": "Application",
+      "date": "2026-12-29",
+      "event": "CISA KEV inclusion",
+      "evidence": "Official CISA KEV confirms exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated remote command execution in checker service.",
+      "impact": "Potential compromise of application and sensitive information",
+      "action": "Restrict access; apply maintainer remediation and investigate historical compromise.",
+      "hunt": "Review abnormal service requests, processes and outbound connections.",
+      "affected": "See maintainer advisory",
+      "fixed": null,
+      "patch": "Consult maintainer advisory",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-01; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV 2026.12.29",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Maintainer advisory",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "4h containment; 24h remediation and assessment"
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "technology": "GenericObject",
+      "asset": "Application",
+      "date": "2026-12-29",
+      "event": "CISA KEV inclusion",
+      "evidence": "Official CISA KEV confirms exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Code injection observed chained with an authorization weakness for unauthenticated execution.",
+      "impact": "Potential compromise of application and sensitive information",
+      "action": "Restrict access and apply maintainer plugin fix.",
+      "hunt": "Review unexpected application file changes and privileged activity.",
+      "affected": "See maintainer advisory",
+      "fixed": null,
+      "patch": "Consult maintainer advisory",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-01; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV 2026.12.29",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Maintainer advisory",
+          "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "4h containment; 24h remediation and assessment"
+    },
+    {
+      "cve": "CVE-2020-15175",
+      "vendor": "Teclib",
+      "technology": "GLPI",
+      "asset": "Application",
+      "date": "2026-12-29",
+      "event": "CISA KEV inclusion",
+      "evidence": "Official CISA KEV confirms exploitation",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated file deletion exposes sensitive files and sessions.",
+      "impact": "Potential compromise of application and sensitive information",
+      "action": "Upgrade to supported patched release and invalidate exposed sessions.",
+      "hunt": "Review missing directory protections and abnormal administrator sessions.",
+      "affected": "See maintainer advisory",
+      "fixed": "9.5.2 historical minimum",
+      "patch": "Consult maintainer advisory",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-01; forensic triage required.",
+      "sources": [
+        {
+          "label": "CISA KEV 2026.12.29",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Maintainer advisory",
+          "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "4h containment; 24h remediation and assessment"
     }
   ]
 }
