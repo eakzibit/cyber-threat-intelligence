@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-28T20:50:22Z",
+  "as_of": "2026-12-29T04:51:18Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7552,7 +7552,7 @@
       "affected": "Movable Type and Advanced 5.1 onward before applicable fixes; Premium 1.x, 2.x and 9.x before applicable fixes.",
       "fixed": "Movable Type 9.3.3, 9.0.13, 8.8.9; Premium 9.3.3, 9.0.13, 2.21.",
       "patch": "Available",
-      "kev": "No",
+      "kev": "Yes",
       "published": "2026-12-23",
       "epss": null,
       "notes": "Vendor disclosure December 22; exploitation update December 24 15:00 Japan time. KEV catalogue 2026.12.23; EPSS not verified.",
@@ -7568,10 +7568,28 @@
         {
           "label": "Vendor mitigation",
           "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Security / Web Hosting / SOC",
-      "sla": "Assess within 1 hour; contain or patch within 4 hours"
+      "sla": "Assess within 1 hour; contain or patch within 4 hours",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "event": "Official CISA KEV inclusion",
+          "summary": "Code injection; remote code execution.",
+          "evidence": "CISA KEV",
+          "sources": [
+            {
+              "label": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+            }
+          ]
+        }
+      ]
     },
     {
       "priority": "P2",
@@ -7761,6 +7779,99 @@
       ],
       "owner": "Network Operations / Linux Engineering / SOC",
       "sla": "Immediate containment; mitigation within four hours"
+    },
+    {
+      "cve": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "technology": "SMA1000",
+      "asset": "Network",
+      "date": "2026-12-28",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Management authentication bypass; possible appliance compromise.",
+      "impact": "Management authentication bypass; possible appliance compromise.",
+      "action": "Restrict management access; follow vendor remediation.",
+      "hunt": "Review relevant access logs, unexpected account activity and configuration changes.",
+      "affected": null,
+      "fixed": null,
+      "patch": "Verify vendor guidance",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Development verified 2026-12-29",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Infrastructure / SOC",
+      "sla": "Contain within 4 hours; remediate within 24 hours"
+    },
+    {
+      "cve": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "technology": "Terminal Emulator Web Edition",
+      "asset": "Application",
+      "date": "2026-12-28",
+      "event": "Official CISA KEV inclusion",
+      "evidence": "CISA KEV",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Missing authentication permits unauthorized network proxying.",
+      "impact": "Missing authentication permits unauthorized network proxying.",
+      "action": "Restrict exposure and egress; apply vendor guidance.",
+      "hunt": "Review relevant access logs, unexpected account activity and configuration changes.",
+      "affected": null,
+      "fixed": null,
+      "patch": "Verify vendor guidance",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "Development verified 2026-12-29",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "owner": "Infrastructure / SOC",
+      "sla": "Contain within 4 hours; remediate within 24 hours"
+    },
+    {
+      "cve": "mailcow-SOGo-2026-12b",
+      "vendor": "mailcow / SOGo",
+      "technology": "mailcow SOGo",
+      "asset": "Application",
+      "date": "2026-12-28",
+      "event": "Maintainer exploitation reports and patch release",
+      "evidence": "Maintainer reports received of exploitation; independent incident evidence not verified",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unauthenticated container file disclosure may expose all mailboxes.",
+      "impact": "Unauthenticated container file disclosure may expose all mailboxes.",
+      "action": "Upgrade to 2026-12b; disable SOGo if unable to patch; rotate configured Dovecot master password.",
+      "hunt": "Review web access logs, abnormal mailbox access and master-login activity.",
+      "affected": "All mailcow installations with SOGo enabled before 2026-12b",
+      "fixed": "mailcow 2026-12b",
+      "patch": "Available",
+      "kev": "Unknown",
+      "published": null,
+      "epss": null,
+      "notes": "No CVE verified; provisional identifier. Maintainer reports exploitation.",
+      "sources": [
+        {
+          "label": "Maintainer release",
+          "url": "https://mailcow.email/posts/2026/release-2026-12/"
+        }
+      ],
+      "owner": "Infrastructure / SOC",
+      "sla": "Contain within 4 hours; remediate within 24 hours"
     }
   ]
 }
