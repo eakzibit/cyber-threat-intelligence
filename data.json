@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-29T07:50:22Z",
+  "as_of": "2026-12-29T17:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2836,10 +2836,28 @@
         {
           "label": "Huntback primary research",
           "url": "https://huntback.io/blog/ncentral-4everable2shell-three-weeks-on"
+        },
+        {
+          "label": "Citrix security bulletin CTX697472",
+          "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
         }
       ],
       "owner": "RMM Operations; SOC; Incident Response",
-      "sla": "4h assessment; 24h containment"
+      "sla": "4h assessment; 24h containment",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "event": "Citrix XenMobile observed exploitation and remediation",
+          "summary": "Citrix confirms exploitation of unmitigated XenMobile Server; install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix or later in respective branches. Citrix-managed cloud remediation completed.",
+          "evidence": "Vendor-confirmed observed exploitation",
+          "sources": [
+            {
+              "label": "Citrix security bulletin CTX697472",
+              "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+            }
+          ]
+        }
+      ]
     },
     {
       "vendor": "Veeam",
@@ -7824,11 +7842,11 @@
       "cvss_version": null,
       "summary": "Missing authentication permits unauthorized network proxying.",
       "impact": "Missing authentication permits unauthorized network proxying.",
-      "action": "Restrict exposure and egress; apply vendor guidance.",
+      "action": "Restrict exposure and egress; apply vendor guidance. Upgrade to 10.3.1.5 and rotate stored mainframe credentials.",
       "hunt": "Review relevant access logs, unexpected account activity and configuration changes.",
       "affected": null,
-      "fixed": null,
-      "patch": "Verify vendor guidance",
+      "fixed": "RTE Web 10.3.1.5; WDM 10.3.1.5 for managed desktop deployments",
+      "patch": "Available",
       "kev": "Yes",
       "published": null,
       "epss": null,
@@ -7837,10 +7855,28 @@
         {
           "label": "CISA KEV",
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Rocket vendor remediation update",
+          "url": "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712"
         }
       ],
       "owner": "Infrastructure / SOC",
-      "sla": "Contain within 4 hours; remediate within 24 hours"
+      "sla": "Contain within 4 hours; remediate within 24 hours",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "event": "Vendor emergency fixes and credential rotation guidance",
+          "summary": "RTE Web and WDM 10.3.1.5 available; vendor aware of reported exploitation. Change stored mainframe credentials and review access and network logs.",
+          "evidence": "Vendor advisory; KEV confirms CVE exploitation",
+          "sources": [
+            {
+              "label": "Rocket vendor remediation update",
+              "url": "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712"
+            }
+          ]
+        }
+      ]
     },
     {
       "cve": "mailcow-SOGo-2026-12b",
