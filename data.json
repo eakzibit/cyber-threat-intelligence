@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-29T04:51:18Z",
+  "as_of": "2026-12-29T07:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -7872,6 +7872,41 @@
       ],
       "owner": "Infrastructure / SOC",
       "sla": "Contain within 4 hours; remediate within 24 hours"
+    },
+    {
+      "cve": "CVE-2026-160790",
+      "vendor": "MIKO",
+      "technology": "MikoPBX",
+      "asset": "Infrastructure",
+      "date": "2026-12-28",
+      "event": "CNA disclosure of observed exploitation",
+      "evidence": "VulnCheck Canary Intelligence observed exploitation evidence from 2026-12-19",
+      "priority": "P1",
+      "score": 8.7,
+      "cvss_version": "4.0",
+      "summary": "Unauthenticated arbitrary file disclosure through path traversal; bypasses earlier fixes.",
+      "impact": "Exposure of telephony credentials and configuration; potential toll fraud and downstream compromise.",
+      "action": "Restrict web access, obtain supported corrected build, rotate exposed credentials and investigate.",
+      "hunt": "Review abnormal playback requests, unusual file responses and SIP registration or calling anomalies from December 19.",
+      "affected": "Through 2026.11.1",
+      "fixed": "Develop branch commit 8ff1d52; stable fixed release unverified",
+      "patch": "Source fix available",
+      "kev": "No",
+      "published": "2026-12-28",
+      "epss": null,
+      "notes": "CVSS 3.1 7.5. Canary evidence does not establish successful production compromise. EPSS unavailable.",
+      "sources": [
+        {
+          "label": "VulnCheck CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160790"
+        },
+        {
+          "label": "Maintainer fix",
+          "url": "https://github.com/mikopbx/Core/commit/8ff1d52a1d2933dcf8b398dde0bebe9899b910fe"
+        }
+      ],
+      "owner": "Voice Infrastructure / SOC",
+      "sla": "Contain within 4h; assess and remediate within 24h"
     }
   ]
 }
