@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-29T21:50:23Z",
+  "as_of": "2026-12-29T22:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -2840,6 +2840,14 @@
         {
           "label": "Citrix security bulletin CTX697472",
           "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+        },
+        {
+          "label": "Citrix community incident notice",
+          "url": "https://community.citrix.com/trending/"
+        },
+        {
+          "label": "Incident reporting",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
         }
       ],
       "owner": "RMM Operations; SOC; Incident Response",
@@ -2854,6 +2862,22 @@
             {
               "label": "Citrix security bulletin CTX697472",
               "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "event": "Citrix CEM cloud breach disclosure and customer credential rotation",
+          "summary": "Citrix confirms customer data copied following December 24 exploitation of Apache Axis 1.4 in CEM cloud. Service rebuilt and Citrix-managed secrets rotated; customers should rotate configured credentials, tokens and certificates and review activity since December 24.",
+          "evidence": "Vendor incident notice",
+          "sources": [
+            {
+              "label": "Citrix community incident notice",
+              "url": "https://community.citrix.com/trending/"
+            },
+            {
+              "label": "Incident reporting",
+              "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
             }
           ]
         }
@@ -7970,17 +7994,17 @@
       "event": "CISA KEV inclusion",
       "evidence": "Official CISA KEV confirms exploitation",
       "priority": "P1",
-      "score": null,
-      "cvss_version": null,
+      "score": 9.8,
+      "cvss_version": "3.1",
       "summary": "Unauthenticated remote command execution in checker service.",
       "impact": "Potential compromise of application and sensitive information",
-      "action": "Restrict access; apply maintainer remediation and investigate historical compromise.",
+      "action": "Upgrade to corrected standalone or npm release; restrict untrusted access pending Maven remediation; investigate historical compromise and rotate accessible credentials.",
       "hunt": "Review abnormal service requests, processes and outbound connections.",
-      "affected": "See maintainer advisory",
-      "fixed": null,
-      "patch": "Consult maintainer advisory",
+      "affected": "npm vnu-jar before 26.12.22; Maven nu.validator:validator through 26.12.12. Default Maven Saxon-HE permits file disclosure but not the Java extension command execution path.",
+      "fixed": "26.12.22 npm and standalone JAR; Maven Central fixed artifact not yet available per advisory.",
+      "patch": "Partially available by distribution channel",
       "kev": "Yes",
-      "published": null,
+      "published": "2026-12-22",
       "epss": null,
       "notes": "CISA deadline 2027-01-01; forensic triage required.",
       "sources": [
