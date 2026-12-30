@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-30T00:50:22Z",
+  "as_of": "2026-12-30T03:50:21Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8159,6 +8159,45 @@
       ],
       "owner": "Network Security / Infrastructure / SOC",
       "sla": "4h containment; 24h patch and initial forensic assessment"
+    },
+    {
+      "cve": "CVE-2026-160777",
+      "vendor": "Halo Service Solutions",
+      "technology": "HaloPSA",
+      "asset": "Application",
+      "date": "2026-12-28",
+      "event": "Observed exploitation following Halo2Shell disclosure",
+      "evidence": "Huntress observed and contained exploitation at one organization; CNA record confirms vulnerability.",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Unauthenticated authentication bypass permits database access and administrator takeover; a documented chain can lead to server compromise.",
+      "impact": "Potential exposure of MSP client data, integration credentials and downstream systems.",
+      "action": "Take unpatched self-hosted instances offline, patch and assess prior compromise.",
+      "hunt": "Review unexpected API applications, administrator password changes, anomalous web requests and web-service child processes; rotate exposed integration secrets if compromised.",
+      "affected": "Stable before 2.250.115; beta before 2.264.9",
+      "fixed": "Stable 2.250.115; beta 2.264.9",
+      "patch": "Available; hosted instances reportedly patched and restored",
+      "kev": null,
+      "published": "2026-12-28",
+      "epss": null,
+      "notes": "Public disclosure 2026-12-27; CNA CVSS v4.0 9.3. Previously alerted; backlog reconciliation. Huntress contained observed activity before escalation; no evidence of command execution in that incident.",
+      "sources": [
+        {
+          "label": "CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777"
+        },
+        {
+          "label": "Huntress incident research",
+          "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+        },
+        {
+          "label": "NHS England advisory",
+          "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4931"
+        }
+      ],
+      "owner": "Application Security / MSP Operations / SOC",
+      "sla": "4h containment; 24h patch and initial compromise assessment"
     }
   ]
 }
