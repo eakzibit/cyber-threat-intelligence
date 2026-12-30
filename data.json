@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-30T03:50:21Z",
+  "as_of": "2026-12-30T23:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -6275,23 +6275,23 @@
       "vendor": "Trellix",
       "technology": "HX / HX-DMZ",
       "asset": "Infrastructure",
-      "date": "2026-12-16",
-      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
-      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
-      "priority": "P2",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "CISA confirms exploitation; related HX chain documented",
+      "priority": "P1",
       "score": 10,
       "cvss_version": "4.0",
-      "summary": "Unauthenticated command execution. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "summary": "Server-side request forgery enabling command execution",
       "impact": "Potential compromise of endpoint security management and sensitive information.",
       "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
       "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
       "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
       "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
       "patch": "Available; supplementary remediation December 16",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-14",
       "epss": null,
-      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "notes": "CISA deadline 2027-01-02. Prior appliance-level response remains applicable. P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
       "sources": [
         {
           "label": "Trellix primary advisory",
@@ -6300,6 +6300,10 @@
         {
           "label": "Ireland NCSC advisory",
           "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Endpoint Security Engineering / SOC / Incident Response",
@@ -6309,6 +6313,13 @@
           "date": "2026-12-14",
           "event": "Vendor disclosed CVE in HX incident remediation",
           "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        },
+        {
+          "date": "2026-12-16",
+          "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+          "summary": "Unauthenticated command execution. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+          "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+          "priority": "P2"
         }
       ]
     },
@@ -6317,23 +6328,23 @@
       "vendor": "Trellix",
       "technology": "HX / HX-DMZ",
       "asset": "Infrastructure",
-      "date": "2026-12-16",
-      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
-      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
-      "priority": "P2",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "CISA confirms exploitation; related HX chain documented",
+      "priority": "P1",
       "score": null,
       "cvss_version": null,
-      "summary": "Authorization bypass and arbitrary file upload. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "summary": "Authentication bypass permitting unauthorized file uploads",
       "impact": "Potential compromise of endpoint security management and sensitive information.",
       "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
       "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
       "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
       "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
       "patch": "Available; supplementary remediation December 16",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-14",
       "epss": null,
-      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "notes": "CISA deadline 2027-01-02. Prior appliance-level response remains applicable. P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
       "sources": [
         {
           "label": "Trellix primary advisory",
@@ -6342,6 +6353,10 @@
         {
           "label": "Ireland NCSC advisory",
           "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Endpoint Security Engineering / SOC / Incident Response",
@@ -6351,6 +6366,13 @@
           "date": "2026-12-14",
           "event": "Vendor disclosed CVE in HX incident remediation",
           "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        },
+        {
+          "date": "2026-12-16",
+          "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+          "summary": "Authorization bypass and arbitrary file upload. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+          "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+          "priority": "P2"
         }
       ]
     },
@@ -6359,23 +6381,23 @@
       "vendor": "Trellix",
       "technology": "HX / HX-DMZ",
       "asset": "Infrastructure",
-      "date": "2026-12-16",
-      "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
-      "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
-      "priority": "P2",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "CISA confirms exploitation; related HX chain documented",
+      "priority": "P1",
       "score": null,
       "cvss_version": null,
-      "summary": "Authentication bypass and protected information disclosure. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+      "summary": "Authentication bypass exposing protected information",
       "impact": "Potential compromise of endpoint security management and sensitive information.",
       "action": "Urgent appliance-level incident response. Disconnect HX-DMZ and apply HF1; verify applicable security content; obtain vendor IOCs and restrict controller exposure.",
       "hunt": "Use vendor checks or offline disk images; review independent logs; rotate PKI keys and redeploy agents if IOCs found.",
       "affected": "HX Console 10.0.5 identified in disclosure; vendor remediation also covers listed HX Primary and HX-DMZ versions.",
       "fixed": "HX Primary 10.0.1/2/4/5 and 5.3.3: 999.108/999.208 or later; 5.3.0–5.3.2: 999.109/999.209 or later; HX-DMZ 10.0.4/5: 999.110/999.210 or later plus HF1.",
       "patch": "Available; supplementary remediation December 16",
-      "kev": "Not verified",
+      "kev": "Yes",
       "published": "2026-12-14",
       "epss": null,
-      "notes": "P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
+      "notes": "CISA deadline 2027-01-02. Prior appliance-level response remains applicable. P2 provisional incident-associated remediation classification, not proof of an individual exploit or chain. Urgent P1 operational response at appliance level. Vendor says patch does not require reboot but clean compromise check requires reboot.",
       "sources": [
         {
           "label": "Trellix primary advisory",
@@ -6384,6 +6406,10 @@
         {
           "label": "Ireland NCSC advisory",
           "url": "https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Endpoint Security Engineering / SOC / Incident Response",
@@ -6393,6 +6419,13 @@
           "date": "2026-12-14",
           "event": "Vendor disclosed CVE in HX incident remediation",
           "summary": "Vendor identified this CVE among three addressed by HX incident updates; individual exploitation attribution unresolved."
+        },
+        {
+          "date": "2026-12-16",
+          "event": "Vendor supplementary remediation and updated compromise indicators for exploited HX platform",
+          "summary": "Authentication bypass and protected information disclosure. Trellix associates this CVE with remediation of the HX exploitation incident; individual exploitation is not established.",
+          "evidence": "Vendor-confirmed appliance-level exploitation; individual CVE attribution unresolved",
+          "priority": "P2"
         }
       ]
     },
@@ -8198,6 +8231,186 @@
       ],
       "owner": "Application Security / MSP Operations / SOC",
       "sla": "4h containment; 24h patch and initial compromise assessment"
+    },
+    {
+      "cve": "CVE-2026-149566",
+      "vendor": "Broadcom",
+      "technology": "VMware vCenter",
+      "asset": "Infrastructure",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "Confirmed exploitation per CISA",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Administrative command injection in vCenter",
+      "impact": "Virtualisation management-plane compromise",
+      "action": "Restrict management access; apply vendor remediation and conduct forensic triage",
+      "hunt": "Review privileged logins, unexpected processes and management changes",
+      "affected": "Verify affected branches against Broadcom advisory",
+      "fixed": null,
+      "patch": "Consult vendor advisory",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-02; ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+        }
+      ],
+      "owner": "Virtualisation Engineering / SOC",
+      "sla": "4h assessment; 24h containment and remediation",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-94182",
+      "vendor": "PaperCut",
+      "technology": "PaperCut NG/MF",
+      "asset": "Application",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "Confirmed exploitation per CISA",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Remote weak authentication permits unauthorized access",
+      "impact": "Print application compromise; chained server code execution possible",
+      "action": "Block public access; upgrade and follow vendor hardening checklist; assess compromise",
+      "hunt": "Review unexpected authentication, configuration changes, file writes and server processes",
+      "affected": "25.x before 25.0.15; 26.x before 26.0.8; verify feature applicability",
+      "fixed": "25.0.15; 26.0.8",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-02; ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ],
+      "owner": "Application Security / Print Services / SOC",
+      "sla": "4h assessment; 24h containment and remediation",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-160616",
+      "vendor": "PaperCut",
+      "technology": "PaperCut NG/MF",
+      "asset": "Application",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "Confirmed exploitation per CISA",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Authenticated low-privilege configuration modification",
+      "impact": "Print application compromise; chained server code execution possible",
+      "action": "Block public access; upgrade and follow vendor hardening checklist; assess compromise",
+      "hunt": "Review unexpected authentication, configuration changes, file writes and server processes",
+      "affected": "25.x before 25.0.15; 26.x before 26.0.8; verify feature applicability",
+      "fixed": "25.0.15; 26.0.8",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-13; ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ],
+      "owner": "Application Security / Print Services / SOC",
+      "sla": "4h assessment; 24h containment and remediation",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-160618",
+      "vendor": "PaperCut",
+      "technology": "PaperCut NG/MF",
+      "asset": "Application",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "Confirmed exploitation per CISA",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Privileged arbitrary file write",
+      "impact": "Print application compromise; chained server code execution possible",
+      "action": "Block public access; upgrade and follow vendor hardening checklist; assess compromise",
+      "hunt": "Review unexpected authentication, configuration changes, file writes and server processes",
+      "affected": "25.x before 25.0.15; 26.x before 26.0.8; verify feature applicability",
+      "fixed": "25.0.15; 26.0.8",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-13; ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ],
+      "owner": "Application Security / Print Services / SOC",
+      "sla": "4h assessment; 24h containment and remediation",
+      "history": []
+    },
+    {
+      "cve": "CVE-2026-160619",
+      "vendor": "PaperCut",
+      "technology": "PaperCut NG/MF",
+      "asset": "Application",
+      "date": "2026-12-30",
+      "event": "Official CISA KEV addition",
+      "evidence": "Confirmed exploitation per CISA",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "Unsafe deserialization enables application-server code execution",
+      "impact": "Print application compromise; chained server code execution possible",
+      "action": "Block public access; upgrade and follow vendor hardening checklist; assess compromise",
+      "hunt": "Review unexpected authentication, configuration changes, file writes and server processes",
+      "affected": "25.x before 25.0.15; 26.x before 26.0.8; verify feature applicability",
+      "fixed": "25.0.15; 26.0.8",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": null,
+      "notes": "CISA deadline 2027-01-02; ransomware use unknown.",
+      "sources": [
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        }
+      ],
+      "owner": "Application Security / Print Services / SOC",
+      "sla": "4h assessment; 24h containment and remediation",
+      "history": []
     }
   ]
 }
