@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-29T22:50:23Z",
+  "as_of": "2026-12-30T00:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8089,6 +8089,76 @@
       ],
       "owner": "Application Security / SOC",
       "sla": "4h containment; 24h remediation and assessment"
+    },
+    {
+      "cve": "CVE-2026-145722",
+      "vendor": "Systancia",
+      "technology": "CyberElements Gate / Cleanroom",
+      "asset": "Network",
+      "date": "2026-12-28",
+      "event": "CNA disclosure confirming exploitation in the wild",
+      "evidence": "Orange Cyberdefense CNA record on CVE.org",
+      "priority": "P1",
+      "score": 10,
+      "cvss_version": "4.0",
+      "summary": "Unauthenticated remote code execution in the mediation server.",
+      "impact": "Gateway compromise and potential downstream credential and infrastructure exposure.",
+      "action": "Restrict gateway access, migrate unsupported versions and apply customer portal security patch.",
+      "hunt": "Review gateway authentication, unexpected privileged processes, service integrity and outbound connections.",
+      "affected": "Gate through 8.9.1; Cleanroom through 4.6.1",
+      "fixed": "Customer portal patches for Gate 8.9.1 and Cleanroom 4.6.1",
+      "patch": "Available",
+      "kev": null,
+      "published": "2026-12-28",
+      "epss": null,
+      "notes": "Previously alerted; official CNA record now retrieved. KEV and EPSS not verified.",
+      "sources": [
+        {
+          "label": "Official CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145722"
+        },
+        {
+          "label": "French health cybersecurity advisory",
+          "url": "https://esante.gouv.fr/produits-services/cybersecurite/cyberveille/alertes/systancia-cyberelements-cve-2026-145722-2026-12-29"
+        }
+      ],
+      "owner": "Network Security / Infrastructure / SOC",
+      "sla": "4h containment; 24h patch and initial forensic assessment"
+    },
+    {
+      "cve": "CVE-2026-145723",
+      "vendor": "Systancia",
+      "technology": "CyberElements Gate / Cleanroom",
+      "asset": "Network",
+      "date": "2026-12-28",
+      "event": "CNA disclosure confirming exploitation in the wild",
+      "evidence": "Orange Cyberdefense CNA record on CVE.org",
+      "priority": "P1",
+      "score": 8.5,
+      "cvss_version": "4.0",
+      "summary": "Local privilege escalation through incorrect permissions; chained with CVE-2026-145722 for remote root compromise.",
+      "impact": "Gateway compromise and potential downstream credential and infrastructure exposure.",
+      "action": "Restrict gateway access, migrate unsupported versions and apply customer portal security patch.",
+      "hunt": "Review gateway authentication, unexpected privileged processes, service integrity and outbound connections.",
+      "affected": "Gate through 8.9.1; Cleanroom through 4.6.1",
+      "fixed": "Customer portal patches for Gate 8.9.1 and Cleanroom 4.6.1",
+      "patch": "Available",
+      "kev": null,
+      "published": "2026-12-28",
+      "epss": null,
+      "notes": "Previously alerted; official CNA record now retrieved. KEV and EPSS not verified.",
+      "sources": [
+        {
+          "label": "Official CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145723"
+        },
+        {
+          "label": "French health cybersecurity advisory",
+          "url": "https://esante.gouv.fr/produits-services/cybersecurite/cyberveille/alertes/systancia-cyberelements-cve-2026-145722-2026-12-29"
+        }
+      ],
+      "owner": "Network Security / Infrastructure / SOC",
+      "sla": "4h containment; 24h patch and initial forensic assessment"
     }
   ]
 }
