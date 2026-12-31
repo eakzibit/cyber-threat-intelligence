@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-31T02:50:32Z",
+  "as_of": "2026-12-31T03:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8450,6 +8450,103 @@
       ],
       "owner": "Network Security / SOC / Incident Response",
       "sla": "1h assessment; 4h containment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-136270",
+      "vendor": "GNU Toolchain",
+      "technology": "glibc",
+      "asset": "Infrastructure",
+      "date": "2026-12-29",
+      "event": "Researcher demonstration of local root escalation",
+      "evidence": "Wakefield demonstrated root on multiple Linux distributions; malicious exploitation not established",
+      "priority": "P2",
+      "score": 7.8,
+      "cvss_version": "3.1",
+      "summary": "Unsafe environment handling in privileged programs permits local privilege escalation.",
+      "impact": "Local root compromise; potential container-level privilege escalation.",
+      "action": "Install distribution glibc updates and restart affected processes or reboot.",
+      "hunt": "Review anomalous privileged process activity and unexpected privilege changes.",
+      "affected": "glibc 2.2 through 2.44 per CNA; practical technique depends on configuration and backports",
+      "fixed": "Distribution updates released December 8; verify package versions",
+      "patch": "Available",
+      "kev": null,
+      "published": "2026-12-08",
+      "epss": null,
+      "notes": "Previously alerted; publication backlog. No public exploit code verified.",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.cve.org/CVERecord?id=2026-136270"
+        },
+        {
+          "label": "Wakefield",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+        }
+      ],
+      "owner": "Linux Platform / SOC",
+      "sla": "24h assessment; 72h patch"
+    },
+    {
+      "cve": "CVE-2026-157642",
+      "vendor": "Linux kernel project",
+      "technology": "IPv6 / Netfilter",
+      "asset": "Infrastructure",
+      "date": "2026-12-28",
+      "event": "BunkerBuster researcher demonstration",
+      "evidence": "Ikotas Labs demonstrated firewall bypass on Ubuntu and Arch; malicious exploitation not established",
+      "priority": "P2",
+      "score": null,
+      "cvss_version": null,
+      "summary": "IPv6 reassembly discrepancy allows access to services blocked by host firewall.",
+      "impact": "Unexpected network exposure; service authentication still applies.",
+      "action": "Apply kernel updates and independent upstream filtering.",
+      "hunt": "Compare upstream and host telemetry for unexpected IPv6 service access.",
+      "affected": "Unpatched Linux with relevant IPv6 connection tracking and reachable fragments",
+      "fixed": "6.6.166, 6.12.123, 6.18.69, 7.3.10, 7.4; verify backports",
+      "patch": "Available",
+      "kev": null,
+      "published": null,
+      "epss": null,
+      "notes": "Previously alerted; publication backlog.",
+      "sources": [
+        {
+          "label": "Ikotas Labs",
+          "url": "https://ikotaslabs.com/en/news/2026-12-28"
+        }
+      ],
+      "owner": "Linux Platform / Network Security / SOC",
+      "sla": "4h assessment; 24h controls; 72h patch"
+    },
+    {
+      "cve": "CVE-2026-81735",
+      "vendor": "ByteDance",
+      "technology": "UI-TARS MCP",
+      "asset": "Application",
+      "date": "2026-12-28",
+      "event": "Researcher demonstration and reported exploitation",
+      "evidence": "Pluto demonstrated unauthenticated remote execution and reports VulnCheck exploitation listing; direct malicious telemetry not independently verified",
+      "priority": "P2",
+      "score": 10,
+      "cvss_version": "3.1",
+      "summary": "HTTP-mode MCP services expose unauthenticated command and file access.",
+      "impact": "Developer environment compromise and credential exposure.",
+      "action": "Disable HTTP transport or remove affected services; assess historically reachable systems.",
+      "hunt": "Review unexpected MCP connections, process launches and file access.",
+      "affected": "Affected npm releases including mcp-http-server 1.2.4",
+      "fixed": "Source correction only; no corrected npm release verified",
+      "patch": "Incomplete package remediation",
+      "kev": null,
+      "published": null,
+      "epss": null,
+      "notes": "Urgent P2; previously alerted. Project archived. Active exploitation reported but not independently verified.",
+      "sources": [
+        {
+          "label": "Pluto Security",
+          "url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+        }
+      ],
+      "owner": "Developer Platform / Application Security / SOC",
+      "sla": "4h containment; 24h assessment"
     }
   ]
 }
