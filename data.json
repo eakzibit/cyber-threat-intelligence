@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-31T03:50:23Z",
+  "as_of": "2026-12-31T10:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8547,6 +8547,76 @@
       ],
       "owner": "Developer Platform / Application Security / SOC",
       "sla": "4h containment; 24h assessment"
+    },
+    {
+      "cve": "CVE-2026-162826",
+      "vendor": "BaaRai",
+      "technology": "ARTEX shared-browser MCP",
+      "asset": "Application",
+      "date": "2026-12-31",
+      "event": "CNA confirmation of demonstrated sandbox escape",
+      "evidence": "Researcher demonstration; malicious exploitation unconfirmed",
+      "priority": "P2",
+      "score": 9.3,
+      "cvss_version": "4.0",
+      "summary": "Shared-browser input validation weakness permits code execution outside task isolation.",
+      "impact": "Cross-task data exposure and application container compromise.",
+      "action": "Upgrade to 0.7.3 or disable shared browser.",
+      "hunt": "Review unexpected filesystem changes, cross-task access and outbound connections.",
+      "affected": "0.7.2 confirmed; vendor metadata includes earlier versions",
+      "fixed": "0.7.3",
+      "patch": "Available",
+      "kev": null,
+      "published": "2026-12-31",
+      "epss": null,
+      "notes": "Urgent P2; vendor disclosure 2026-12-30; opt-in shared browser required. CNA CVSS v3.1 9.3; vendor 8.0.",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162826"
+        },
+        {
+          "label": "Vendor",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-pvm4-cqq9-43gf"
+        }
+      ],
+      "owner": "AI Platform Security / SOC",
+      "sla": "4h containment; 24h remediation"
+    },
+    {
+      "cve": "CVE-2026-157840",
+      "vendor": "Linux",
+      "technology": "Kernel TCP/IP",
+      "asset": "Infrastructure",
+      "date": "2026-12-30",
+      "event": "Independent ConfusedTCP reproduction and mitigation testing",
+      "evidence": "Remote crash demonstrated; code execution only under laboratory conditions with KASLR disabled; malicious exploitation unconfirmed",
+      "priority": "P2",
+      "score": 8.1,
+      "cvss_version": "3.1",
+      "summary": "Network-stack memory corruption permits remote server crashes.",
+      "impact": "Service interruption and conditional code execution.",
+      "action": "Assess dual-stack servers, patch supported kernels and apply tested vendor network mitigations.",
+      "hunt": "Review kernel panics, unexpected reboots and anomalous network errors.",
+      "affected": "Kernels dating to 3.6 per researcher; check distribution backports",
+      "fixed": "Upstream 7.4, 7.3.11, 6.18.71",
+      "patch": "Partial as of 2026-12-30",
+      "kev": null,
+      "published": null,
+      "epss": null,
+      "notes": "Urgent P2; original disclosure 2026-12-29; researcher score reported by TuxCare.",
+      "sources": [
+        {
+          "label": "Independent testing",
+          "url": "https://tuxcare.com/blog/confusedtcp-cve/"
+        },
+        {
+          "label": "Vendor mitigation status",
+          "url": "https://support.tuxcare.com/hc/en-us/articles/32923357884700-CVE-2026-157840-ConfusedTCP-KernelCare-live-patch-status-and-mitigation"
+        }
+      ],
+      "owner": "Linux Platform Engineering / Network Security / SOC",
+      "sla": "4h assessment; 24h mitigation; 72h patching"
     }
   ]
 }
