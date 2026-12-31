@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-30T23:50:22Z",
+  "as_of": "2026-12-31T02:50:32Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8411,6 +8411,45 @@
       "owner": "Application Security / Print Services / SOC",
       "sla": "4h assessment; 24h containment and remediation",
       "history": []
+    },
+    {
+      "cve": "CVE-2026-19490",
+      "vendor": "Citrix",
+      "technology": "NetScaler ADC / Gateway",
+      "asset": "Network",
+      "date": "2026-12-29",
+      "event": "SOCRadar disclosure of December 24 mass exploitation campaign",
+      "evidence": "Recovered attacker records document unauthorized sessions; victim confirmation unavailable",
+      "priority": "P1",
+      "score": null,
+      "cvss_version": null,
+      "summary": "SOCRadar reports 94 unauthorized sessions from 9,337 scanned endpoints; possible AI assistance assessed with medium confidence.",
+      "impact": "Unauthorized remote access and potential downstream intrusion.",
+      "action": "Upgrade supported appliances, terminate active sessions and investigate historical compromise.",
+      "hunt": "Review anomalous gateway sessions, identity logs and downstream access.",
+      "affected": "Unpatched NetScaler ADC/Gateway; verify vendor matrix.",
+      "fixed": "14.1-73.64 or 13.1-64.43 recommended by SOCRadar",
+      "patch": "Available",
+      "kev": "Yes",
+      "published": null,
+      "epss": 0.74238,
+      "notes": "EPSS observation 2026-12-30; KEV added 2026-09-09. Root compromise and data theft not established.",
+      "sources": [
+        {
+          "label": "SOCRadar",
+          "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/"
+        },
+        {
+          "label": "CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-19490"
+        }
+      ],
+      "owner": "Network Security / SOC / Incident Response",
+      "sla": "1h assessment; 4h containment; 24h remediation"
     }
   ]
 }
