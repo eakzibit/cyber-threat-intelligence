@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2026-12-31T10:50:22Z",
+  "as_of": "2027-01-01T00:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8198,8 +8198,8 @@
       "vendor": "Halo Service Solutions",
       "technology": "HaloPSA",
       "asset": "Application",
-      "date": "2026-12-28",
-      "event": "Observed exploitation following Halo2Shell disclosure",
+      "date": "2026-12-31",
+      "event": "CISA KEV addition and forensic triage requirement",
       "evidence": "Huntress observed and contained exploitation at one organization; CNA record confirms vulnerability.",
       "priority": "P1",
       "score": 9.8,
@@ -8211,10 +8211,10 @@
       "affected": "Stable before 2.250.115; beta before 2.264.9",
       "fixed": "Stable 2.250.115; beta 2.264.9",
       "patch": "Available; hosted instances reportedly patched and restored",
-      "kev": null,
+      "kev": "Yes",
       "published": "2026-12-28",
       "epss": null,
-      "notes": "Public disclosure 2026-12-27; CNA CVSS v4.0 9.3. Previously alerted; backlog reconciliation. Huntress contained observed activity before escalation; no evidence of command execution in that incident.",
+      "notes": "Public disclosure 2026-12-27; CNA CVSS v4.0 9.3. Previously alerted; backlog reconciliation. Huntress contained observed activity before escalation; no evidence of command execution in that incident. CISA KEV added 2026-12-31; deadline 2027-01-03; forensic triage required; ransomware use unknown.",
       "sources": [
         {
           "label": "CNA record",
@@ -8227,10 +8227,22 @@
         {
           "label": "NHS England advisory",
           "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4931"
+        },
+        {
+          "label": "Official CISA KEV",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
         }
       ],
       "owner": "Application Security / MSP Operations / SOC",
-      "sla": "4h containment; 24h patch and initial compromise assessment"
+      "sla": "4h containment; 24h patch and initial compromise assessment",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "event": "Observed exploitation following Halo2Shell disclosure",
+          "summary": "Unauthenticated authentication bypass permits database access and administrator takeover; a documented chain can lead to server compromise.",
+          "evidence": "Huntress observed and contained exploitation at one organization; CNA record confirms vulnerability."
+        }
+      ]
     },
     {
       "cve": "CVE-2026-149566",
