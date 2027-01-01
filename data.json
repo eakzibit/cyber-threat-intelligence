@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2027-01-01T00:50:22Z",
+  "as_of": "2027-01-01T09:50:22Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8629,6 +8629,45 @@
       ],
       "owner": "Linux Platform Engineering / Network Security / SOC",
       "sla": "4h assessment; 24h mitigation; 72h patching"
+    },
+    {
+      "cve": "CVE-2026-149407",
+      "vendor": "Apache Software Foundation",
+      "technology": "Apache Syncope",
+      "asset": "Identity",
+      "date": "2026-12-21",
+      "event": "Vendor-confirmed exploitation in ASF infrastructure",
+      "evidence": "Confirmed active exploitation",
+      "priority": "P1",
+      "score": 7.2,
+      "cvss_version": "3.1",
+      "summary": "ASF disclosed unauthorized infrastructure access discovered December 8 via a public Syncope demo with administrator credentials.",
+      "impact": "Server command execution and access to internal systems, backups and stored credentials.",
+      "action": "Upgrade, remove CMD connector bundle from configured directories and restart Core instances; restrict administrative access.",
+      "hunt": "Review connector administration, unexpected Core child processes, access to backups and credential use; rotate exposed credentials.",
+      "affected": "3.0.0-M0–3.0.16; 4.0.0-M0–4.0.9; 4.1.0-M0–4.1.4",
+      "fixed": "4.1.5 / 4.2.0; verify bundle removal even after upgrade",
+      "patch": "Available",
+      "kev": "Unknown",
+      "published": "2026-12-21",
+      "epss": null,
+      "notes": "CISA-ADP score via NVD. Privileged connector administration required. ASF does not believe project source or releases were affected.",
+      "sources": [
+        {
+          "label": "ASF incident notice",
+          "url": "https://infra.apache.org/blog/security-notice-2026.html"
+        },
+        {
+          "label": "CVE CNA record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149407"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-149407"
+        }
+      ],
+      "owner": "IAM / Platform / SOC",
+      "sla": "Assess within 4 hours; remediate within 24 hours (proposed)"
     }
   ]
 }
