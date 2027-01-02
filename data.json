@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2027-01-01T09:50:22Z",
+  "as_of": "2027-01-02T00:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8668,6 +8668,41 @@
       ],
       "owner": "IAM / Platform / SOC",
       "sla": "Assess within 4 hours; remediate within 24 hours (proposed)"
+    },
+    {
+      "cve": "CVE-2026-137688",
+      "vendor": "QEMU / Red Hat",
+      "technology": "QEMU/KVM vhost-net",
+      "asset": "Infrastructure",
+      "date": "2026-12-22",
+      "event": "Vendor confirms demonstrated host-process code execution",
+      "evidence": "Vendor-confirmed demonstration; in-the-wild exploitation not established",
+      "priority": "P2",
+      "score": 8.2,
+      "cvss_version": "3.x",
+      "summary": "Guest-triggered memory corruption can compromise the host QEMU process.",
+      "impact": "Guest isolation breach within process confinement; denial of service.",
+      "action": "Prioritise untrusted guests; check vendor package updates and isolate affected workloads.",
+      "hunt": "Review unexpected QEMU crashes, process activity and SELinux denials.",
+      "affected": "Affected vhost-net behavior introduced in QEMU 5.1.0; distribution-specific applicability varies.",
+      "fixed": "Not verified",
+      "patch": "Upstream fix proposed as of December 22; current availability not verified",
+      "kev": "Not verified",
+      "published": "2026-12-22",
+      "epss": null,
+      "notes": "Previously alerted backlog; urgent P2. Red Hat updated December 23. SELinux confinement limits impact.",
+      "sources": [
+        {
+          "label": "Red Hat",
+          "url": "https://access.redhat.com/security/cve/cve-2026-137688"
+        },
+        {
+          "label": "Red Hat Bugzilla",
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2026-137688"
+        }
+      ],
+      "owner": "Virtualisation / Infrastructure Security",
+      "sla": "Assess within 4 hours; contain or remediate within 24 hours"
     }
   ]
 }
