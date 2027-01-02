@@ -1,7 +1,7 @@
 {
   "schema": "cti-cumulative-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2027-01-02T00:50:23Z",
+  "as_of": "2027-01-02T03:50:23Z",
   "records": [
     {
       "cve": "CVE-2026-99362",
@@ -8703,6 +8703,37 @@
       ],
       "owner": "Virtualisation / Infrastructure Security",
       "sla": "Assess within 4 hours; contain or remediate within 24 hours"
+    },
+    {
+      "cve": "CVE-2026-162163",
+      "vendor": "Rocket.Chat / Meteor",
+      "technology": "Rocket.Chat",
+      "asset": "Application",
+      "date": "2027-01-01",
+      "event": "Vendor confirms exploitation in the wild",
+      "evidence": "Confirmed active exploitation",
+      "priority": "P1",
+      "score": 9.8,
+      "cvss_version": "3.1",
+      "summary": "Unauthenticated account takeover through exposure of password recovery tokens.",
+      "impact": "Administrator account compromise and sensitive data exposure.",
+      "action": "Upgrade immediately; investigate prior compromise and revoke compromised sessions and credentials.",
+      "hunt": "Review unusual password resets, logins, administrator changes and unexpected sessions or tokens.",
+      "affected": "Below 8.5.8; 8.6.0–8.6.6; 8.7.0–8.7.4; 8.8.0–8.8.4; 8.9.0–8.9.3; 9.0.0–9.0.2; 9.1.0–9.1.2",
+      "fixed": "8.5.8, 8.6.7, 8.7.5, 8.8.5, 8.9.4, 9.0.3, 9.1.3",
+      "patch": "Available",
+      "kev": "Unverified",
+      "published": "2027-01-01",
+      "epss": null,
+      "notes": "Rocket.Chat advisory publication date; original CVE publication not independently verified. No known workaround; disabling password resets is ineffective.",
+      "sources": [
+        {
+          "label": "Rocket.Chat vendor advisory",
+          "url": "https://github.com/RocketChat/Rocket.Chat/security/advisories/GHSA-c4hh-x6mf-88r9"
+        }
+      ],
+      "owner": "Application Security / SOC",
+      "sla": "Contain within 4 hours; patch within 24 hours"
     }
   ]
 }
