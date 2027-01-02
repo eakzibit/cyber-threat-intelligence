@@ -1,7 +1,7 @@
 {
   "schema": "cti-daily-v1",
   "baseline": "2026-11-23T00:01:00Z",
-  "as_of": "2027-01-01T00:50:22Z",
+  "as_of": "2027-01-02T00:50:23Z",
   "days": [
     {
       "date": "2026-11-27",
@@ -587,6 +587,24 @@
       },
       "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-30, published 2026-12-31 00:06 UTC; active and first-seen IPs seven-day window; unchanged source observation; API inaccessible.",
       "coverage": "Targeted public searches and official KEV; EPSS API inaccessible; full 72-hour and baseline reconciliation and sector/vendor coverage incomplete; prior publication backlog not fully resolved."
+    },
+    {
+      "date": "2027-01-02",
+      "checked_at": "2027-01-02T00:50:23Z",
+      "register_as_of": "2027-01-02T00:50:23Z",
+      "total": 173,
+      "p1": 125,
+      "kev": 103,
+      "ai": {
+        "active_ips": 7289,
+        "new_ips": 2992,
+        "agent_types": 50,
+        "c2_ips": 42,
+        "multi_agent_ips": 568,
+        "domains": 1476
+      },
+      "ai_status": "offensive.agency, data by ONYPHE; https://offensive.agency/ data through 2026-12-31, published 2027-01-01 00:07 UTC; active and first-seen IPs seven-day window; aggregate API inaccessible.",
+      "coverage": "Targeted public searches and official KEV; EPSS API inaccessible; full 72-hour and baseline reconciliation and sector/vendor coverage incomplete; remaining backlog unresolved."
     }
   ]
 }
